@@ -4,15 +4,11 @@
 
 import { useState, useEffect } from "react";
 
-const TESTIMONIALS_FALLBACK = [
-    {
-        quote: "Alpha Devs transformed our legacy infrastructure into a scalable cloud powerhouse. Their attention to detail and security is unmatched.",
-        author: "Sarah Jenkins",
-        role: "CTO",
-        company: "FinTech global",
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200&h=200"
-    }
-];
+// Helper: truncate long quotes to keep the carousel clean
+function truncateQuote(text: string, maxLength = 220): string {
+    if (text.length <= maxLength) return text;
+    return text.slice(0, text.lastIndexOf(" ", maxLength)) + "…";
+}
 
 interface TestimonialData {
     id: string;
@@ -30,7 +26,7 @@ export default function Testimonials() {
 
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
-    // Fetch Testimonials
+    // Fetch Testimonials from DB
     useEffect(() => {
         const fetchTestimonials = async () => {
             try {
@@ -39,17 +35,10 @@ export default function Testimonials() {
                     const data = await res.json();
                     if (data.length > 0) {
                         setTestimonials(data);
-                    } else {
-                        // Use fallback if no data in DB yet
-                        // But need to map fallback to match interface structure if needed
-                        // For now, if empty, maybe just show fallback?
-                        // Let's coerce fallback to TestimonialData for simplicity in demo
-                        setTestimonials(TESTIMONIALS_FALLBACK as any);
                     }
                 }
             } catch (err) {
                 console.error("Failed to fetch testimonials", err);
-                setTestimonials(TESTIMONIALS_FALLBACK as any);
             } finally {
                 setLoading(false);
             }
@@ -68,9 +57,7 @@ export default function Testimonials() {
     }, [testimonials.length]);
 
     if (loading) return <div className="py-32 text-center text-white">Loading testimonials...</div>;
-
-    // Safety check
-    const items = testimonials.length > 0 ? testimonials : TESTIMONIALS_FALLBACK;
+    if (testimonials.length === 0) return null;
 
     return (
         <section className="bg-cream py-32 px-6 overflow-hidden">
@@ -85,32 +72,35 @@ export default function Testimonials() {
                 </div>
 
                 <div className="relative max-w-4xl mx-auto">
-                    {/* Carousel Area */}
-                    <div className="relative h-[400px] md:h-[300px]">
-                        {items.map((t: any, idx) => {
+                    {/* Carousel Area — min-height so content doesn't overflow heading */}
+                    <div className="relative min-h-[280px] flex items-center">
+                        {testimonials.map((t: any, idx) => {
                             const isActive = idx === activeIndex;
                             return (
                                 <div
-                                    key={idx}
-                                    className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 ease-in-out transform ${isActive ? "opacity-100 translate-x-0 scale-100 z-10" : "opacity-0 translate-x-10 scale-95 z-0"
-                                        }`}
+                                    key={t.id ?? idx}
+                                    className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 ease-in-out transform px-4 ${
+                                        isActive
+                                            ? "opacity-100 translate-x-0 scale-100 z-10"
+                                            : "opacity-0 translate-x-10 scale-95 z-0"
+                                    }`}
                                 >
-                                    <blockquote className="text-2xl md:text-4xl font-medium text-center text-dark-navy leading-snug mb-8">
-                                        &quot;{t.quote}&quot;
+                                    <blockquote className="text-xl md:text-3xl font-medium text-center text-dark-navy leading-snug mb-8">
+                                        &quot;{truncateQuote(t.quote)}&quot;
                                     </blockquote>
 
                                     <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-dark-navy/10 relative">
+                                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-dark-navy/10 shrink-0 flex items-center justify-center bg-gray-300">
                                             {t.image ? (
                                                 <img src={t.image} alt={t.author} className="object-cover w-full h-full" />
                                             ) : (
-                                                <div className="w-full h-full bg-gray-300 flex items-center justify-center text-xs text-black">
-                                                    {t.author[0]}
-                                                </div>
+                                                <span className="text-sm font-bold text-black">
+                                                    {t.author[0].toUpperCase()}
+                                                </span>
                                             )}
                                         </div>
                                         <div className="text-left">
-                                            <div className="font-bold text-white text-lg">{t.author}</div>
+                                            <div className="font-bold text-white text-base">{t.author}</div>
                                             <div className="text-dark-navy/60 text-sm">{t.role}, {t.company}</div>
                                         </div>
                                     </div>
@@ -120,13 +110,14 @@ export default function Testimonials() {
                     </div>
 
                     {/* Indicators */}
-                    <div className="flex justify-center gap-3 mt-8">
-                        {items.map((_, idx) => (
+                    <div className="flex justify-center gap-3 mt-10">
+                        {testimonials.map((_, idx) => (
                             <button
                                 key={idx}
                                 onClick={() => setActiveIndex(idx)}
-                                className={`h-2 rounded-full transition-all duration-300 ${idx === activeIndex ? "w-8 bg-black" : "w-2 bg-dark-navy/20 hover:bg-dark-navy/40"
-                                    }`}
+                                className={`h-2 rounded-full transition-all duration-300 ${
+                                    idx === activeIndex ? "w-8 bg-black" : "w-2 bg-dark-navy/20 hover:bg-dark-navy/40"
+                                }`}
                                 aria-label={`Go to testimonial ${idx + 1}`}
                             />
                         ))}
