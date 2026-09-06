@@ -243,9 +243,9 @@ export default function ContactForm() {
             )}
             <div className="grid grid-cols-1 mt-10 md:grid-cols-3 gap-8 max-w-5xl mx-auto animate-in fade-in slide-in-from-bottom-10 duration-1000">
                 {[
-                    { icon: <Mail className="w-6 h-6" />, label: "Email Us", value: "info@alphadevs.com" },
-                    { icon: <Phone className="w-6 h-6" />, label: "Call Us", value: "+92 300-9243063" },
-                    { icon: <MapPin className="w-6 h-6" />, label: "Visit Us", value: "Karachi, Pakistan" },
+                    { icon: <Mail className="w-6 h-6" />, label: "Email Us", value: "info@alpha-devs.cloud" },
+                    { icon: <Phone className="w-6 h-6" />, label: "Call Us", value: "+44 7882512086" },
+                    { icon: <MapPin className="w-6 h-6" />, label: "Visit Us", value: "London, United Kingdom" },
                 ].map((item, idx) => (
                     <div key={idx} className="bg-white/[0.02] border border-white/5 p-8 rounded-3xl hover:bg-white/[0.05] transition-all group">
                         <div className="w-12 h-12 bg-light-blue/10 rounded-2xl flex items-center justify-center text-light-blue mb-4 group-hover:scale-110 transition-transform">

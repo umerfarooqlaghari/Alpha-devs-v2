@@ -29,6 +29,7 @@ export type EmbedSession = {
   message?: string;
   error?: string;
   detail?: string;
+  remaining_seconds?: number;
 };
 
 export type QueryResult =
@@ -158,6 +159,7 @@ export async function createEmbedSession(
       console_thread_id: "",
       vapi_public_key: process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "",
       vapi_assistant_id: process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID || "",
+      remaining_seconds: data.remainingSeconds,
     };
 
     return { ok: true, session, elapsedMs };

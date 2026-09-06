@@ -53,7 +53,7 @@ export default function FloatingAvatar() {
                         initial={{ opacity: 0, y: 20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                        className="fixed bottom-28 right-8 z-[100] w-[320px] md:w-[360px] h-[480px]"
+                        className="fixed bottom-24 sm:bottom-28 right-4 sm:right-8 z-[100] w-[calc(100vw-2rem)] sm:w-[380px] md:w-[420px] h-[580px] max-h-[calc(100vh-8.5rem)]"
                     >
                         <ChatInterface onClose={() => setIsOpen(false)} />
                     </motion.div>

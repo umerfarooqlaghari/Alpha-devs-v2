@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
-import { X, Bot, User, ChevronRight, Phone, Loader } from "lucide-react";
+import { X, Bot, User, ChevronRight, Phone, Loader, Send } from "lucide-react";
 import Vapi from "@vapi-ai/web";
 import {
     buildVapiMetadata,
@@ -44,8 +44,40 @@ const FALLBACK_RESPONSES: Record<string, { text: string; options: string[] }> = 
         text: "We build high-performance digital solutions across 5 key categories: AI-Powered ERP, Computer Vision, SaaS, Ed-Tech, and Sales Intel. Which area interests you most?",
         options: ["AI & ERP Solutions", "Computer Vision & SOPs", "SaaS & Survey Tools", "Ed-Tech Platforms", "Back to Menu"]
     },
+    "How does consultancy work?": {
+        text: "We offer end-to-end AI & software consultancy: from architectural discovery and AI feasibility analysis to custom MVP development and production scaling. We build solutions tailored directly to your business goals.",
+        options: ["Show me your products", "📅 Schedule a Call", "Back to Menu"]
+    },
+    "Tell me about Alpha-Devs": {
+        text: "Alpha-Devs is an elite engineering studio specializing in AI agents, automated workflow systems, computer vision, and bespoke enterprise software built to drive high-impact growth.",
+        options: ["Show me your products", "How does consultancy work?", "Back to Menu"]
+    },
+    "How can I contact the team?": {
+        text: "You can book a direct strategy call with our leadership, connect to our live AI voice agent, or message us directly via our contact form.",
+        options: ["☎️ Call Now", "📅 Schedule a Call", "Back to Menu"]
+    },
+    "AI & ERP Solutions": {
+        text: "Our AI-Powered ERP solutions automate complex business operations, inventory tracking, financial analytics, and workflow automation with real-time intelligence.",
+        options: ["📅 Schedule a Call", "☎️ Call Now", "Back to Menu"]
+    },
+    "Computer Vision & SOPs": {
+        text: "We build advanced vision systems for quality control, automated inspection, safety compliance, and standard operating procedure tracking in real-time.",
+        options: ["📅 Schedule a Call", "☎️ Call Now", "Back to Menu"]
+    },
+    "SaaS & Survey Tools": {
+        text: "From high-scale SaaS architectures to customer feedback engines and intelligent survey platforms, we build resilient, high-conversion web apps.",
+        options: ["📅 Schedule a Call", "☎️ Call Now", "Back to Menu"]
+    },
+    "Ed-Tech Platforms": {
+        text: "We design engaging learning management systems, automated grading engines, and interactive student analytics dashboards powered by modern AI.",
+        options: ["📅 Schedule a Call", "☎️ Call Now", "Back to Menu"]
+    },
     "Back to Menu": {
         text: "Sure! What else would you like to know?",
+        options: INITIAL_MESSAGE.options!
+    },
+    "Ask another question": {
+        text: "What would you like to know? Feel free to type your question below or pick from our suggested topics:",
         options: INITIAL_MESSAGE.options!
     },
     "☎️ Call Now": {
@@ -60,14 +92,27 @@ const FALLBACK_RESPONSES: Record<string, { text: string; options: string[] }> = 
 
 export default function ChatBot({ onClose }: ChatBotProps) {
     const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
+    const [inputValue, setInputValue] = useState("");
     const [isLoadingAgent, setIsLoadingAgent] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+    const isInitialMount = useRef(true);
     const vapiRef = useRef<Vapi | null>(null);
 
     useEffect(() => {
-        if (scrollRef.current) {
-            scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
+            if (scrollRef.current) {
+                scrollRef.current.scrollTop = 0;
+            }
+            return;
         }
+
+        const timer = setTimeout(() => {
+            messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        }, 50);
+
+        return () => clearTimeout(timer);
     }, [messages]);
 
     useEffect(() => {
@@ -94,8 +139,8 @@ export default function ChatBot({ onClose }: ChatBotProps) {
             setIsLoadingAgent(false);
         }
 
-        return FALLBACK_RESPONSES["Show me your products"]?.text ||
-               "I'm having trouble connecting right now. Please reach out to our team directly.";
+        return FALLBACK_RESPONSES[userQuestion]?.text ||
+            "I'm having trouble connecting right now. Please reach out to our team directly.";
     };
 
     const handleOptionClick = async (option: string) => {
@@ -116,7 +161,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                 text: option
             };
             setMessages(prev => [...prev, userMsg]);
-            
+
             // Show connecting message
             const connectingMsg: Message = {
                 id: (Date.now() + 1).toString(),
@@ -136,9 +181,11 @@ export default function ChatBot({ onClose }: ChatBotProps) {
 
                 const sessionResult = await createEmbedSession(salesAgent);
                 if (!sessionResult.ok) {
-                    throw new Error(
-                        `${sessionResult.error}${sessionResult.status ? ` (HTTP ${sessionResult.status})` : ""} — is SalesAgent running at ${salesAgent.baseUrl}?`
-                    );
+                    console.error("SalesAgent voice verification failed:", sessionResult.error, "Status:", sessionResult.status, "Url:", salesAgent.baseUrl);
+                    const userMsg = sessionResult.status === 402
+                        ? "Free trial or calling minute limit reached. Please schedule a call or contact support."
+                        : "Unable to connect the voice assistant right now. Please try again in a moment or schedule a call.";
+                    throw new Error(userMsg);
                 }
                 const data = sessionResult.session;
                 const apiKey = (data.vapi_public_key || "").trim();
@@ -239,8 +286,10 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                     });
                 });
 
+                const maxSecs = data.remaining_seconds ? Math.min(data.remaining_seconds, 1800) : 1800;
                 await vapi.start(assistantId, {
                     metadata: buildVapiMetadata(data),
+                    maxDurationSeconds: maxSecs,
                     variableValues: {
                         tenantId: data.tenant_id,
                         tenant_id: data.tenant_id
@@ -274,7 +323,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                 text: option
             };
             setMessages(prev => [...prev, userMsg]);
-            
+
             setTimeout(() => {
                 window.location.href = "/contact?type=booking";
             }, 300);
@@ -312,12 +361,12 @@ export default function ChatBot({ onClose }: ChatBotProps) {
             setMessages(prev => [...prev, loadingMsg]);
 
             const answer = await callSalesAgent(option);
-            
+
             setMessages(prev => {
                 const updated = [...prev];
                 // Remove loading message
                 updated.pop();
-                
+
                 const botMsg: Message = {
                     id: (Date.now() + 2).toString(),
                     sender: "bot",
@@ -344,6 +393,21 @@ export default function ChatBot({ onClose }: ChatBotProps) {
         };
         setMessages(prev => [...prev, userMsg]);
 
+        // Check if we have an exact fallback response
+        if (FALLBACK_RESPONSES[text]) {
+            setTimeout(() => {
+                const response = FALLBACK_RESPONSES[text];
+                const botMsg: Message = {
+                    id: (Date.now() + 1).toString(),
+                    sender: "bot",
+                    text: response.text,
+                    options: response.options
+                };
+                setMessages(prev => [...prev, botMsg]);
+            }, 300);
+            return;
+        }
+
         // Show loading state
         const loadingMsg: Message = {
             id: (Date.now() + 1).toString(),
@@ -355,12 +419,14 @@ export default function ChatBot({ onClose }: ChatBotProps) {
 
         // Call Sales Agent
         const answer = await callSalesAgent(text);
-        
+
         setMessages(prev => {
             const updated = [...prev];
             // Remove loading message
-            updated.pop();
-            
+            if (updated.length > 0 && updated[updated.length - 1].isLoading) {
+                updated.pop();
+            }
+
             const botMsg: Message = {
                 id: (Date.now() + 2).toString(),
                 sender: "bot",
@@ -378,114 +444,134 @@ export default function ChatBot({ onClose }: ChatBotProps) {
     return (
         <div className="w-full h-full bg-[#1A1D1B]/95 backdrop-blur-2xl rounded-[2rem] border border-white/10 shadow-2xl flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="p-6 bg-white/[0.02] border-b border-white/5 flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-white/[0.02] border-b border-white/5 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-light-blue/20 flex items-center justify-center text-light-blue">
-                        <Bot className="w-6 h-6" />
+                    <div className="w-9 h-9 rounded-full bg-light-blue/20 flex items-center justify-center text-light-blue">
+                        <Bot className="w-5 h-5" />
                     </div>
                     <div>
                         <h3 className="text-white font-bold text-xs tracking-tight">Alpha Sales Bot</h3>
                         <div className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">AI Powered</span>
+                            <span className="text-[9px] text-gray-400 font-bold uppercase tracking-widest">AI Powered</span>
                         </div>
                     </div>
                 </div>
-                <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors text-gray-400">
+                <button
+                    onClick={onClose}
+                    className="p-1.5 hover:bg-white/10 rounded-full transition-colors text-gray-400 hover:text-white cursor-pointer"
+                    aria-label="Close chatbot"
+                >
                     <X className="w-5 h-5" />
                 </button>
             </div>
 
-            {/* Messages */}
-            <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 scroll-smooth">
-                {messages.map((msg) => (
-                    <motion.div
-                        key={msg.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
-                    >
-                        <div className={`flex gap-3 max-w-[85%] ${msg.sender === "user" ? "flex-row-reverse" : ""}`}>
-                            <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center ${msg.sender === "user" ? "bg-white/10 text-white" : "bg-light-blue/20 text-light-blue"
-                                }`}>
-                                {msg.sender === "user" ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-                            </div>
-                            <div className={`p-4 rounded-2xl text-sm leading-relaxed ${msg.sender === "user"
-                                ? "bg-white text-black font-medium"
-                                : "bg-white/[0.03] border border-white/5 text-gray-300"
-                                }`}>
-                                {msg.isLoading ? (
-                                    <div className="flex items-center gap-2">
-                                        <Loader className="w-4 h-4 animate-spin" />
-                                        <span>{msg.text}</span>
+            {/* Unified Messages & Options Scroll Container */}
+            <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth">
+                {messages.map((msg, index) => {
+                    const isLatest = index === messages.length - 1;
+                    return (
+                        <div key={msg.id} className="space-y-3">
+                            <motion.div
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
+                            >
+                                <div className={`flex gap-2.5 max-w-[88%] ${msg.sender === "user" ? "flex-row-reverse" : ""}`}>
+                                    <div className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center ${
+                                        msg.sender === "user" ? "bg-white/10 text-white" : "bg-light-blue/20 text-light-blue"
+                                    }`}>
+                                        {msg.sender === "user" ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
                                     </div>
-                                ) : (
-                                    msg.text
-                                )}
-                            </div>
+                                    <div className={`p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+                                        msg.sender === "user"
+                                            ? "bg-white text-black font-medium"
+                                            : "bg-white/[0.04] border border-white/5 text-gray-200"
+                                    }`}>
+                                        {msg.isLoading ? (
+                                            <div className="flex items-center gap-2">
+                                                <Loader className="w-4 h-4 animate-spin text-light-blue" />
+                                                <span>{msg.text}</span>
+                                            </div>
+                                        ) : (
+                                            msg.text
+                                        )}
+                                    </div>
+                                </div>
+                            </motion.div>
+
+                            {/* Render interactive suggestions under the latest message */}
+                            {isLatest && msg.options && msg.options.length > 0 && !isLoadingAgent && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="pl-9.5 space-y-2"
+                                >
+                                    <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block">
+                                        Suggested
+                                    </span>
+                                    <div className="flex flex-col gap-1.5">
+                                        {msg.options.map((option, i) => (
+                                            <motion.button
+                                                key={i}
+                                                whileHover={{ scale: 1.01, x: 2 }}
+                                                whileTap={{ scale: 0.99 }}
+                                                onClick={() => handleOptionClick(option)}
+                                                disabled={isLoadingAgent}
+                                                className="w-full text-left py-2.5 px-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-light-blue/40 text-white/90 text-xs font-medium transition-all duration-200 flex items-center justify-between group cursor-pointer disabled:opacity-50"
+                                            >
+                                                <span className="truncate pr-2">{option}</span>
+                                                {option.includes("☎️") ? (
+                                                    <Phone className="w-3.5 h-3.5 shrink-0 text-light-blue opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
+                                                ) : (
+                                                    <ChevronRight className="w-3.5 h-3.5 shrink-0 text-gray-500 group-hover:text-light-blue transition-colors" />
+                                                )}
+                                            </motion.button>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            )}
                         </div>
-                    </motion.div>
-                ))}
+                    );
+                })}
+                <div ref={messagesEndRef} />
             </div>
 
-            {/* Options or Input */}
-            <div className="p-6 pt-0 space-y-4">
-                {/* Quick response buttons */}
-                <AnimatePresence>
-                    {messages[messages.length - 1].options && (
-                        <div className="flex flex-col gap-2 max-h-[30vh] overflow-y-auto pr-2 custom-scrollbar">
-                            {messages[messages.length - 1].options?.map((option, i) => (
-                                <motion.button
-                                    key={i}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.1 }}
-                                    onClick={() => handleOptionClick(option)}
-                                    disabled={isLoadingAgent}
-                                    className="w-full text-left p-4 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs font-bold hover:bg-light-blue hover:border-light-blue transition-all duration-300 flex items-center justify-between group disabled:opacity-50"
-                                >
-                                    {option.includes("☎️") ? (
-                                        <>
-                                            <span>{option}</span>
-                                            <Phone className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity animate-pulse" />
-                                        </>
-                                    ) : option.includes("📅") ? (
-                                        <>
-                                            <span>{option}</span>
-                                            <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                        </>
-                                    ) : (
-                                        <>
-                                            <span>{option}</span>
-                                            <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                        </>
-                                    )}
-                                </motion.button>
-                            ))}
-                        </div>
-                    )}
-                </AnimatePresence>
-
-                {/* Text input for custom questions */}
-                <div className="flex gap-2">
+            {/* Input Form */}
+            <div className="p-3 bg-white/[0.02] border-t border-white/5 shrink-0">
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        if (inputValue.trim()) {
+                            handleTextInput(inputValue);
+                            setInputValue("");
+                        }
+                    }}
+                    className="flex items-center gap-2"
+                >
                     <input
                         type="text"
+                        value={inputValue}
+                        onChange={(e) => setInputValue(e.target.value)}
                         placeholder="Ask me anything..."
-                        onKeyPress={(e) => {
-                            if (e.key === "Enter") {
-                                handleTextInput((e.target as HTMLInputElement).value);
-                                (e.target as HTMLInputElement).value = "";
-                            }
-                        }}
                         disabled={isLoadingAgent}
-                        className="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs placeholder-gray-500 focus:outline-none focus:border-light-blue transition-colors disabled:opacity-50"
+                        className="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs placeholder-gray-500 focus:outline-none focus:border-light-blue transition-colors disabled:opacity-50"
                     />
-                </div>
+                    <button
+                        type="submit"
+                        disabled={!inputValue.trim() || isLoadingAgent}
+                        className="p-2.5 rounded-xl bg-white/10 hover:bg-light-blue hover:text-black text-white transition-all disabled:opacity-30 disabled:hover:bg-white/10 disabled:hover:text-white cursor-pointer disabled:cursor-not-allowed shrink-0"
+                        aria-label="Send message"
+                    >
+                        <Send className="w-3.5 h-3.5" />
+                    </button>
+                </form>
             </div>
 
             {/* Footer */}
-            <div className="p-4 text-center border-t border-white/5">
-                <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Powered by Alpha AI Sales Agent</p>
+            <div className="py-2 px-4 text-center border-t border-white/5 shrink-0">
+                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Powered by Alpha AI Sales Agent</p>
             </div>
         </div>
     );

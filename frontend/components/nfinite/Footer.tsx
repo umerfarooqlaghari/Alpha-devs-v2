@@ -76,9 +76,9 @@ export default function Footer() {
 
                     <div>
                         <h4 className="font-bold mb-4 text-black">Contact</h4>
-                        <p>Karachi, Pakistan</p>
+                        <p>London, United Kingdom</p>
                         <p className="mt-2">info@alpha-devs.cloud</p>
-                        <p>+92 300 9243063</p>
+                        <p>+44 7882512086</p>
                     </div>
 
                     <div>
