@@ -13,7 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: globalData?.ogTitle || globalData?.title || "Alpha Development",
       description: globalData?.ogDescription || globalData?.description,
-      images: globalData?.ogImage ? [{ url: globalData.ogImage }] : [],
+      images: globalData?.ogImage && !globalData.ogImage.includes('your-cloud-name')
+        ? [{ url: globalData.ogImage }]
+        : [{ url: "/AlphaDevslogo.png", width: 1200, height: 630 }],
     },
     icons: {
       icon: "/favicon.png",

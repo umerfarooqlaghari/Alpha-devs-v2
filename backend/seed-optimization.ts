@@ -11,7 +11,7 @@ async function main() {
             keywords: 'AI, Cloud Computing, Computer Vision, Software Development, Enterprise Solutions, Digital Transformation',
             ogTitle: 'Alpha Development | Leading Tech Innovation',
             ogDescription: 'Pioneering the future of digital engineering with AI-driven solutions.',
-            ogImage: 'https://res.cloudinary.com/your-cloud-name/image/upload/v1/og-main.jpg',
+            ogImage: 'https://alpha-devs.cloud/AlphaDevslogo.png',
             structuredData: {
                 "@context": "https://schema.org",
                 "@type": "Organization",
