@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 import { getOptimizationData } from "@/lib/optimization";
@@ -60,6 +61,7 @@ export default async function RootLayout({
         )}
         {children}
         <FloatingAvatar />
+        <Analytics />
         {globalData?.footerScripts && (
           <div dangerouslySetInnerHTML={{ __html: globalData.footerScripts }} />
         )}

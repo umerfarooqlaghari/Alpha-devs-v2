@@ -28,10 +28,38 @@ async function sendEmail(to: string, subject: string, html: string, text: string
 }
 
 export const handleContactForm = async (req: Request, res: Response) => {
-    const { name, email, subject, message, type, date, time } = req.body;
+    const { name, email, subject, message, type, date, time, captchaToken } = req.body;
 
     if (!name || !email || !subject || !message) {
         res.status(400).json({ error: 'All fields are required' });
+        return;
+    }
+
+    // Verify Cloudflare Turnstile CAPTCHA
+    if (!captchaToken) {
+        res.status(400).json({ error: 'Please complete the CAPTCHA verification' });
+        return;
+    }
+
+    try {
+        const turnstileSecret = process.env.TURNSTILE_SECRET_KEY || '1x0000000000000000000000000000000AA';
+        const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                secret: turnstileSecret,
+                response: captchaToken,
+            }),
+        });
+        const verifyData = await verifyResponse.json();
+
+        if (!verifyData.success) {
+            res.status(400).json({ error: 'CAPTCHA verification failed. Please try again.' });
+            return;
+        }
+    } catch (err) {
+        console.error('Turnstile verification error:', err);
+        res.status(500).json({ error: 'CAPTCHA verification service unavailable. Please try again later.' });
         return;
     }
 

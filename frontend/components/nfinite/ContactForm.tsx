@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { Send, CheckCircle2, AlertCircle, Loader2, Mail, Phone, MapPin } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { gtagEvent } from '@/lib/gtag';
 
@@ -27,6 +27,48 @@ export default function ContactForm() {
     });
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
+    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+    const turnstileRef = useRef<HTMLDivElement>(null);
+    const widgetIdRef = useRef<string | null>(null);
+
+    // Get today's date in YYYY-MM-DD format for min date restriction
+    const today = new Date().toISOString().split('T')[0];
+
+    // Turnstile site key — uses env var or falls back to Cloudflare's always-pass test key
+    const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+
+    const renderTurnstile = useCallback(() => {
+        if (turnstileRef.current && (window as any).turnstile) {
+            // Remove existing widget if any
+            if (widgetIdRef.current !== null) {
+                (window as any).turnstile.remove(widgetIdRef.current);
+            }
+            widgetIdRef.current = (window as any).turnstile.render(turnstileRef.current, {
+                sitekey: TURNSTILE_SITE_KEY,
+                theme: 'dark',
+                callback: (token: string) => setCaptchaToken(token),
+                'expired-callback': () => setCaptchaToken(null),
+                'error-callback': () => setCaptchaToken(null),
+            });
+        }
+    }, [TURNSTILE_SITE_KEY]);
+
+    // Load Turnstile script
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        if (document.getElementById('cf-turnstile-script')) {
+            // Script already loaded, just render
+            renderTurnstile();
+            return;
+        }
+        const script = document.createElement('script');
+        script.id = 'cf-turnstile-script';
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.onload = () => renderTurnstile();
+        document.head.appendChild(script);
+    }, [renderTurnstile]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -42,7 +84,8 @@ export default function ContactForm() {
                 body: JSON.stringify({
                     ...formData,
                     type: formType,
-                    subject: formType === 'BOOKING' ? `Meeting Request: ${formData.subject}` : formData.subject
+                    subject: formType === 'BOOKING' ? `Meeting Request: ${formData.subject}` : formData.subject,
+                    captchaToken
                 }),
             });
 
@@ -54,6 +97,11 @@ export default function ContactForm() {
 
             setStatus('success');
             setFormData({ name: '', email: '', subject: '', message: '', date: '', time: '' });
+            setCaptchaToken(null);
+            // Reset turnstile widget
+            if ((window as any).turnstile && widgetIdRef.current !== null) {
+                (window as any).turnstile.reset(widgetIdRef.current);
+            }
 
             // GA4 conversion events
             if (formType === 'BOOKING') {
@@ -167,6 +215,7 @@ export default function ContactForm() {
                                         name="date"
                                         value={formData.date}
                                         onChange={handleChange}
+                                        min={today}
                                         className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all [color-scheme:dark]"
                                     />
                                 </div>
@@ -221,8 +270,19 @@ export default function ContactForm() {
                             </div>
                         )}
 
+                        {/* Cloudflare Turnstile CAPTCHA */}
+                        <div className="flex items-center gap-3">
+                            <div ref={turnstileRef} />
+                            {captchaToken && (
+                                <div className="flex items-center gap-2 text-emerald-400 text-xs font-medium">
+                                    <ShieldCheck className="w-4 h-4" />
+                                    Verified
+                                </div>
+                            )}
+                        </div>
+
                         <button
-                            disabled={status === 'loading'}
+                            disabled={status === 'loading' || !captchaToken}
                             type="submit"
                             className="w-full bg-light-blue text-black font-bold py-5 rounded-2xl hover:bg-white transition-all transform hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed group duration-300 shadow-lg shadow-light-blue/10"
                         >
