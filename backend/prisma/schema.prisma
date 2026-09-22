@@ -414,3 +414,111 @@ model AIAgent {
 
   @@map("ai_agents")
 }
+
+// ============================================================
+// PORTFOLIO — Client work showcase (portfolio site)
+// ============================================================
+
+model PortfolioProject {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  clientName      String
+  category        String   @default("Web Development")
+  industry        String?
+
+  // Copy
+  summary         String   @db.Text
+  description     String   @db.Text
+  challenge       String?  @db.Text
+  solution        String?  @db.Text
+  outcome         String?  @db.Text
+
+  // Media
+  heroImage       String?
+  heroImageId     String?
+  thumbnail       String?
+  thumbnailId     String?
+  videoUrl        String?
+
+  // Client brand
+  clientLogo      String?
+  clientLogoId    String?
+  brandColor      String   @default("#AED6F1")
+
+  // Links
+  liveUrl         String?
+  caseStudyUrl    String?
+  repoUrl         String?
+
+  // Meta
+  year            String?
+  duration        String?
+  teamSize        String?
+  techStack       String[]
+  services        String[]
+
+  // Display
+  status          ProjectStatus @default(PUBLISHED)
+  featured        Boolean       @default(false)
+  order           Int           @default(0)
+
+  // Relations
+  images          ProjectImage[]
+  metrics         ProjectMetric[]
+  testimonial     ProjectTestimonial?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status])
+  @@index([featured])
+  @@map("portfolio_projects")
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  url       String
+  publicId  String?
+  caption   String?
+  order     Int     @default(0)
+
+  project   PortfolioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_images")
+}
+
+model ProjectMetric {
+  id        String  @id @default(cuid())
+  projectId String
+  value     String  // e.g. "+240%"
+  label     String  // e.g. "Conversion lift"
+  order     Int     @default(0)
+
+  project   PortfolioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_metrics")
+}
+
+model ProjectTestimonial {
+  id          String  @id @default(cuid())
+  projectId   String  @unique
+  quote       String  @db.Text
+  author      String
+  role        String?
+  company     String?
+  avatar      String?
+  avatarId    String?
+
+  project     PortfolioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("project_testimonials")
+}

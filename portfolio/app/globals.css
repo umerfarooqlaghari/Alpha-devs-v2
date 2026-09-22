@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ALPHA DEVS — PORTFOLIO DESIGN SYSTEM
+   Monochrome editorial.
+
+   Colour is a deliberate scarcity here. The ground is near-black, the type is
+   warm bone, and exactly one signal colour appears — a handful of times per
+   page. Client imagery is desaturated by default and only regains colour on
+   hover, so a grid of uploaded screenshots reads as one composition instead of
+   a swatch book. Each case study is then allowed its client's single accent,
+   because only one is ever on screen at a time.
+
+   Component classes live in @layer components so Tailwind utilities always win
+   at call sites.
+   ========================================================================== */
+
+@theme {
+  /* Ground */
+  --color-ink:     #08080A;
+  --color-ink-2:   #0C0C10;
+  --color-ink-3:   #14141A;
+
+  /* Type — warm off-white, closer to paper than to screen white */
+  --color-bone:    #EDEBE6;
+  --color-ash:     #8B8981;
+  --color-ash-dim: #5B5A55;
+
+  /* The single accent. Used sparingly and on purpose. */
+  --color-signal:  #D9583B;
+
+  /* Fonts */
+  --font-sans:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io:       cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  :root {
+    --hairline:     rgba(237, 235, 230, 0.10);
+    --hairline-lit: rgba(237, 235, 230, 0.22);
+    --surface:      rgba(237, 235, 230, 0.026);
+    --shell:        clamp(1.25rem, 5vw, 6rem);
+    color-scheme: dark;
+  }
+
+  * { border-color: var(--hairline); }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--color-bone); color: var(--color-ink); }
+
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink); }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(237, 235, 230, 0.14);
+    border: 3px solid var(--color-ink);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(237, 235, 230, 0.26); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+
+  /* ---------------------------------------------------------------- Layout */
+
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--shell);
+  }
+
+  /* A rule with a mono label sitting on it — the section marker for the page. */
+  .rule {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  /* ------------------------------------------------------------ Typography */
+
+  .mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ash-dim);
+  }
+
+  .display {
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.88;
+  }
+
+  .serif {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  /* ------------------------------------------------------------- Materials */
+
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    backdrop-filter: blur(24px) saturate(120%);
+    -webkit-backdrop-filter: blur(24px) saturate(120%);
+  }
+
+  .lit-edge { position: relative; }
+  .lit-edge::before {
+    content: "";
+    position: absolute;
+    inset-inline: 10%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--hairline-lit), transparent);
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------- Film texture */
+
+  /* Real grain. The previous version used mix-blend-mode: overlay, which
+     collapses to nothing over a near-black page — the tile below carries its
+     speckles in the alpha channel instead, so it is actually visible. */
+  .grain {
+    position: fixed;
+    top: -100%; left: -100%;
+    width: 300%; height: 300%;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url("/noise.png");
+    background-size: 160px 160px;
+    opacity: 0.42;
+    will-change: transform;
+    animation: grain-drift 900ms steps(5) infinite;
+  }
+
+  /* Vignette — pulls the eye to the centre column and hides the page edges. */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 120% 85% at 50% 40%, transparent 42%, rgba(0,0,0,0.55) 100%);
+  }
+
+  /* A barely-there horizontal texture, like paper tooth under raking light. */
+  .tooth {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(237,235,230,0.016) 0px,
+      rgba(237,235,230,0.016) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  .grid-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(237,235,230,0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(237,235,230,0.032) 1px, transparent 1px);
+    background-size: 7.5rem 7.5rem;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
+  }
+
+  /* ---------------------------------------------------------------- Images */
+
+  /* Desaturated by default, colour on hover. This is what keeps a wall of
+     client screenshots from turning into a swatch book. */
+  .duo {
+    filter: grayscale(1) contrast(1.08) brightness(0.86);
+    transition: filter 0.8s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+  }
+  .group:hover .duo,
+  .duo:hover { filter: grayscale(0) contrast(1.02) brightness(1); }
+
+  /* Warm wash over media so greys read as paper rather than as dead pixels. */
+  .wash { position: relative; }
+  .wash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(8,8,10,0.06), rgba(8,8,10,0.62));
+    transition: opacity 0.7s var(--ease-out-expo);
+  }
+  .group:hover .wash::after { opacity: 0.55; }
+
+  /* ----------------------------------------------------------------- Cards */
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    transition: border-color 0.5s ease, background-color 0.5s ease;
+  }
+  .card:hover { border-color: var(--hairline-lit); background: rgba(237,235,230,0.045); }
+
+  /* ----------------------------------------------------------------- Chips */
+
+  .chip {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--hairline);
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--color-ash);
+    white-space: nowrap;
+    transition: color 0.35s ease, border-color 0.35s ease;
+  }
+  .chip:hover { color: var(--color-bone); border-color: var(--hairline-lit); }
+
+  /* --------------------------------------------------------------- Buttons */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: all 0.5s var(--ease-out-expo);
+  }
+
+  .btn-primary { background: var(--color-bone); color: var(--color-ink); }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+  .btn-ghost { border: 1px solid var(--hairline-lit); color: var(--color-bone); }
+  .btn-ghost:hover { background: rgba(237,235,230,0.06); transform: translateY(-2px); }
+
+  /* An underline that wipes in from the left on hover. */
+  .wipe {
+    position: relative;
+    display: inline-block;
+  }
+  .wipe::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    height: 1px; width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  .wipe:hover::after, .group:hover .wipe::after { transform: scaleX(1); }
+
+  /* ------------------------------------------------------------ Work index */
+
+  .row {
+    position: relative;
+    display: grid;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--hairline);
+    transition: color 0.5s var(--ease-out-expo);
+  }
+  .row > * { min-width: 0; }
+  .row-title { transition: transform 0.6s var(--ease-out-expo), opacity 0.4s ease; }
+  .row:hover .row-title { transform: translateX(1.25rem); }
+  .index-list:hover .row { color: var(--color-ash-dim); }
+  .index-list:hover .row:hover { color: var(--color-bone); }
+
+  /* The floating preview that tracks the cursor across the index. */
+  .peek {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 40;
+    width: 22rem;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.94);
+    transition: opacity 0.4s ease, transform 0.6s var(--ease-out-expo);
+    border: 1px solid var(--hairline-lit);
+    will-change: transform;
+  }
+  .peek.on { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1); }
+
+  /* Desaturated like everything else, but not dimmed — this one is the focus. */
+  .peek-img { filter: grayscale(1) contrast(1.06) brightness(1.06); }
+
+  /* ---------------------------------------------------------------- Motion */
+
+  .reveal { min-width: 0; }
+
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+    transition-delay: var(--delay, 0ms);
+  }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* Headline that wipes up from a clipped baseline. */
+  .js .rise { overflow: hidden; display: block; }
+  .js .rise > * {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 1.1s var(--ease-out-expo);
+    transition-delay: var(--delay, 0ms);
+  }
+  .js .rise.in > * { transform: none; }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-x 48s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  .edge-fade {
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes grain-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(-3%, -4%, 0); }
+  40%  { transform: translate3d(-8%, 2%, 0); }
+  60%  { transform: translate3d(4%, -6%, 0); }
+  80%  { transform: translate3d(-2%, 5%, 0); }
+  100% { transform: translate3d(3%, -2%, 0); }
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .rise > *  { transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  .grain { animation: none; }
+  .peek { transition: opacity 0.2s ease; }
+  .row:hover .row-title { transform: none; }
+  .duo { transition: none; }
+}

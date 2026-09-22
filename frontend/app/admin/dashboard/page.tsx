@@ -13,6 +13,7 @@ import OptimizationManager from '@/components/admin/OptimizationManager';
 import BlogManager from '@/components/admin/BlogManager';
 import FAQManager from '@/components/admin/FAQManager';
 import AIAgentManager from '@/components/admin/AIAgentManager';
+import PortfolioManager from '@/components/admin/PortfolioManager';
 import {
     LayoutDashboard,
     Briefcase,
@@ -26,7 +27,8 @@ import {
     Search,
     HelpCircle,
     BarChart3,
-    Bot
+    Bot,
+    FolderKanban
 } from 'lucide-react';
 
 export default function DashboardPage() {
@@ -51,6 +53,7 @@ export default function DashboardPage() {
     const tabs = [
         { id: 'analytics', name: 'Analytics', icon: BarChart3 },
         { id: 'ai-agents', name: 'AI Agents', icon: Bot },
+        { id: 'portfolio', name: 'Portfolio', icon: FolderKanban },
         { id: 'blogs', name: 'Blog Posts', icon: FileText },
         { id: 'faqs', name: 'FAQs', icon: HelpCircle },
         { id: 'optimization', name: 'SEO & AEO', icon: Globe },
@@ -84,6 +87,8 @@ export default function DashboardPage() {
                 );
             case 'ai-agents':
                 return <AIAgentManager />;
+            case 'portfolio':
+                return <PortfolioManager />;
             case 'blogs':
                 return <BlogManager />;
             case 'faqs':
