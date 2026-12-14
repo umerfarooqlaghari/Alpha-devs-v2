@@ -22,7 +22,7 @@ export default async function FAQPage() {
     const data = await getOptimizationData('/faq');
 
     return (
-        <div className="min-h-screen bg-cream">
+        <div className="min-h-screen bg-anthracite">
             {data?.structuredData && (
                 <script
                     type="application/ld+json"

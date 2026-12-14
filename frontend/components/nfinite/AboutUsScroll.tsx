@@ -179,7 +179,7 @@ export default function AboutUsScroll() {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative w-full h-[250vh] bg-[#121212]">
+        <section ref={containerRef} className="relative w-full h-[250vh] bg-anthracite">
             <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
                 <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
@@ -193,7 +193,7 @@ export default function AboutUsScroll() {
                                 } ${section.align === "left" ? "md:left-0 md:right-auto md:text-left" : "md:right-0 md:left-auto md:text-right"
                                 } text-center md:text-inherit`}
                         >
-                            <span className="text-light-blue text-xs md:text-sm font-bold tracking-[0.4em] uppercase mb-4 block">
+                            <span className="text-ash-gray text-xs md:text-sm font-bold tracking-[0.4em] uppercase mb-4 block">
                                 {section.subtitle}
                             </span>
                             <h2 className="text-3xl md:text-7xl font-bold text-white mb-6 uppercase tracking-tight">
@@ -211,7 +211,7 @@ export default function AboutUsScroll() {
                     {sections.map((_, idx) => (
                         <div
                             key={idx}
-                            className={`w-1 h-8 rounded-full transition-all duration-500 ${activePhase === idx ? "bg-light-blue h-12" : "bg-white/10"
+                            className={`w-1 h-8 rounded-full transition-all duration-500 ${activePhase === idx ? "bg-ash-gray h-12" : "bg-white/10"
                                 }`}
                         />
                     ))}

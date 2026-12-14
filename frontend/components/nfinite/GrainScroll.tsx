@@ -223,7 +223,7 @@ export default function GrainScroll() {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative w-full h-[500vh] bg-[#121212]">
+        <section ref={containerRef} className="relative w-full h-[500vh] bg-anthracite">
             <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
                 <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
@@ -237,7 +237,7 @@ export default function GrainScroll() {
                                 : "opacity-0 translate-y-12 filter blur-md scale-95"
                                 }`}
                         >
-                            <span className="text-xs md:text-sm font-bold tracking-[0.4em] text-light-blue uppercase mb-4 md:mb-6 block drop-shadow-lg">
+                            <span className="text-xs md:text-sm font-bold tracking-[0.4em] text-ash-gray uppercase mb-4 md:mb-6 block drop-shadow-lg">
                                 {step.phase}
                             </span>
                             <h2 className="text-3xl sm:text-5xl md:text-8xl font-bold text-white mb-4 md:mb-8 tracking-tighter leading-tight drop-shadow-2xl">

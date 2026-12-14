@@ -28,7 +28,7 @@ export default function AboutUsHero() {
     }, []);
 
     return (
-        <section className="relative pt-40 pb-20 px-6 md:px-12 bg-[#121212] overflow-hidden min-h-[60vh] flex items-center justify-center">
+        <section className="relative pt-40 pb-20 px-6 md:px-12 bg-anthracite overflow-hidden min-h-[60vh] flex items-center justify-center">
             {/* Background Media */}
             <div className="absolute inset-0 z-0">
                 {media.video ? (
@@ -36,11 +36,11 @@ export default function AboutUsHero() {
                 ) : media.image ? (
                     <img src={media.image} alt="Background" className="w-full h-full object-cover opacity-40" />
                 ) : null}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#121212] pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-anthracite pointer-events-none" />
             </div>
 
             <div className="max-w-7xl mx-auto relative z-10 text-center">
-                <span className="text-sm font-bold tracking-[0.4em] text-light-blue uppercase mb-6 block">
+                <span className="text-sm font-bold tracking-[0.4em] text-ash-gray uppercase mb-6 block">
                     Our Story
                 </span>
                 <h1 className="text-6xl md:text-9xl font-bold text-white mb-8 tracking-tighter leading-tight">

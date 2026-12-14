@@ -122,10 +122,10 @@ export default function ServicesMarquee() {
     }, [isHovered, services.length]);
 
     return (
-        <section className="w-full py-24 bg-cream overflow-hidden">
+        <section className="w-full py-24 bg-anthracite overflow-hidden">
             <div className="mb-12 px-6 max-w-6xl mx-auto">
-                <h2 className="text-3xl md:text-5xl font-bold text-dark-navy mb-4">Our Services</h2>
-                <p className="text-dark-navy/60 text-lg">Comprehensive technology solutions for the modern enterprise.</p>
+                <h2 className="text-3xl md:text-5xl font-bold text-off-white mb-4">Our Services</h2>
+                <p className="text-off-white/60 text-lg">Comprehensive technology solutions for the modern enterprise.</p>
             </div>
 
             <div className="relative max-w-6xl mx-auto px-6">

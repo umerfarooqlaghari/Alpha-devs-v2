@@ -27,7 +27,7 @@ export default async function ContactPage() {
     const data = await getOptimizationData('/contact');
 
     return (
-        <main className="min-h-screen bg-cream selection:bg-light-blue selection:text-black">
+        <main className="min-h-screen bg-anthracite selection:bg-ash-gray selection:text-black">
             {data?.structuredData && (
                 <script
                     type="application/ld+json"
@@ -56,12 +56,12 @@ export default async function ContactPage() {
                 {/* FAQ / Additional Support Section */}
                 <section className="py-24 border-t border-white/5">
                     <div className="max-w-7xl mx-auto px-6 text-center">
-                        <div className="inline-flex items-center gap-2 bg-light-blue/10 px-4 py-2 rounded-full text-light-blue text-xs font-bold mb-8">
+                        <div className="inline-flex items-center gap-2 bg-ash-gray/10 px-4 py-2 rounded-full text-ash-gray text-xs font-bold mb-8">
                             <MessageSquare className="w-4 h-4" />
                             SUPPORT 24/7
                         </div>
                         <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Need instant help?</h2>
-                        <p className="text-dark-navy/50 mb-12 max-w-lg mx-auto">
+                        <p className="text-off-white/50 mb-12 max-w-lg mx-auto">
                             Check our documentation or reach out to our dedicated support team for technical assistance.
                         </p>
                         <a href="mailto:support@alpha-devs.cloud" className="px-10 py-4 border-2 border-white/10 rounded-2xl text-white font-bold hover:bg-white hover:text-black hover:border-white transition-all inline-block">

@@ -446,7 +446,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
             {/* Header */}
             <div className="px-5 py-3.5 bg-white/[0.02] border-b border-white/5 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-light-blue/20 flex items-center justify-center text-light-blue">
+                    <div className="w-9 h-9 rounded-full bg-ash-gray/20 flex items-center justify-center text-ash-gray">
                         <Bot className="w-5 h-5" />
                     </div>
                     <div>
@@ -479,7 +479,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                             >
                                 <div className={`flex gap-2.5 max-w-[88%] ${msg.sender === "user" ? "flex-row-reverse" : ""}`}>
                                     <div className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center ${
-                                        msg.sender === "user" ? "bg-white/10 text-white" : "bg-light-blue/20 text-light-blue"
+                                        msg.sender === "user" ? "bg-white/10 text-white" : "bg-ash-gray/20 text-ash-gray"
                                     }`}>
                                         {msg.sender === "user" ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
                                     </div>
@@ -490,7 +490,7 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                                     }`}>
                                         {msg.isLoading ? (
                                             <div className="flex items-center gap-2">
-                                                <Loader className="w-4 h-4 animate-spin text-light-blue" />
+                                                <Loader className="w-4 h-4 animate-spin text-ash-gray" />
                                                 <span>{msg.text}</span>
                                             </div>
                                         ) : (
@@ -519,13 +519,13 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                                                 whileTap={{ scale: 0.99 }}
                                                 onClick={() => handleOptionClick(option)}
                                                 disabled={isLoadingAgent}
-                                                className="w-full text-left py-2.5 px-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-light-blue/40 text-white/90 text-xs font-medium transition-all duration-200 flex items-center justify-between group cursor-pointer disabled:opacity-50"
+                                                className="w-full text-left py-2.5 px-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-ash-gray/40 text-white/90 text-xs font-medium transition-all duration-200 flex items-center justify-between group cursor-pointer disabled:opacity-50"
                                             >
                                                 <span className="truncate pr-2">{option}</span>
                                                 {option.includes("☎️") ? (
-                                                    <Phone className="w-3.5 h-3.5 shrink-0 text-light-blue opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
+                                                    <Phone className="w-3.5 h-3.5 shrink-0 text-ash-gray opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
                                                 ) : (
-                                                    <ChevronRight className="w-3.5 h-3.5 shrink-0 text-gray-500 group-hover:text-light-blue transition-colors" />
+                                                    <ChevronRight className="w-3.5 h-3.5 shrink-0 text-gray-500 group-hover:text-ash-gray transition-colors" />
                                                 )}
                                             </motion.button>
                                         ))}
@@ -556,12 +556,12 @@ export default function ChatBot({ onClose }: ChatBotProps) {
                         onChange={(e) => setInputValue(e.target.value)}
                         placeholder="Ask me anything..."
                         disabled={isLoadingAgent}
-                        className="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs placeholder-gray-500 focus:outline-none focus:border-light-blue transition-colors disabled:opacity-50"
+                        className="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs placeholder-gray-500 focus:outline-none focus:border-ash-gray transition-colors disabled:opacity-50"
                     />
                     <button
                         type="submit"
                         disabled={!inputValue.trim() || isLoadingAgent}
-                        className="p-2.5 rounded-xl bg-white/10 hover:bg-light-blue hover:text-black text-white transition-all disabled:opacity-30 disabled:hover:bg-white/10 disabled:hover:text-white cursor-pointer disabled:cursor-not-allowed shrink-0"
+                        className="p-2.5 rounded-xl bg-white/10 hover:bg-ash-gray hover:text-black text-white transition-all disabled:opacity-30 disabled:hover:bg-white/10 disabled:hover:text-white cursor-pointer disabled:cursor-not-allowed shrink-0"
                         aria-label="Send message"
                     >
                         <Send className="w-3.5 h-3.5" />

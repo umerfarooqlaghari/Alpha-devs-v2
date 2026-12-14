@@ -42,11 +42,11 @@ export default function FAQContent() {
     );
 
     return (
-        <main className="min-h-screen bg-cream">
+        <main className="min-h-screen bg-anthracite">
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-24 pb-12 md:pt-32 md:pb-20 overflow-hidden bg-cream px-4 sm:px-6 md:px-12">
+            <section className="relative pt-24 pb-12 md:pt-32 md:pb-20 overflow-hidden bg-anthracite px-4 sm:px-6 md:px-12">
                 <div className="absolute inset-0 opacity-20">
                     <div className="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-indigo-500 rounded-full blur-[120px]" />
                     <div className="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-purple-500 rounded-full blur-[120px]" />

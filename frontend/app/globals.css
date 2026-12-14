@@ -1,30 +1,33 @@
 @import "tailwindcss";
 
+/*
+ * Colour tokens are named after the colour they hold. The old names
+ * (cream, dark-navy, light-blue, neon-*) described a light theme that no
+ * longer exists, e.g. "cream" was the near-black page background.
+ */
 @theme {
-  --color-cream: #121212;
-  /* Deep Anthracite */
-  --color-dark-navy: #E0E0E0;
-  /* Soft Off-white text */
-  --color-light-blue: #B2BEB5;
-  /* Ash Gray */
-  --color-charcoal: #2D2D2D;
-  --color-neon-purple: #D7BDE2;
-  /* Muted Lavender */
-  --color-neon-cyan: #AED6F1;
-  /* Soft Blue */
+  --color-anthracite: #121212; /* page background (was: cream) */
+  --color-off-white: #E0E0E0;  /* body text (was: dark-navy) */
+  --color-ash-gray: #B2BEB5;   /* primary accent (was: light-blue) */
+  --color-charcoal: #2D2D2D;   /* raised surfaces */
+  --color-lavender: #D7BDE2;   /* secondary accent (was: neon-purple) */
+  --color-sky: #AED6F1;        /* secondary accent (was: neon-cyan) */
+}
 
-  --font-plus-jakarta: var(--font-plus-jakarta);
+/* `inline` so the utility resolves the next/font variable set on <html>. */
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --background: var(--color-cream);
-  --foreground: var(--color-dark-navy);
+  --background: var(--color-anthracite);
+  --foreground: var(--color-off-white);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-plus-jakarta), sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 

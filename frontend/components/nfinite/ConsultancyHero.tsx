@@ -25,14 +25,14 @@ export default function ConsultancyHero() {
     }, []);
 
     return (
-        <section className="relative pt-40 pb-20 px-6 md:px-12 bg-[#121212] overflow-hidden min-h-[80vh] flex items-center">
+        <section className="relative pt-40 pb-20 px-6 md:px-12 bg-anthracite overflow-hidden min-h-[80vh] flex items-center">
             <div className="max-w-7xl mx-auto relative z-10 w-full">
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
                     <div className="flex flex-col items-start gap-6 max-w-4xl">
                         <motion.span
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="text-sm font-bold tracking-[0.4em] text-light-blue uppercase"
+                            className="text-sm font-bold tracking-[0.4em] text-ash-gray uppercase"
                         >
                             Strategic Product Consultancy
                         </motion.span>
@@ -63,7 +63,7 @@ export default function ConsultancyHero() {
                             className="flex gap-4 mt-8"
                         >
                             <a href="/contact?type=booking">
-                                <button className="px-8 py-4 bg-light-blue text-black font-bold rounded-full hover:bg-white transition-all duration-300 flex items-center gap-2 group shadow-lg shadow-light-blue/20">
+                                <button className="px-8 py-4 bg-ash-gray text-black font-bold rounded-full hover:bg-white transition-all duration-300 flex items-center gap-2 group shadow-lg shadow-ash-gray/20">
                                     Book a Discovery Call
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </button>
@@ -86,7 +86,7 @@ export default function ConsultancyHero() {
             </div>
 
             {/* Background elements */}
-            <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-light-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
+            <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-ash-gray/5 blur-[120px] rounded-full pointer-events-none"></div>
             <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
         </section>
     );

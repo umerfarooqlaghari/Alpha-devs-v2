@@ -115,7 +115,7 @@ export default function Navbar() {
                 <div className="flex-1 flex items-center justify-end gap-3">
                     {!isContactPage && (
                         <Link href="/contact?type=booking" data-track="nav-cta-booking" onClick={() => gtagEvent('book_a_call_click', { event_category: 'navbar', event_label: 'desktop' })}>
-                            <button className={`${isLightPage ? 'bg-black text-white' : 'bg-light-blue text-black'} hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 border border-transparent whitespace-nowrap`}>
+                            <button className={`${isLightPage ? 'bg-black text-white' : 'bg-ash-gray text-black'} hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 border border-transparent whitespace-nowrap`}>
                                 Book a Call
                             </button>
                         </Link>
@@ -224,7 +224,7 @@ export default function Navbar() {
                     </div>
                     {!isContactPage && (
                         <Link href="/contact?type=booking" onClick={() => { setIsMenuOpen(false); gtagEvent('book_a_call_click', { event_category: 'navbar', event_label: 'mobile' }); }} className="mt-10 inline-flex">
-                            <span className={`${isLightPage ? "bg-black text-white" : "bg-light-blue text-black"} px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 border border-transparent whitespace-nowrap`}>
+                            <span className={`${isLightPage ? "bg-black text-white" : "bg-ash-gray text-black"} px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 border border-transparent whitespace-nowrap`}>
                                 Book a Call
                             </span>
                         </Link>

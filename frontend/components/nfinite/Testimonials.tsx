@@ -13,12 +13,12 @@ function truncateQuote(text: string, maxLength = 200): string {
 
 // Assign brand accent colors to avatars round-robin
 const AVATAR_ACCENTS = [
-    { bg: "bg-neon-purple/20", text: "text-neon-purple", ring: "ring-neon-purple/30" },
-    { bg: "bg-neon-cyan/20",   text: "text-neon-cyan",   ring: "ring-neon-cyan/30"   },
-    { bg: "bg-light-blue/20",  text: "text-light-blue",  ring: "ring-light-blue/30"  },
-    { bg: "bg-neon-purple/20", text: "text-neon-purple", ring: "ring-neon-purple/30" },
-    { bg: "bg-neon-cyan/20",   text: "text-neon-cyan",   ring: "ring-neon-cyan/30"   },
-    { bg: "bg-light-blue/20",  text: "text-light-blue",  ring: "ring-light-blue/30"  },
+    { bg: "bg-lavender/20", text: "text-lavender", ring: "ring-lavender/30" },
+    { bg: "bg-sky/20",   text: "text-sky",   ring: "ring-sky/30"   },
+    { bg: "bg-ash-gray/20",  text: "text-ash-gray",  ring: "ring-ash-gray/30"  },
+    { bg: "bg-lavender/20", text: "text-lavender", ring: "ring-lavender/30" },
+    { bg: "bg-sky/20",   text: "text-sky",   ring: "ring-sky/30"   },
+    { bg: "bg-ash-gray/20",  text: "text-ash-gray",  ring: "ring-ash-gray/30"  },
 ];
 
 interface TestimonialData {
@@ -34,11 +34,11 @@ function StarRating() {
     return (
         <div className="flex items-center gap-0.5 mt-1.5">
             {[...Array(5)].map((_, i) => (
-                <svg key={i} className="w-3.5 h-3.5 fill-neon-purple text-neon-purple" viewBox="0 0 20 20">
+                <svg key={i} className="w-3.5 h-3.5 fill-lavender text-lavender" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
             ))}
-            <span className="text-[11px] text-neon-purple font-semibold ml-1">5.0</span>
+            <span className="text-[11px] text-lavender font-semibold ml-1">5.0</span>
         </div>
     );
 }
@@ -59,10 +59,10 @@ function TestimonialCard({ t, idx }: { t: TestimonialData; idx: number }) {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: idx * 0.08 }}
             className="relative flex flex-col bg-charcoal border border-white/[0.07] rounded-2xl p-5 sm:p-6 gap-4
-                       hover:border-light-blue/20 hover:bg-charcoal/80 transition-all duration-300 group"
+                       hover:border-ash-gray/20 hover:bg-charcoal/80 transition-all duration-300 group"
         >
             {/* Quote mark — top right */}
-            <div className="absolute top-4 right-4 text-neon-purple/15 group-hover:text-neon-purple/25 transition-colors pointer-events-none">
+            <div className="absolute top-4 right-4 text-lavender/15 group-hover:text-lavender/25 transition-colors pointer-events-none">
                 <svg className="w-9 h-9 fill-current" viewBox="0 0 40 40">
                     <path d="M0 20C0 8.954 8.954 0 20 0h4v8h-4c-6.627 0-12 5.373-12 12v2h16v18H0V20zm24 0c0-11.046 8.954-20 20-20h4v8h-4c-6.627 0-12 5.373-12 12v2h16v18H24V20z" />
                 </svg>
@@ -87,10 +87,10 @@ function TestimonialCard({ t, idx }: { t: TestimonialData; idx: number }) {
                 )}
 
                 <div className="min-w-0">
-                    <p className="text-dark-navy font-bold text-sm sm:text-base leading-tight truncate">
+                    <p className="text-off-white font-bold text-sm sm:text-base leading-tight truncate">
                         {t.author}
                     </p>
-                    <p className="text-light-blue text-xs mt-0.5 leading-snug">
+                    <p className="text-ash-gray text-xs mt-0.5 leading-snug">
                         {t.role}, {t.company}
                     </p>
                     <StarRating />
@@ -101,7 +101,7 @@ function TestimonialCard({ t, idx }: { t: TestimonialData; idx: number }) {
             <div className="h-px bg-white/[0.06]" />
 
             {/* Quote text */}
-            <p className="text-dark-navy/70 text-xs sm:text-sm leading-relaxed flex-1">
+            <p className="text-off-white/70 text-xs sm:text-sm leading-relaxed flex-1">
                 "{truncateQuote(t.quote)}"
             </p>
         </motion.div>
@@ -131,11 +131,11 @@ export default function Testimonials() {
         fetchTestimonials();
     }, []);
 
-    if (loading) return <div className="py-32 text-center text-light-blue/50 text-sm">Loading testimonials...</div>;
+    if (loading) return <div className="py-32 text-center text-ash-gray/50 text-sm">Loading testimonials...</div>;
     if (testimonials.length === 0) return null;
 
     return (
-        <section className="bg-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+        <section className="bg-anthracite py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
             <div className="max-w-6xl mx-auto">
 
                 {/* Header */}
@@ -146,14 +146,14 @@ export default function Testimonials() {
                     transition={{ duration: 0.5 }}
                     className="mb-12 sm:mb-16 text-center"
                 >
-                    <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-light-blue mb-4">
-                        <span className="w-5 sm:w-6 h-px bg-light-blue" />
+                    <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-ash-gray mb-4">
+                        <span className="w-5 sm:w-6 h-px bg-ash-gray" />
                         Client Testimonials
-                        <span className="w-5 sm:w-6 h-px bg-light-blue" />
+                        <span className="w-5 sm:w-6 h-px bg-ash-gray" />
                     </span>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-dark-navy leading-tight">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-off-white leading-tight">
                         What Our{" "}
-                        <span className="text-light-blue italic">Clients Are Saying</span>
+                        <span className="text-ash-gray italic">Clients Are Saying</span>
                     </h2>
                 </motion.div>
 

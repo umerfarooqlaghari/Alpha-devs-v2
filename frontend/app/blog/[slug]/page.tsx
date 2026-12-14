@@ -46,11 +46,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     const estimatedReadTime = Math.ceil(post.content.split(' ').length / 200);
 
     return (
-        <main className="min-h-screen bg-cream">
+        <main className="min-h-screen bg-anthracite">
             <Navbar />
             <article>
                 {/* Post Header */}
-                <header className="relative pt-24 pb-12 md:pt-32 md:pb-16 bg-cream overflow-hidden px-4 sm:px-6 md:px-12">
+                <header className="relative pt-24 pb-12 md:pt-32 md:pb-16 bg-anthracite overflow-hidden px-4 sm:px-6 md:px-12">
                     <div className="absolute inset-0 opacity-10">
                         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.2),transparent_50%)]" />
                     </div>

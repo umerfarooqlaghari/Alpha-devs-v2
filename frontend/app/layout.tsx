@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import { getOptimizationData } from "@/lib/optimization";
@@ -24,6 +25,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/**
+ * Plus Jakarta Sans, self-hosted (variable weight 200-800) so builds never
+ * depend on Google Fonts being reachable and there is no third-party request
+ * on first paint. Same approach as portfolio/.
+ */
+const plusJakartaSans = localFont({
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+  src: [
+    { path: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+});
+
 import FloatingAvatar from "@/components/nfinite/FloatingAvatar";
 import Script from "next/script";
 
@@ -35,7 +50,7 @@ export default async function RootLayout({
   const globalData = await getOptimizationData('*');
 
   return (
-    <html lang="en">
+    <html lang="en" className={plusJakartaSans.variable}>
       <head>
         {globalData?.structuredData && (
           <script

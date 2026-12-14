@@ -29,7 +29,7 @@ export default async function Home() {
   const data = await getOptimizationData('/');
 
   return (
-    <main className="min-h-screen bg-cream">
+    <main className="min-h-screen bg-anthracite">
       {data?.structuredData && (
         <script
           type="application/ld+json"

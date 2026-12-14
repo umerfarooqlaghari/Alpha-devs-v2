@@ -99,7 +99,7 @@ export default function BarrierTechnology() {
     }, []);
 
     return (
-        <section className="relative w-full py-32 bg-dark-navy overflow-hidden text-white">
+        <section className="relative w-full py-32 bg-off-white overflow-hidden text-white">
             {/* Background Canvas */}
             <canvas
                 ref={canvasRef}
@@ -117,15 +117,15 @@ export default function BarrierTechnology() {
                     </p>
                     <ul className="space-y-4">
                         <li className="flex items-center gap-3">
-                            <span className="w-2 h-2 bg-light-blue rounded-full" />
+                            <span className="w-2 h-2 bg-ash-gray rounded-full" />
                             <span className="text-lg">Zero Microplastics</span>
                         </li>
                         <li className="flex items-center gap-3">
-                            <span className="w-2 h-2 bg-light-blue rounded-full" />
+                            <span className="w-2 h-2 bg-ash-gray rounded-full" />
                             <span className="text-lg">PFAS-Free</span>
                         </li>
                         <li className="flex items-center gap-3">
-                            <span className="w-2 h-2 bg-light-blue rounded-full" />
+                            <span className="w-2 h-2 bg-ash-gray rounded-full" />
                             <span className="text-lg">Food Safe (FDA/BfR)</span>
                         </li>
                     </ul>

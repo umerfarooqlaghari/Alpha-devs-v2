@@ -45,23 +45,23 @@ export default function ServicesHero() {
                     </video>
                 )}
                 {/* Fallback/Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#121212]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-anthracite" />
             </div>
 
             {/* Content */}
             <div className="relative z-10 max-w-6xl mx-auto px-6 text-white w-full">
                 <div className="max-w-3xl">
-                    <span className="inline-block text-light-blue font-bold tracking-widest uppercase text-sm mb-4">
+                    <span className="inline-block text-ash-gray font-bold tracking-widest uppercase text-sm mb-4">
                         Instant • Scalable • Smart
                     </span>
                     <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight mb-8 text-balance">
                         Landscaping & smart <br />
-                        <span className="text-light-blue">AI-driven solutions</span>
+                        <span className="text-ash-gray">AI-driven solutions</span>
                     </h1>
 
                     <div className="flex flex-wrap gap-4">
                         <Link href="/about">
-                            <button className="bg-light-blue text-black px-8 py-4 rounded-full text-base font-bold transition-all duration-300 transform hover:scale-105 hover:bg-white">
+                            <button className="bg-ash-gray text-black px-8 py-4 rounded-full text-base font-bold transition-all duration-300 transform hover:scale-105 hover:bg-white">
                                 ABOUT US
                             </button>
                         </Link>
@@ -80,7 +80,7 @@ export default function ServicesHero() {
                             <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=100&q=80" alt="Tech" className="w-full h-full object-cover" />
                         </div>
                         <div>
-                            <p className="text-xs text-light-blue font-bold uppercase tracking-tighter mb-1">Featured</p>
+                            <p className="text-xs text-ash-gray font-bold uppercase tracking-tighter mb-1">Featured</p>
                             <h3 className="font-bold text-lg">AI Integration</h3>
                             <p className="text-sm opacity-60">Architect: Alpha Devs</p>
                         </div>

@@ -125,20 +125,20 @@ export default function ContactForm() {
     return (
         <div className="bg-white/[0.03] border border-white/5 p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden group shadow-2xl backdrop-blur-sm">
             {/* Background Accent */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-light-blue/5 rounded-full blur-3xl -z-0" />
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-ash-gray/5 rounded-full blur-3xl -z-0" />
 
             {status === 'success' ? (
                 <div className="text-center py-12 animate-in fade-in zoom-in duration-500">
-                    <div className="w-20 h-20 bg-light-blue/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <CheckCircle2 className="w-10 h-10 text-light-blue" />
+                    <div className="w-20 h-20 bg-ash-gray/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle2 className="w-10 h-10 text-ash-gray" />
                     </div>
                     <h3 className="text-3xl font-bold text-white mb-4">Message Sent!</h3>
-                    <p className="text-dark-navy/60 max-w-sm mx-auto mb-8">
+                    <p className="text-off-white/60 max-w-sm mx-auto mb-8">
                         Thank you for reaching out. We&apos;ve received your request and sent a confirmation email to your inbox.
                     </p>
                     <button
                         onClick={() => setStatus('idle')}
-                        className="text-light-blue font-bold tracking-widest uppercase text-xs hover:text-white transition-colors"
+                        className="text-ash-gray font-bold tracking-widest uppercase text-xs hover:text-white transition-colors"
                     >
                         Send another message
                     </button>
@@ -150,14 +150,14 @@ export default function ContactForm() {
                             <button
                                 type="button"
                                 onClick={() => setFormType('INQUIRY')}
-                                className={`px-6 py-2 rounded-xl text-xs font-bold transition-all ${formType === 'INQUIRY' ? 'bg-light-blue text-black shadow-lg shadow-light-blue/20' : 'text-white/40 hover:text-white'}`}
+                                className={`px-6 py-2 rounded-xl text-xs font-bold transition-all ${formType === 'INQUIRY' ? 'bg-ash-gray text-black shadow-lg shadow-ash-gray/20' : 'text-white/40 hover:text-white'}`}
                             >
                                 GENERAL INQUIRY
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setFormType('BOOKING')}
-                                className={`px-6 py-2 rounded-xl text-xs font-bold transition-all ${formType === 'BOOKING' ? 'bg-light-blue text-black shadow-lg shadow-light-blue/20' : 'text-white/40 hover:text-white'}`}
+                                className={`px-6 py-2 rounded-xl text-xs font-bold transition-all ${formType === 'BOOKING' ? 'bg-ash-gray text-black shadow-lg shadow-ash-gray/20' : 'text-white/40 hover:text-white'}`}
                             >
                                 BOOK A CALL
                             </button>
@@ -165,12 +165,12 @@ export default function ContactForm() {
 
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                             {formType === 'INQUIRY' ? (
-                                <>Let&apos;s start a <span className="text-light-blue italic">conversation.</span></>
+                                <>Let&apos;s start a <span className="text-ash-gray italic">conversation.</span></>
                             ) : (
-                                <>Schedule your <span className="text-light-blue italic">consultation.</span></>
+                                <>Schedule your <span className="text-ash-gray italic">consultation.</span></>
                             )}
                         </h2>
-                        <p className="text-dark-navy/50 text-sm max-w-md">
+                        <p className="text-off-white/50 text-sm max-w-md">
                             {formType === 'INQUIRY'
                                 ? "Fill out the form below and our team will get back to you within 24 hours."
                                 : "Pick a date and time that works for you, and we'll confirm the meeting via email."}
@@ -188,7 +188,7 @@ export default function ContactForm() {
                                     value={formData.name}
                                     onChange={handleChange}
                                     placeholder="John Doe"
-                                    className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all placeholder:text-white/10"
+                                    className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-ash-gray/50 transition-all placeholder:text-white/10"
                                 />
                             </div>
                             <div className="space-y-2">
@@ -200,7 +200,7 @@ export default function ContactForm() {
                                     value={formData.email}
                                     onChange={handleChange}
                                     placeholder="john@example.com"
-                                    className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all placeholder:text-white/10"
+                                    className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-ash-gray/50 transition-all placeholder:text-white/10"
                                 />
                             </div>
                         </div>
@@ -216,7 +216,7 @@ export default function ContactForm() {
                                         value={formData.date}
                                         onChange={handleChange}
                                         min={today}
-                                        className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all [color-scheme:dark]"
+                                        className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-ash-gray/50 transition-all [color-scheme:dark]"
                                     />
                                 </div>
                                 <div className="space-y-2">
@@ -227,7 +227,7 @@ export default function ContactForm() {
                                         name="time"
                                         value={formData.time}
                                         onChange={handleChange}
-                                        className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all [color-scheme:dark]"
+                                        className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-ash-gray/50 transition-all [color-scheme:dark]"
                                     />
                                 </div>
                             </div>
@@ -244,7 +244,7 @@ export default function ContactForm() {
                                 value={formData.subject}
                                 onChange={handleChange}
                                 placeholder={formType === 'BOOKING' ? "e.g. Project Strategy, API Audit" : "How can we help you?"}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all placeholder:text-white/10"
+                                className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-ash-gray/50 transition-all placeholder:text-white/10"
                             />
                         </div>
 
@@ -259,7 +259,7 @@ export default function ContactForm() {
                                 onChange={handleChange}
                                 placeholder={formType === 'BOOKING' ? "Briefly describe what you'd like to discuss..." : "Tell us about your project..."}
                                 rows={formType === 'BOOKING' ? 3 : 5}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-light-blue/50 transition-all placeholder:text-white/10 resize-none"
+                                className="w-full bg-white/[0.02] border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-ash-gray/50 transition-all placeholder:text-white/10 resize-none"
                             />
                         </div>
 
@@ -284,7 +284,7 @@ export default function ContactForm() {
                         <button
                             disabled={status === 'loading' || !captchaToken}
                             type="submit"
-                            className="w-full bg-light-blue text-black font-bold py-5 rounded-2xl hover:bg-white transition-all transform hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed group duration-300 shadow-lg shadow-light-blue/10"
+                            className="w-full bg-ash-gray text-black font-bold py-5 rounded-2xl hover:bg-white transition-all transform hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed group duration-300 shadow-lg shadow-ash-gray/10"
                         >
                             {status === 'loading' ? (
                                 <>
@@ -308,7 +308,7 @@ export default function ContactForm() {
                     { icon: <MapPin className="w-6 h-6" />, label: "Visit Us", value: "London, United Kingdom" },
                 ].map((item, idx) => (
                     <div key={idx} className="bg-white/[0.02] border border-white/5 p-8 rounded-3xl hover:bg-white/[0.05] transition-all group">
-                        <div className="w-12 h-12 bg-light-blue/10 rounded-2xl flex items-center justify-center text-light-blue mb-4 group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 bg-ash-gray/10 rounded-2xl flex items-center justify-center text-ash-gray mb-4 group-hover:scale-110 transition-transform">
                             {item.icon}
                         </div>
                         <h3 className="text-white/40 font-bold uppercase tracking-widest text-[10px] mb-2">{item.label}</h3>

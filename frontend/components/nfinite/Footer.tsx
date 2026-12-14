@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function Footer() {
     return (
-        <footer className="bg-light-blue pt-24 pb-8 px-6">
+        <footer className="bg-ash-gray pt-24 pb-8 px-6">
             <div className="max-w-6xl mx-auto">
 
                 {/* Top CTA Section */}

@@ -10,7 +10,7 @@ import Footer from "@/components/nfinite/Footer";
 
 export default function NotFound() {
     return (
-        <main className="min-h-screen bg-[#121212] overflow-hidden flex flex-col">
+        <main className="min-h-screen bg-anthracite overflow-hidden flex flex-col">
             <Navbar />
 
             <div className="flex-1 max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 py-20">
@@ -29,7 +29,7 @@ export default function NotFound() {
                     </p>
 
                     <Link href="/">
-                        <button className="px-10 py-5 bg-white text-black font-bold rounded-full hover:bg-light-blue hover:text-white transition-all duration-300 flex items-center gap-3 mx-auto md:mx-0 group">
+                        <button className="px-10 py-5 bg-white text-black font-bold rounded-full hover:bg-ash-gray hover:text-white transition-all duration-300 flex items-center gap-3 mx-auto md:mx-0 group">
                             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                             Go Back Home
                         </button>
@@ -60,7 +60,7 @@ export default function NotFound() {
                                 opacity: [0.05, 0.1, 0.05]
                             }}
                             transition={{ duration: 4, repeat: Infinity }}
-                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-light-blue blur-[120px] rounded-full -z-10"
+                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-ash-gray blur-[120px] rounded-full -z-10"
                         />
                     </div>
                 </motion.div>
@@ -69,7 +69,7 @@ export default function NotFound() {
             <Footer />
 
             {/* Decorative Elements */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-light-blue/5 blur-[150px] rounded-full pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-ash-gray/5 blur-[150px] rounded-full pointer-events-none"></div>
             <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-white/5 blur-[120px] rounded-full pointer-events-none"></div>
         </main>
     );

@@ -103,7 +103,7 @@ const phases = [
 
 export default function ConsultancyRoadmap() {
     return (
-        <section className="py-24 px-6 md:px-12 bg-[#121212] relative overflow-hidden">
+        <section className="py-24 px-6 md:px-12 bg-anthracite relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 <div className="mb-20">
                     <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">Our Roadmap to Success</h2>
@@ -135,12 +135,12 @@ export default function ConsultancyRoadmap() {
                                                 {phase.icon}
                                             </div>
                                             <div>
-                                                <span className="text-xs font-bold tracking-[0.2em] text-light-blue uppercase">{phase.subtitle}</span>
+                                                <span className="text-xs font-bold tracking-[0.2em] text-ash-gray uppercase">{phase.subtitle}</span>
                                                 <h3 className="text-2xl md:text-3xl font-bold text-white mt-1 uppercase leading-none tracking-tight">{phase.title}</h3>
                                             </div>
                                         </div>
 
-                                        <p className="text-light-blue font-bold text-sm mb-6 flex items-center gap-2">
+                                        <p className="text-ash-gray font-bold text-sm mb-6 flex items-center gap-2">
                                             <ChevronRight className="w-4 h-4" />
                                             {phase.shortDesc}
                                         </p>

@@ -18,7 +18,7 @@ export default function FloatingAvatar() {
                     animate={{ scale: 1, rotate: 0 }}
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     whileTap={{ scale: 0.9 }}
-                    className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-light-blue/30 bg-black/50 backdrop-blur-xl shadow-[0_0_30px_rgba(135,206,235,0.3)] group cursor-pointer"
+                    className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-ash-gray/30 bg-black/50 backdrop-blur-xl shadow-[0_0_30px_rgba(135,206,235,0.3)] group cursor-pointer"
                 >
                     <Image
                         src="/alpha-bot.png"
@@ -31,7 +31,7 @@ export default function FloatingAvatar() {
                     <motion.div
                         animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
                         transition={{ duration: 2, repeat: Infinity }}
-                        className="absolute inset-0 rounded-full border-2 border-light-blue"
+                        className="absolute inset-0 rounded-full border-2 border-ash-gray"
                     />
                 </motion.button>
 

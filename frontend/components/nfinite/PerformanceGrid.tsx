@@ -7,7 +7,7 @@ export default function PerformanceGrid() {
     ];
 
     return (
-        <section className="bg-light-blue py-24 px-6">
+        <section className="bg-ash-gray py-24 px-6">
             <div className="max-w-6xl mx-auto">
                 <div className="mb-12 text-center md:text-left">
                     <h2 className="text-3xl md:text-5xl font-bold mb-4 text-black">Uncompromising Performance</h2>

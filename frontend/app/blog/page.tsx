@@ -25,11 +25,11 @@ export default async function BlogPage() {
     const posts = await getBlogs();
 
     return (
-        <main className="min-h-screen bg-cream text-white overflow-x-hidden">
+        <main className="min-h-screen bg-anthracite text-white overflow-x-hidden">
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-24 pb-12 md:pt-32 md:pb-20 overflow-hidden bg-cream px-4 sm:px-6 md:px-12 text-left">
+            <section className="relative pt-24 pb-12 md:pt-32 md:pb-20 overflow-hidden bg-anthracite px-4 sm:px-6 md:px-12 text-left">
                 <div className="absolute inset-0 opacity-20">
                     <div className="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-indigo-500 rounded-full blur-[120px]" />
                     <div className="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-purple-500 rounded-full blur-[120px]" />
@@ -51,7 +51,7 @@ export default async function BlogPage() {
             </section>
 
             {/* Blog Grid */}
-            <section className="py-12 md:py-24 bg-cream overflow-hidden px-4 sm:px-6 md:px-12">
+            <section className="py-12 md:py-24 bg-anthracite overflow-hidden px-4 sm:px-6 md:px-12">
                 <div className="max-w-7xl mx-auto w-full">
                     {posts.length === 0 ? (
                         <div className="text-center py-20 bg-white/5 rounded-[3rem] border border-white/10">

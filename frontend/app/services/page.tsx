@@ -29,7 +29,7 @@ export default async function ServicesPage() {
     const data = await getOptimizationData('/services');
 
     return (
-        <main className="min-h-screen bg-cream selection:bg-light-blue selection:text-black">
+        <main className="min-h-screen bg-anthracite selection:bg-ash-gray selection:text-black">
             {data?.structuredData && (
                 <script
                     type="application/ld+json"

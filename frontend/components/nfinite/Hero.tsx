@@ -50,7 +50,7 @@ export default function Hero() {
                 ) : media.image ? (
                     <img src={media.image} alt="Background" className="w-full h-full object-cover" />
                 ) : (
-                    <div className="w-full h-full bg-[#121212]" />
+                    <div className="w-full h-full bg-anthracite" />
                 )}
                 {/* Fallback/Overlay */}
                 <div className="absolute inset-0 bg-black/20" />

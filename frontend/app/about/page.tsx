@@ -25,7 +25,7 @@ export default async function AboutPage() {
     const data = await getOptimizationData('/about');
 
     return (
-        <main className="bg-[#121212] min-h-screen">
+        <main className="bg-anthracite min-h-screen">
             {data?.structuredData && (
                 <script
                     type="application/ld+json"

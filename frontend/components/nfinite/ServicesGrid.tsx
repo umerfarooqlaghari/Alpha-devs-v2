@@ -47,18 +47,18 @@ export default function ServicesGrid() {
     }, []);
 
     return (
-        <section className="py-24 bg-cream">
+        <section className="py-24 bg-anthracite">
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header matching image layout */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
                     <div className="max-w-xl">
-                        <span className="text-light-blue font-bold tracking-widest uppercase text-xs mb-3 block">
+                        <span className="text-ash-gray font-bold tracking-widest uppercase text-xs mb-3 block">
                             Leader in Innovation
                         </span>
-                        <h2 className="text-4xl md:text-5xl font-bold text-dark-navy"> Services </h2>
+                        <h2 className="text-4xl md:text-5xl font-bold text-off-white"> Services </h2>
                     </div>
                     <div className="max-w-md">
-                        <p className="text-dark-navy/60 text-sm leading-relaxed">
+                        <p className="text-off-white/60 text-sm leading-relaxed">
                             We provide cutting-edge technological solutions tailored to your business needs, ensuring scalability, security, and intelligence in every project.
                         </p>
                     </div>
@@ -76,21 +76,21 @@ export default function ServicesGrid() {
                         {services.map((service) => (
                             <div
                                 key={service.id}
-                                className="group bg-white/[0.03] border border-white/5 hover:border-light-blue/30 p-8 rounded-2xl transition-all duration-500 hover:bg-white/[0.06] flex flex-col h-full"
+                                className="group bg-white/[0.03] border border-white/5 hover:border-ash-gray/30 p-8 rounded-2xl transition-all duration-500 hover:bg-white/[0.06] flex flex-col h-full"
                             >
-                                <div className="text-light-blue mb-6 group-hover:scale-110 transition-transform duration-500 origin-left">
+                                <div className="text-ash-gray mb-6 group-hover:scale-110 transition-transform duration-500 origin-left">
                                     {iconMap[service.title] || <Zap className="w-6 h-6" />}
                                 </div>
-                                <h3 className="text-xl font-bold mb-4 group-hover:text-light-blue transition-colors">
+                                <h3 className="text-xl font-bold mb-4 group-hover:text-ash-gray transition-colors">
                                     {service.title}
                                 </h3>
-                                <p className="text-sm text-dark-navy/50 leading-relaxed mb-8 flex-grow">
+                                <p className="text-sm text-off-white/50 leading-relaxed mb-8 flex-grow">
                                     {service.description}
                                 </p>
                                 <Link
                                     href={`/services/${service.slug || service.id}`}
                                     data-track={`service-card-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
-                                    className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-dark-navy/40 hover:text-light-blue transition-colors group/btn"
+                                    className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-off-white/40 hover:text-ash-gray transition-colors group/btn"
                                 >
                                     Read more
                                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
