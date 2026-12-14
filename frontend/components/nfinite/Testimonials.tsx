@@ -1,8 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 // Truncate long quotes to keep cards uniform
@@ -21,7 +18,7 @@ const AVATAR_ACCENTS = [
     { bg: "bg-light-blue/20",  text: "text-light-blue",  ring: "ring-light-blue/30"  },
 ];
 
-interface TestimonialData {
+export interface TestimonialData {
     id: string;
     author: string;
     role: string;
@@ -102,36 +99,15 @@ function TestimonialCard({ t, idx }: { t: TestimonialData; idx: number }) {
 
             {/* Quote text */}
             <p className="text-dark-navy/70 text-xs sm:text-sm leading-relaxed flex-1">
-                "{truncateQuote(t.quote)}"
+                &ldquo;{truncateQuote(t.quote)}&rdquo;
             </p>
         </motion.div>
     );
 }
 
-export default function Testimonials() {
-    const [testimonials, setTestimonials] = useState<TestimonialData[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
-
-    useEffect(() => {
-        const fetchTestimonials = async () => {
-            try {
-                const res = await fetch(`${API_URL}/api/testimonials`);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.length > 0) setTestimonials(data);
-                }
-            } catch (err) {
-                console.error("Failed to fetch testimonials", err);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchTestimonials();
-    }, []);
-
-    if (loading) return <div className="py-32 text-center text-light-blue/50 text-sm">Loading testimonials...</div>;
+// Testimonials are fetched on the server by the home page and passed in,
+// so there is no loading placeholder and the quotes are in the initial HTML.
+export default function Testimonials({ testimonials = [] }: { testimonials?: TestimonialData[] }) {
     if (testimonials.length === 0) return null;
 
     return (

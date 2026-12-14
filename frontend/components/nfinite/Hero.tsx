@@ -1,38 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 
-export default function Hero() {
-    const [media, setMedia] = useState<{ video?: string, image?: string }>({});
+export interface HeroMedia {
+    video?: string;
+    image?: string;
+}
 
-    useEffect(() => {
-        const fetchMedia = async () => {
-            try {
-                const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-                const res = await fetch(`${API_URL}/api/pagemedia`);
-                const data = await res.json();
-
-                if (!Array.isArray(data)) {
-                    console.warn('Unexpected pagemedia response shape:', data);
-                    return;
-                }
-
-                const homeHeroVideo = data.find((m: any) => m.pageName === 'Home' && m.sectionName === 'Hero' && m.fieldName === 'backgroundVideo');
-                const homeHeroImage = data.find((m: any) => m.pageName === 'Home' && m.sectionName === 'Hero' && m.fieldName === 'backgroundImage');
-
-                setMedia({
-                    video: homeHeroVideo?.url,
-                    image: homeHeroImage?.url
-                });
-            } catch (error) {
-                console.error('Error fetching hero media:', error);
-            }
-        };
-        fetchMedia();
-    }, []);
-
+// Server component: media is fetched by the page on the server, so the
+// background video/image is in the initial HTML instead of appearing after
+// a client-side request.
+export default function Hero({ media = {} }: { media?: HeroMedia }) {
     return (
         <section className="relative w-full h-screen overflow-hidden flex items-center justify-center">
             {/* Background */}

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -71,32 +70,25 @@ const FALLBACK_SERVICES = [
     }
 ];
 
-export default function ServicesMarquee() {
-    const [services, setServices] = useState(FALLBACK_SERVICES);
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const FALLBACK_VIDEO = "https://videos.pexels.com/video-files/8353841/8353841-sd_540_960_25fps.mp4";
+
+export interface MarqueeService {
+    id: string;
+    slug?: string;
+    title: string;
+    keywords: string[];
+    videoUrl?: string | null;
+}
+
+// Services are fetched on the server by the home page and passed in, so the
+// cards are in the initial HTML. Falls back to the built-in list if the API
+// returned nothing.
+export default function ServicesMarquee({ initialServices = [] }: { initialServices?: MarqueeService[] }) {
+    const services = initialServices.length > 0
+        ? initialServices.map((s) => ({ ...s, keywords: s.keywords ?? [], videoUrl: s.videoUrl || FALLBACK_VIDEO }))
+        : FALLBACK_SERVICES;
     const [startIndex, setStartIndex] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
-
-    useEffect(() => {
-        const fetchServices = async () => {
-            try {
-                const res = await fetch(`${API_URL}/api/services`);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && data.length > 0) {
-                        setServices(data.map((s: any) => ({
-                            ...s,
-                            videoUrl: s.videoUrl || "https://videos.pexels.com/video-files/8353841/8353841-sd_540_960_25fps.mp4" // Fallback video
-                        })));
-                    }
-                }
-            } catch (error) {
-                console.error("Failed to fetch services", error);
-                // Fallback to default
-            }
-        };
-        fetchServices();
-    }, []);
 
     const visibleCount = 3;
     const visibleServices = services.length <= visibleCount

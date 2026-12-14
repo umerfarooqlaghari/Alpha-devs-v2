@@ -1,40 +1,23 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Plus, Minus, Search, HelpCircle, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
 
-interface FAQ {
+export interface FAQ {
     id: string;
     question: string;
     answer: string;
     category: string;
 }
 
-export default function FAQContent() {
-    const [faqs, setFaqs] = useState<FAQ[]>([]);
-    const [loading, setLoading] = useState(true);
+// FAQs are fetched on the server by app/faq/page.tsx and passed in, so the
+// questions and answers are in the initial HTML for visitors and crawlers.
+export default function FAQContent({ faqs = [] }: { faqs?: FAQ[] }) {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
     const [searchTerm, setSearchTerm] = useState('');
-
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
-
-    useEffect(() => {
-        const fetchFaqs = async () => {
-            try {
-                const res = await fetch(`${API_URL}/api/faqs`);
-                const data = await res.json();
-                setFaqs(Array.isArray(data) ? data : []);
-            } catch (error) {
-                console.error('Fetch FAQs failed:', error);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchFaqs();
-    }, []);
 
     const filteredFaqs = faqs.filter(faq =>
         faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -76,11 +59,7 @@ export default function FAQContent() {
             <section className="py-12 md:py-24 overflow-hidden px-4 sm:px-6 md:px-12">
                 <div className="max-w-7xl mx-auto w-full">
                     <div className="max-w-4xl mx-auto space-y-16">
-                        {loading ? (
-                            <div className="py-20 flex justify-center">
-                                <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent"></div>
-                            </div>
-                        ) : filteredFaqs.length === 0 ? (
+                        {filteredFaqs.length === 0 ? (
                             <div className="text-center py-20 bg-white/5 rounded-[3rem] shadow-sm border border-white/10">
                                 <HelpCircle className="w-16 h-16 text-white/10 mx-auto mb-6" />
                                 <h2 className="text-2xl font-black text-white uppercase">No results found</h2>

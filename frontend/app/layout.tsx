@@ -3,11 +3,14 @@ import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 import { getOptimizationData } from "@/lib/optimization";
+import { SITE_URL } from "@/lib/server-api";
 
 export async function generateMetadata(): Promise<Metadata> {
   const globalData = await getOptimizationData('*');
 
   return {
+    // Lets pages use relative canonical/OG URLs; see SITE_URL in lib/server-api.ts.
+    metadataBase: new URL(SITE_URL),
     title: globalData?.title || "Alpha Development",
     description: globalData?.description || "Take your business to the next level with Alpha Development",
     keywords: globalData?.keywords,
