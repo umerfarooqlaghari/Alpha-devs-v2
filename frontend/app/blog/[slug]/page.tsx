@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 async function getBlogPost(slug: string) {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
@@ -101,10 +103,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <div className="max-w-4xl">
                         {post.coverImage && (
                             <div className="mb-8 md:mb-16 -mt-8 md:-mt-32 relative z-20 rounded-3xl md:rounded-[3rem] overflow-hidden shadow-2xl border-4 md:border-8 border-white w-full aspect-video">
-                                <img
+                                <Image
                                     src={post.coverImage}
                                     alt={post.title}
-                                    className="w-full h-auto object-cover"
+                                    fill
+                                    priority
+                                    sizes="(min-width: 896px) 896px, 100vw"
+                                    unoptimized={!canOptimize(post.coverImage)}
+                                    className="object-cover"
                                 />
                             </div>
                         )}

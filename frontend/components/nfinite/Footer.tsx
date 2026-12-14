@@ -34,6 +34,7 @@ export default function Footer() {
                                     src="/favicon.png"
                                     alt="Alpha"
                                     fill
+                                    sizes="96px"
                                     className="object-contain invert"
                                     priority
                                 />

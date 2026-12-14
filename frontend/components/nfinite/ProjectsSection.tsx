@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from "next/image";
 
 const projects = [
     { title: "AI Dashboard", category: "App Dev", img: "https://images.unsplash.com/photo-1551288049-bbda483387a5?auto=format&fit=crop&w=400&q=80" },
@@ -16,19 +17,19 @@ export default function ProjectsSection() {
                     {/* Left: Masonry-style Grid */}
                     <div className="flex-1 grid grid-cols-2 gap-4">
                         <div className="space-y-4">
-                            <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-charcoal group">
-                                <img src="/cv.jpg" alt={projects[0].title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-charcoal group">
+                                <Image src="/cv.jpg" alt={projects[0].title} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-700" />
                             </div>
-                            <div className="rounded-2xl overflow-hidden aspect-square bg-charcoal group">
-                                <img src="/cv4.jpg" alt={projects[1].title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div className="relative rounded-2xl overflow-hidden aspect-square bg-charcoal group">
+                                <Image src="/cv4.jpg" alt={projects[1].title} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-700" />
                             </div>
                         </div>
                         <div className="space-y-4 pt-12">
-                            <div className="rounded-2xl overflow-hidden aspect-square bg-charcoal group">
-                                <img src="/cv2.jpg" alt={projects[2].title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div className="relative rounded-2xl overflow-hidden aspect-square bg-charcoal group">
+                                <Image src="/cv2.jpg" alt={projects[2].title} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-700" />
                             </div>
-                            <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-charcoal group">
-                                <img src="/cv3.jpg" alt={projects[3].title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-charcoal group">
+                                <Image src="/cv3.jpg" alt={projects[3].title} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-700" />
                             </div>
                         </div>
                     </div>

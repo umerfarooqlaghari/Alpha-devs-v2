@@ -3,6 +3,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 export default function Hero() {
     const [media, setMedia] = useState<{ video?: string, image?: string }>({});
@@ -48,7 +50,7 @@ export default function Hero() {
                         <source src={media.video} type="video/mp4" />
                     </video>
                 ) : media.image ? (
-                    <img src={media.image} alt="Background" className="w-full h-full object-cover" />
+                    <Image src={media.image} alt="Background" fill priority sizes="100vw" unoptimized={!canOptimize(media.image)} className="object-cover" />
                 ) : (
                     <div className="w-full h-full bg-[#121212]" />
                 )}

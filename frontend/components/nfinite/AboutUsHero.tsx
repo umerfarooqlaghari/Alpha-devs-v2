@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 export default function AboutUsHero() {
     const [media, setMedia] = useState<{ image?: string, video?: string }>({});
@@ -34,7 +36,7 @@ export default function AboutUsHero() {
                 {media.video ? (
                     <video src={media.video} autoPlay muted loop playsInline className="w-full h-full object-cover opacity-40" />
                 ) : media.image ? (
-                    <img src={media.image} alt="Background" className="w-full h-full object-cover opacity-40" />
+                    <Image src={media.image} alt="Background" fill priority sizes="100vw" unoptimized={!canOptimize(media.image)} className="object-cover opacity-40" />
                 ) : null}
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#121212] pointer-events-none" />
             </div>

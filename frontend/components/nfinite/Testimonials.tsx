@@ -4,6 +4,8 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 // Truncate long quotes to keep cards uniform
 function truncateQuote(text: string, maxLength = 200): string {
@@ -71,9 +73,12 @@ function TestimonialCard({ t, idx }: { t: TestimonialData; idx: number }) {
             {/* Header: avatar + name + stars */}
             <div className="flex items-start gap-3 pr-10">
                 {t.image ? (
-                    <img
+                    <Image
                         src={t.image}
                         alt={t.author}
+                        width={56}
+                        height={56}
+                        unoptimized={!canOptimize(t.image)}
                         className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0 ring-2 ${accent.ring}`}
                     />
                 ) : (

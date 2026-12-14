@@ -46,6 +46,7 @@ export default function Navbar() {
                                 src="/favicon.png"
                                 alt="Alpha"
                                 fill
+                                sizes="32px"
                                 className={`object-contain ${isLightPage ? "invert" : ""}`}
                                 priority
                             />
@@ -151,6 +152,7 @@ export default function Navbar() {
                                     src="/favicon.png"
                                     alt="Alpha"
                                     fill
+                                    sizes="32px"
                                     className={`object-contain ${isLightPage ? "invert" : ""}`}
                                     priority
                                 />

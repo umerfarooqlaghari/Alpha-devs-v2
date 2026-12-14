@@ -3,6 +3,8 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 export default function ServicesHero() {
     const [media, setMedia] = useState<{ url?: string }>({});
@@ -31,7 +33,7 @@ export default function ServicesHero() {
                     media.url.includes('.mp4') || media.url.includes('.mov') ? (
                         <video src={media.url} autoPlay muted loop playsInline className="w-full h-full object-cover" />
                     ) : (
-                        <img src={media.url} alt="Services" className="w-full h-full object-cover" />
+                        <Image src={media.url} alt="Services" fill priority sizes="100vw" unoptimized={!canOptimize(media.url)} className="object-cover" />
                     )
                 ) : (
                     <video
@@ -77,7 +79,7 @@ export default function ServicesHero() {
                 <div className="absolute bottom-12 right-6 md:right-12 max-w-sm hidden md:block">
                     <div className="bg-[#2D2D2D]/80 backdrop-blur-md rounded-2xl p-6 border border-white/10 flex items-center gap-4">
                         <div className="w-16 h-16 rounded-xl bg-charcoal flex items-center justify-center overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=100&q=80" alt="Tech" className="w-full h-full object-cover" />
+                            <Image src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=128&q=80" alt="Tech" width={64} height={64} className="w-full h-full object-cover" />
                         </div>
                         <div>
                             <p className="text-xs text-light-blue font-bold uppercase tracking-tighter mb-1">Featured</p>

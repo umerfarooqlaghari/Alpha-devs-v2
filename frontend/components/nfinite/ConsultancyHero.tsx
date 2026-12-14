@@ -4,6 +4,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 export default function ConsultancyHero() {
     const [media, setMedia] = useState<{ url?: string }>({});
@@ -78,7 +80,7 @@ export default function ConsultancyHero() {
                             transition={{ delay: 0.4 }}
                             className="relative aspect-square lg:aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl"
                         >
-                            <img src={media.url} alt="Strategy" className="w-full h-full object-cover" />
+                            <Image src={media.url} alt="Strategy" fill priority sizes="(min-width: 1024px) 50vw, 100vw" unoptimized={!canOptimize(media.url)} className="object-cover" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                         </motion.div>
                     )}

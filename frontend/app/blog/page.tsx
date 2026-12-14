@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { Calendar, User, ArrowRight, Tag } from 'lucide-react';
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 async function getBlogs() {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
@@ -68,10 +70,13 @@ export default async function BlogPage() {
                                 >
                                     <div className="relative w-full rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-gray-100 mb-6 md:mb-8 aspect-video">
                                         {post.coverImage ? (
-                                            <img
+                                            <Image
                                                 src={post.coverImage}
                                                 alt={post.title}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                                fill
+                                                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                                unoptimized={!canOptimize(post.coverImage)}
+                                                className="object-cover group-hover:scale-110 transition-transform duration-700"
                                             />
                                         ) : (
                                             <div className="w-full h-full bg-gradient-to-br from-indigo-900 to-black flex items-center justify-center">

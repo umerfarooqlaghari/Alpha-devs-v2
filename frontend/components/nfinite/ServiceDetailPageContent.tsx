@@ -2,6 +2,8 @@
 
 import { Play, Info, ArrowRight, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import Image from "next/image";
+import { canOptimize } from "@/lib/image";
 
 interface InfoCard {
     title: string;
@@ -96,10 +98,14 @@ export default function ServiceDetailPageContent({ service }: { service: Service
                                 <div className="relative group">
                                     <div className="absolute inset-0 bg-indigo-500/20 blur-[100px] rounded-full group-hover:bg-indigo-500/30 transition-all" />
                                     {service.imageUrl && (
-                                        <img
+                                        <Image
                                             src={service.imageUrl}
                                             alt={service.title}
-                                            className="relative z-10 w-full rounded-3xl shadow-2xl border border-gray-100 group-hover:scale-[1.02] transition-transform duration-700"
+                                            width={1200}
+                                            height={800}
+                                            sizes="(min-width: 1024px) 50vw, 100vw"
+                                            unoptimized={!canOptimize(service.imageUrl)}
+                                            className="relative z-10 w-full h-auto rounded-3xl shadow-2xl border border-gray-100 group-hover:scale-[1.02] transition-transform duration-700"
                                         />
                                     )}
                                 </div>
