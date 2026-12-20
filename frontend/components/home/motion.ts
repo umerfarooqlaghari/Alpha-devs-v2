@@ -489,13 +489,24 @@ export function initHome(root: HTMLElement): () => void {
                 const off = i - (figures.length - 1) / 2;
                 gsap.fromTo(
                     figure,
-                    { xPercent: -off * 92, rotate: off * -7, y: 160 - Math.abs(off) * 20 },
+                    // On phones the screens sit in a swipeable row, so they only rise into place.
+                    {
+                        xPercent: () => (isMobile() ? 0 : -off * 92),
+                        rotate: () => (isMobile() ? 0 : off * -7),
+                        y: () => (isMobile() ? 50 + i * 26 : 160 - Math.abs(off) * 20),
+                    },
                     {
                         xPercent: 0,
-                        rotate: off * 2.2,
-                        y: Math.abs(off) * 18,
+                        rotate: () => (isMobile() ? 0 : off * 2.2),
+                        y: () => (isMobile() ? 0 : Math.abs(off) * 18),
                         ease: 'none',
-                        scrollTrigger: { trigger: $('.fan', section), start: 'top 100%', end: 'top 30%', scrub: 0.7 },
+                        scrollTrigger: {
+                            trigger: $('.fan', section),
+                            start: 'top 100%',
+                            end: () => (isMobile() ? 'top 65%' : 'top 30%'),
+                            scrub: 0.7,
+                            invalidateOnRefresh: true,
+                        },
                     }
                 );
             });
@@ -568,7 +579,10 @@ export function initHome(root: HTMLElement): () => void {
         ScrollTrigger.create({
             start: 0,
             end: 'max',
-            onUpdate: (self) => nav.classList.toggle('hid', self.direction === 1 && self.scroll() > 300),
+            onUpdate: (self) => {
+                nav.classList.toggle('hid', self.direction === 1 && self.scroll() > 300);
+                nav.classList.toggle('sol', self.scroll() > 40);
+            },
         });
     }, root);
 
@@ -589,7 +603,7 @@ export function initHome(root: HTMLElement): () => void {
         undo.forEach((fn) => fn());
         counters.forEach((counter) => (counter.textContent = counter.dataset.n ?? ''));
         loaderCount.textContent = '000';
-        nav.classList.remove('hid');
+        nav.classList.remove('hid', 'sol');
         chapter.classList.remove('off');
         cursor.classList.remove('lab');
         cursor.style.transform = '';

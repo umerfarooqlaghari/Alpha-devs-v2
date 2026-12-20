@@ -41,7 +41,10 @@ const noopSubscribe = () => () => {};
 const todayKey = () => new Date().toDateString();
 const serverTodayKey = () => null;
 
-type Status = 'idle' | 'sending' | 'done' | 'error';
+type Status = 'idle' | 'checking' | 'sending' | 'done' | 'error';
+
+// How long a submit waits for Cloudflare before asking the visitor to tick the box themselves.
+const HUMAN_CHECK_WAIT_MS = 20000;
 
 export default function Booking() {
     const today = useSyncExternalStore(noopSubscribe, todayKey, serverTodayKey);
@@ -60,6 +63,10 @@ export default function Booking() {
     const formRef = useRef<HTMLFormElement>(null);
     const captchaRef = useRef<HTMLDivElement>(null);
     const widgetId = useRef<string | null>(null);
+    const nudgeRef = useRef<HTMLParagraphElement>(null);
+    const doneRef = useRef<HTMLElement>(null);
+    // A submit that is waiting for the human check to finish; called with the token, or null to give up.
+    const tokenWaiter = useRef<((token: string | null) => void) | null>(null);
 
     // Load the human check only once the form is close to the viewport.
     useEffect(() => {
@@ -74,10 +81,15 @@ export default function Booking() {
             widgetId.current = api.render(slot, {
                 sitekey: TURNSTILE_SITE_KEY,
                 theme: 'dark',
-                appearance: 'interaction-only',
-                callback: (t: string) => setToken(t),
+                callback: (t: string) => {
+                    setToken(t);
+                    tokenWaiter.current?.(t);
+                },
                 'expired-callback': () => setToken(null),
-                'error-callback': () => setToken(null),
+                'error-callback': () => {
+                    setToken(null);
+                    tokenWaiter.current?.(null);
+                },
             });
         };
 
@@ -108,6 +120,7 @@ export default function Booking() {
 
         return () => {
             cancelled = true;
+            tokenWaiter.current?.(null);
             observer.disconnect();
             if (widgetId.current !== null) turnstile()?.remove(widgetId.current);
             widgetId.current = null;
@@ -127,15 +140,34 @@ export default function Booking() {
 
     async function submit(e: FormEvent) {
         e.preventDefault();
-        if (status === 'sending') return;
+        if (status === 'sending' || status === 'checking') return;
         setError('');
         if (!day || !time) {
+            // Say so where the day and time are picked, and bring that part of the form back into view.
             setNudge(true);
+            requestAnimationFrame(() => nudgeRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
             return;
         }
-        if (!token) {
-            setError('Still checking that you are human. Give it a few seconds and try again.');
-            return;
+
+        // The human check usually finishes on its own within a second or two. If the visitor is quicker
+        // than that, wait for it here and carry on, so the request is never silently dropped.
+        let captchaToken = token;
+        if (!captchaToken) {
+            setStatus('checking');
+            captchaToken = await new Promise<string | null>((resolve) => {
+                const finish = (value: string | null) => {
+                    clearTimeout(timer);
+                    tokenWaiter.current = null;
+                    resolve(value);
+                };
+                const timer = setTimeout(() => finish(null), HUMAN_CHECK_WAIT_MS);
+                tokenWaiter.current = finish;
+            });
+            if (!captchaToken) {
+                setStatus('error');
+                setError('We could not confirm you are human. Tick the Cloudflare box above, then send again.');
+                return;
+            }
         }
 
         setStatus('sending');
@@ -152,13 +184,15 @@ export default function Booking() {
                     date: longDate(day),
                     time: `${time} (London time)`,
                     type: 'BOOKING',
-                    captchaToken: token,
+                    captchaToken,
                 }),
             });
             const data = await response.json().catch(() => null);
             if (!response.ok) throw new Error(data?.error || 'Something went wrong. Please try again.');
 
             setStatus('done');
+            // On a phone the form is taller than the screen, so bring the confirmation into view.
+            requestAnimationFrame(() => doneRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
             gtagEvent('generate_lead', { event_category: 'booking', event_label: 'book_a_call' });
             gtagEvent('book_a_call');
         } catch (err) {
@@ -172,13 +206,19 @@ export default function Booking() {
     }
 
     const done = status === 'done';
+    const busy = status === 'sending' || status === 'checking';
 
     return (
         <form ref={formRef} className={`sched rv${done ? ' ok' : ''}`} id="sched" onSubmit={submit}>
+            {nudge && (
+                <p ref={nudgeRef} className="err first" role="alert">
+                    {day ? 'Pick a time, then send your request.' : 'Pick a day and a time, then send your request.'}
+                </p>
+            )}
             <h4>
                 01 · Pick a day <i>London time</i>
             </h4>
-            <div className="days" id="days">
+            <div className={`days${nudge && !day ? ' nudge' : ''}`} id="days">
                 {days.map((d, i) => (
                     <button
                         key={d.toDateString()}
@@ -201,7 +241,7 @@ export default function Booking() {
             <h4>
                 02 · Pick a time <i>30 min · video</i>
             </h4>
-            <div className="slots" id="slots">
+            <div className={`slots${nudge && day && !time ? ' nudge' : ''}`} id="slots">
                 {BOOKING_SLOTS.map((t) => (
                     <button
                         key={t}
@@ -259,8 +299,9 @@ export default function Booking() {
                     </b>
                     <span>Discovery call · Alpha Devs</span>
                 </div>
-                <button className="btn" type="submit" data-mag disabled={status === 'sending'}>
-                    {status === 'sending' ? 'Sending…' : 'Request this time'} <span>→</span>
+                <button className="btn" type="submit" data-mag disabled={busy}>
+                    {status === 'checking' ? 'Checking you are human…' : status === 'sending' ? 'Sending…' : 'Request this time'}{' '}
+                    <span>→</span>
                 </button>
             </div>
             {error && (
@@ -277,7 +318,7 @@ export default function Booking() {
 
             <div className="done" aria-hidden={!done} inert={!done}>
                 <span className="mono">Request sent</span>
-                <b id="dn">{day && time ? `${shortDate(day)}, ${time}.` : 'See you then.'}</b>
+                <b id="dn" ref={doneRef}>{day && time ? `${shortDate(day)}, ${time}.` : 'See you then.'}</b>
                 <p>Check your inbox: we have emailed you a copy, and we will confirm the call with a video link.</p>
                 <a href={BOOKING_CALENDAR_URL} target="_blank" rel="noopener">
                     Or lock it in now on our calendar ↗

@@ -233,9 +233,16 @@ export default function HomeExperience({ testimonials }: { testimonials: Testimo
                         </h2>
                     </div>
                     <div className="fhud br mono">
-                        Drag in any direction
-                        <br />
-                        Click a screen to open its file
+                        <span className="t-mouse">
+                            Drag in any direction
+                            <br />
+                            Click a screen to open its file
+                        </span>
+                        <span className="t-touch">
+                            Swipe sideways to wander
+                            <br />
+                            Tap a screen to open its file
+                        </span>
                     </div>
                     <div id="fw">
                         <div id="world">
@@ -389,7 +396,8 @@ export default function HomeExperience({ testimonials }: { testimonials: Testimo
                             </div>
                             <p className="rv">
                                 The other half of the studio. Back-offices, portals, command centres and our own products, each built
-                                around how one particular operation actually works. Hover a row.
+                                around how one particular operation actually works. <span className="t-mouse">Hover a row.</span>
+                                <span className="t-touch">Tap a row.</span>
                             </p>
                         </div>
                         <div id="rows">

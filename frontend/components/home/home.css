@@ -335,3 +335,54 @@
 .adx #go footer{padding-right:calc(clamp(20px,4vw,64px) + 112px)}
 .adx #chap{transition:opacity .4s}
 .adx #chap.off{opacity:0}
+
+/* ---- phones and tablets ---- */
+.adx .t-touch{display:none}
+@media(hover:none){
+  .adx .t-mouse{display:none}
+  .adx .t-touch{display:inline}
+}
+.adx .sched .err.first{margin:0 0 18px;scroll-margin-top:90px}
+.adx .captcha{margin-top:22px;min-height:65px}
+.adx .captcha:empty{min-height:0;margin-top:0}
+.adx .days.nudge,.adx .slots.nudge{animation:adx-nudge .5s cubic-bezier(.3,.6,.4,1) 2}
+@keyframes adx-nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:900px){
+  /* the nav becomes a solid bar once the page moves, so text never shows through it */
+  .adx nav{padding-block:12px;transition:transform .55s cubic-bezier(.2,.8,.2,1),background-color .3s}
+  .adx nav.sol{mix-blend-mode:normal;color:var(--fg);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  /* no room for the chapter marker beside the content */
+  .adx #chap{display:none}
+  /* the floor: the heading sits above the table instead of on top of it */
+  .adx #field{display:flex;flex-direction:column;height:auto;min-height:0}
+  .adx .fhud.tl{position:relative;left:auto;top:auto;max-width:none;padding:76px clamp(20px,4vw,64px) 6px}
+  .adx #fw{position:relative;inset:auto;height:max(500px,74svh)}
+  .adx #world{transform:scale(.74)}
+  .adx .fhud.br{bottom:18px}
+  /* case screens: one centred phone at a time, swipe for the rest */
+  .adx .fan{gap:18px;margin:10vh calc(-1*clamp(20px,4vw,64px)) 0;padding:30px calc(50vw - min(29vw,130px)) 24px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .adx .fan::-webkit-scrollbar{display:none}
+  .adx .fan figure{flex:none;scroll-snap-align:center}
+  .adx .fan .ph{--w:min(58vw,260px)}
+  .adx .case{padding:14vh 0 10vh}
+  .adx .split{margin-top:7vh}
+}
+@media(max-width:639px){
+  /* the chat button is smaller on phones */
+  .adx #go footer{padding-right:calc(clamp(20px,4vw,64px) + 64px)}
+}
+@media(max-width:600px){
+  .adx{font-size:16px}
+  .adx .svg5{grid-template-columns:1fr}
+  .adx .sc{display:grid;grid-template-columns:64px 1fr;column-gap:18px;align-items:start;min-height:0;padding:22px 20px 24px;border-right:0}
+  .adx .sc:last-child{border-bottom:0}
+  .adx .sc>.mono{grid-column:1/-1;margin-bottom:12px}
+  .adx .sc svg{grid-column:1;grid-row:2/span 3;width:60px;height:60px;margin:2px 0 0}
+  .adx .sc h3,.adx .sc p,.adx .sc small{grid-column:2}
+  .adx .sc h3{margin:0 0 8px;font-size:26px}
+  .adx .steps{grid-template-columns:1fr;row-gap:30px}
+  .adx .st p{max-width:none}
+  .adx .q{padding:24px;min-height:0}
+  .adx .q blockquote{font-size:24px}
+  .adx .tkt .btn{width:100%;justify-content:center}
+}
