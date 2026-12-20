@@ -1,49 +1,70 @@
-import Navbar from "@/components/nfinite/Navbar";
-import Hero from "@/components/nfinite/Hero";
-import ServicesMarquee from "@/components/nfinite/ServicesMarquee";
-import PerformanceGrid from "@/components/nfinite/PerformanceGrid";
-import TechnicalAccordion from "@/components/nfinite/TechnicalAccordion";
-import GrainScroll from "@/components/nfinite/GrainScroll";
-import Testimonials from "@/components/nfinite/Testimonials";
-import Footer from "@/components/nfinite/Footer";
 import { Metadata } from 'next';
-import { getOptimizationData } from "@/lib/optimization";
+import HomeExperience from '@/components/home/HomeExperience';
+import { FALLBACK_TESTIMONIALS, type Testimonial } from '@/components/home/data';
+import { getOptimizationData } from '@/lib/optimization';
+
+const DEFAULT_TITLE = 'Alpha Devs · Mobile apps and internal software';
+const DEFAULT_DESCRIPTION =
+  'A London studio that designs and builds mobile apps and internal enterprise software, with GTM, marketing, cloud, AI and cyber security around the build.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getOptimizationData('/');
-  if (!data) return {};
+  if (!data) return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION };
 
   return {
-    title: data.title,
-    description: data.description,
+    title: data.title || DEFAULT_TITLE,
+    description: data.description || DEFAULT_DESCRIPTION,
     keywords: data.keywords,
     openGraph: {
-      title: data.ogTitle || data.title,
-      description: data.ogDescription || data.description,
+      title: data.ogTitle || data.title || DEFAULT_TITLE,
+      description: data.ogDescription || data.description || DEFAULT_DESCRIPTION,
       images: data.ogImage ? [{ url: data.ogImage }] : [],
     }
   };
 }
 
+/** Testimonials come from the CMS; if it cannot be reached the page still renders with a few known ones. */
+async function getTestimonials(): Promise<Testimonial[]> {
+  try {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    const res = await fetch(`${API_URL}/api/testimonials`, {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return FALLBACK_TESTIMONIALS;
+
+    const data: unknown = await res.json();
+    if (!Array.isArray(data)) return FALLBACK_TESTIMONIALS;
+
+    const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+    const list = data
+      .map((item): Testimonial => ({
+        author: text(item?.author),
+        role: text(item?.role),
+        company: text(item?.company),
+        quote: text(item?.quote),
+      }))
+      .filter((t) => t.author && t.quote);
+
+    return list.length ? list : FALLBACK_TESTIMONIALS;
+  } catch (error) {
+    console.error('Error fetching testimonials:', error);
+    return FALLBACK_TESTIMONIALS;
+  }
+}
+
 export default async function Home() {
-  const data = await getOptimizationData('/');
+  const [data, testimonials] = await Promise.all([getOptimizationData('/'), getTestimonials()]);
 
   return (
-    <main className="min-h-screen bg-cream">
+    <>
       {data?.structuredData && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(data.structuredData) }}
         />
       )}
-      <Navbar />
-      <Hero />
-      <GrainScroll />
-      <ServicesMarquee />
-      <PerformanceGrid />
-      <TechnicalAccordion />
-      <Testimonials />
-      <Footer />
-    </main>
+      <HomeExperience testimonials={testimonials} />
+    </>
   );
 }
