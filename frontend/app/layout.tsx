@@ -2,23 +2,25 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
-import { DEFAULT_SHARE_IMAGE, getOptimizationData } from "@/lib/optimization";
+import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, shareImages } from "@/lib/optimization";
 
 export async function generateMetadata(): Promise<Metadata> {
   const globalData = await getOptimizationData('*');
 
+  const title = currentCopy(globalData?.title) || DEFAULT_TITLE;
+  const description = currentCopy(globalData?.description) || DEFAULT_DESCRIPTION;
+
   return {
     metadataBase: new URL("https://alpha-devs.cloud"),
-    title: globalData?.title || "Alpha Development",
-    description: globalData?.description || "Take your business to the next level with Alpha Development",
+    title,
+    description,
     keywords: globalData?.keywords,
     openGraph: {
-      title: globalData?.ogTitle || globalData?.title || "Alpha Development",
-      description: globalData?.ogDescription || globalData?.description,
-      // The seeded CMS record points at the old square logo; use the share card instead.
-      images: globalData?.ogImage && !/your-cloud-name|AlphaDevslogo/.test(globalData.ogImage)
-        ? [{ url: globalData.ogImage }]
-        : [DEFAULT_SHARE_IMAGE],
+      type: "website",
+      siteName: "Alpha Devs",
+      title: currentCopy(globalData?.ogTitle) || title,
+      description: currentCopy(globalData?.ogDescription) || description,
+      images: shareImages(globalData?.ogImage),
     },
     icons: {
       // favicon.png is a white mark on transparent, so it disappears on white backgrounds.

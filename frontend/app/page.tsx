@@ -1,28 +1,12 @@
 import { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { FALLBACK_TESTIMONIALS, type Testimonial } from '@/components/home/data';
-import { getOptimizationData, shareImages } from '@/lib/optimization';
-
-const DEFAULT_TITLE = 'Alpha Devs · Mobile apps and internal software';
-const DEFAULT_DESCRIPTION =
-  'A London studio that designs and builds mobile apps and internal enterprise software, with GTM, marketing, cloud, AI and cyber security around the build.';
-
-/** Wording seeded into the CMS before the redesign. Treated as unset; anything else typed in the admin still wins. */
-const PRE_REDESIGN_COPY = new Set([
-  'Alpha Development | Beyond Software Engineering',
-  'Alpha Development Home',
-  'We build autonomous AI pipelines and scalable cloud architectures that drive business efficiency.',
-]);
-
-const current = (value?: string | null) => {
-  const text = value?.trim();
-  return text && !PRE_REDESIGN_COPY.has(text) ? text : undefined;
-};
+import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, shareImages } from '@/lib/optimization';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getOptimizationData('/');
-  const title = current(data?.title) || DEFAULT_TITLE;
-  const description = current(data?.description) || DEFAULT_DESCRIPTION;
+  const title = currentCopy(data?.title) || DEFAULT_TITLE;
+  const description = currentCopy(data?.description) || DEFAULT_DESCRIPTION;
 
   return {
     title,
@@ -32,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       siteName: 'Alpha Devs',
       url: '/',
-      title: current(data?.ogTitle) || title,
-      description: current(data?.ogDescription) || description,
+      title: currentCopy(data?.ogTitle) || title,
+      description: currentCopy(data?.ogDescription) || description,
       images: shareImages(data?.ogImage),
     },
   };
