@@ -187,7 +187,7 @@ export default function SurveillanceExperience() {
                 <section id="pilot" data-theme="signal">
                     <div className="wrap">
                         <h2 className="where">Pilots</h2>
-                        <p className="lead">Four organisations in Pakistan, each running a proof of concept with us.</p>
+                        <p className="lead">Proofs of concept with four organisations in Pakistan.</p>
                         <ul className="who">
                             {PILOTS.map((p) => (
                                 <li key={p.id}>
@@ -200,6 +200,7 @@ export default function SurveillanceExperience() {
                                     </span>
                                     <b>{p.name}</b>
                                     <span>{p.full}</span>
+                                    {p.status && <em>{p.status}</em>}
                                 </li>
                             ))}
                         </ul>
