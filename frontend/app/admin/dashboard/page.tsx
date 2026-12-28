@@ -14,6 +14,7 @@ import BlogManager from '@/components/admin/BlogManager';
 import FAQManager from '@/components/admin/FAQManager';
 import AIAgentManager from '@/components/admin/AIAgentManager';
 import PortfolioManager from '@/components/admin/PortfolioManager';
+import ChangePassword from '@/components/admin/ChangePassword';
 import {
     LayoutDashboard,
     Briefcase,
@@ -28,7 +29,8 @@ import {
     HelpCircle,
     BarChart3,
     Bot,
-    FolderKanban
+    FolderKanban,
+    KeyRound
 } from 'lucide-react';
 
 export default function DashboardPage() {
@@ -63,6 +65,7 @@ export default function DashboardPage() {
         { id: 'testimonials', name: 'Client Success', icon: MessageSquare },
         { id: 'media', name: 'Media Content', icon: Search },
         { id: 'forms', name: 'Forms & Inquiries', icon: PlusCircle },
+        { id: 'password', name: 'Change password', icon: KeyRound },
     ];
 
     const renderTabContent = () => {
@@ -105,6 +108,8 @@ export default function DashboardPage() {
                 return <ContactSubmissionsManager />;
             case 'media':
                 return <MediaContentManager />;
+            case 'password':
+                return <ChangePassword email={user.email} />;
             case 'optimization':
                 return <OptimizationManager />;
             default:
