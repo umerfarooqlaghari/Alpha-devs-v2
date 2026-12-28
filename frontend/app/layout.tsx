@@ -11,7 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = currentCopy(globalData?.description) || DEFAULT_DESCRIPTION;
 
   return {
-    metadataBase: new URL("https://alpha-devs.cloud"),
+    // The bare domain redirects here; some apps do not follow a redirect to the share image.
+    metadataBase: new URL("https://www.alpha-devs.cloud"),
     title,
     description,
     keywords: globalData?.keywords,
