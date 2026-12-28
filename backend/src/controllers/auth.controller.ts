@@ -1,10 +1,20 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import prisma from '../lib/prisma';
-import { JWT_SECRET } from '../middleware/jwt-secret';
+import { AuthRequest, signToken } from '../middleware/auth.middleware';
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const MIN_PASSWORD_LENGTH = 12;
+const MAX_PASSWORD_BYTES = 72; // bcrypt ignores anything after this
+
+const setSessionCookie = (res: Response, token: string): void => {
+    res.cookie('token', token, {
+        httpOnly: true,
+        secure: IS_PRODUCTION,
+        sameSite: 'lax', // Use 'strict' or 'lax' depending on cross-site needs. 'lax' is usually safe for navigation.
+        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
+};
 
 export const register = async (req: Request, res: Response): Promise<void> => {
     try {
@@ -79,18 +89,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         //   return res.status(403).json({ message: 'Access denied' });
         // }
 
-        const token = jwt.sign(
-            { userId: user.id, role: user.role },
-            JWT_SECRET,
-            { expiresIn: '7d' }
-        );
-
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: IS_PRODUCTION,
-            sameSite: 'lax', // Use 'strict' or 'lax' depending on cross-site needs. 'lax' is usually safe for navigation.
-            maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-        });
+        setSessionCookie(res, signToken(user));
 
         res.json({
             message: 'Login successful',
@@ -110,6 +109,60 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 export const logout = (req: Request, res: Response) => {
     res.clearCookie('token');
     res.json({ message: 'Logged out successfully' });
+};
+
+export const changePassword = async (req: AuthRequest, res: Response): Promise<void> => {
+    try {
+        const { currentPassword, newPassword } = req.body ?? {};
+
+        if (typeof currentPassword !== 'string' || typeof newPassword !== 'string') {
+            res.status(400).json({ message: 'Current and new password are required' });
+            return;
+        }
+        if (newPassword.length < MIN_PASSWORD_LENGTH) {
+            res.status(400).json({ message: `Use at least ${MIN_PASSWORD_LENGTH} characters` });
+            return;
+        }
+        if (Buffer.byteLength(newPassword) > MAX_PASSWORD_BYTES) {
+            res.status(400).json({ message: 'That password is too long' });
+            return;
+        }
+        if (newPassword === currentPassword) {
+            res.status(400).json({ message: 'Choose a password you are not using now' });
+            return;
+        }
+
+        const user = await prisma.user.findUnique({ where: { id: req.user!.userId } });
+        // 400, not 401: the sign-in itself is fine.
+        if (!user || !(await bcrypt.compare(currentPassword, user.password))) {
+            res.status(400).json({ message: 'Your current password is not right' });
+            return;
+        }
+
+        // Older passwords can be longer than bcrypt reads, so a different text can still be the same password.
+        if (await bcrypt.compare(newPassword, user.password)) {
+            res.status(400).json({ message: 'Choose a password you are not using now' });
+            return;
+        }
+
+        const password = await bcrypt.hash(newPassword, 12);
+        // Only if nobody changed it since the check above.
+        const { count } = await prisma.user.updateMany({
+            where: { id: user.id, password: user.password },
+            data: { password },
+        });
+        if (count === 0) {
+            res.status(409).json({ message: 'The password was just changed somewhere else. Sign in again.' });
+            return;
+        }
+
+        // Every other sign-in stops working now; this one carries on.
+        setSessionCookie(res, signToken({ ...user, password }));
+        res.json({ message: 'Password changed' });
+    } catch (error) {
+        console.error('Change password error:', error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
 };
 
 export const me = async (req: Request, res: Response): Promise<void> => {
