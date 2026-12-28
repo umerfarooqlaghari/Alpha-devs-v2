@@ -71,7 +71,7 @@ export default function ProductHero({ onCategorySelect }: ProductHeroProps) {
                         <div className="w-7 h-7 rounded-full bg-[#4A5D4E] flex items-center justify-center">
                             <Bot className="w-3.5 h-3.5 text-white" />
                         </div>
-                        <span className="text-xs font-bold text-[#2D312E]">44+ AI Agents Available</span>
+                        <span className="text-xs font-bold text-[#2D312E]">Meet our AI agents</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#4A5D4E] group-hover:translate-x-1 transition-transform" />
                     </Link>
 

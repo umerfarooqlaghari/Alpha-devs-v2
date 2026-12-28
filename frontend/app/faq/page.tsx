@@ -1,35 +1,26 @@
 import { Metadata } from 'next';
-import { getOptimizationData, shareImages } from "@/lib/optimization";
-import FAQContent from "@/components/nfinite/FAQContent";
+import { cmsPageMetadata, getOptimizationData } from "@/lib/optimization";
+import { CmsJsonLd } from "@/lib/seo";
+import FAQContent, { type FAQ } from "@/components/nfinite/FAQContent";
+import { fetchList } from "@/lib/api";
 
-export async function generateMetadata(): Promise<Metadata> {
-    const data = await getOptimizationData('/faq');
-    if (!data) return {};
-
-    return {
-        title: data.title,
-        description: data.description,
-        keywords: data.keywords,
-        openGraph: {
-            title: data.ogTitle || data.title,
-            description: data.ogDescription || data.description,
-            images: shareImages(data.ogImage),
-        }
-    };
+export function generateMetadata(): Promise<Metadata> {
+    return cmsPageMetadata('/faq', {
+        title: 'Questions about working with us | Alpha Devs',
+        description:
+            'Answers to common questions about our apps, software, AI, cloud and security work. Not here? Book a free 30-minute call and ask us directly.',
+    });
 }
 
 export default async function FAQPage() {
-    const data = await getOptimizationData('/faq');
+    const [data, all] = await Promise.all([getOptimizationData('/faq'), fetchList<FAQ>('/api/faqs')]);
+    // The CMS holds some questions twice.
+    const faqs = all.filter((faq, i) => all.findIndex((other) => other.question === faq.question) === i);
 
     return (
         <div className="min-h-screen bg-cream">
-            {data?.structuredData && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(data.structuredData) }}
-                />
-            )}
-            <FAQContent />
+            <CmsJsonLd data={data} />
+            <FAQContent faqs={faqs} />
         </div>
     );
 }

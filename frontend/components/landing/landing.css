@@ -1,0 +1,59 @@
+/* Service landing pages. Builds on the blueprint styles in home.css; everything is scoped under .lnd. */
+.lnd section{padding:16vh 0}
+.lnd ul{list-style:none;margin:0;padding:0}
+.lnd .hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px}
+.lnd .hero h1{font:600 clamp(48px,9.6vw,176px)/.88 var(--disp);letter-spacing:-.055em;margin:26px 0 34px;max-width:11ch}
+.lnd .hero h1 em{color:var(--ac);font-size:1.05em}
+.lnd .intro{max-width:52ch;font-size:clamp(18px,1.5vw,22px);color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.lnd .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.lnd .signs ul,.lnd .incl ul{display:grid;grid-template-columns:repeat(3,1fr);gap:48px clamp(28px,4vw,72px);margin-top:9vh}
+.lnd .signs h3,.lnd .incl h3{font:600 clamp(24px,2vw,32px)/1.08 var(--disp);letter-spacing:-.03em;margin-bottom:12px}
+.lnd .signs li,.lnd .incl li{border-top:1px solid color-mix(in srgb,var(--fg) 30%,transparent);padding-top:20px}
+.lnd .signs p,.lnd .incl li p,.lnd .sys p{color:color-mix(in srgb,var(--fg) 72%,transparent);max-width:38ch}
+.lnd .app{display:grid;grid-template-columns:auto minmax(0,620px);justify-content:center;gap:clamp(36px,8vw,140px);align-items:center;margin-top:14vh}
+.lnd .app:nth-of-type(even) .anat{order:2}
+.lnd .app .scr img{width:100%;height:auto}
+.lnd .app h3{font:700 clamp(44px,6vw,96px)/.9 var(--disp);letter-spacing:-.05em;margin:12px 0 20px}
+.lnd .app ul{margin-top:30px}
+.lnd .app li{border-top:1px solid var(--line)}
+.lnd .app li button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;width:100%;text-align:left;padding:15px 0;transition:padding .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.lnd .app li button[aria-pressed=true]{padding-left:14px;color:var(--ac)}
+.lnd .app li b{font-weight:600;font-size:18px;line-height:1.25}
+.lnd .app li span{color:color-mix(in srgb,var(--fg) 72%,transparent);font-size:15px}
+.lnd .app li button:focus-visible,.lnd a:focus-visible,.lnd summary:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.lnd .sys{margin-top:16vh}
+.lnd .sys li{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:28px;align-items:baseline;border-top:1px solid color-mix(in srgb,var(--fg) 20%,transparent);padding:24px 0}
+.lnd .sys h3{font:600 clamp(26px,3vw,46px)/1 var(--disp);letter-spacing:-.04em}
+.lnd .sys a{text-decoration:underline;text-underline-offset:4px}
+.lnd figure{margin:16vh 0 0}
+.lnd blockquote{margin:0;font:400 clamp(30px,4vw,64px)/1.08 var(--serif);font-style:italic;max-width:24ch;letter-spacing:-.01em}
+.lnd figcaption{margin-top:24px}
+.lnd .faq .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(36px,6vw,110px);align-items:start}
+.lnd .faq .h2{font-size:clamp(40px,5vw,84px)}
+.lnd details{border-top:1px solid color-mix(in srgb,var(--fg) 30%,transparent)}
+.lnd details:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 30%,transparent)}
+.lnd summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 clamp(19px,1.6vw,24px)/1.2 var(--disp);letter-spacing:-.02em}
+.lnd summary::-webkit-details-marker{display:none}
+.lnd summary::after{content:"+";color:var(--ac);font-weight:400}
+.lnd details[open] summary::after{content:"–"}
+.lnd details p{padding-bottom:26px;max-width:58ch;color:color-mix(in srgb,var(--fg) 80%,transparent)}
+.lnd #book{padding-bottom:40px}
+.lnd .bk-lead{font-size:clamp(19px,1.6vw,24px);max-width:34ch}
+.lnd .direct{margin-top:32px;color:color-mix(in srgb,var(--fg) 75%,transparent)}
+.lnd .direct a,.lnd .other a{text-decoration:underline;text-underline-offset:4px}
+.lnd #book footer.wrap{margin-top:14vh}
+.lnd .other{font-size:20px;margin-bottom:36px}
+.lnd .ftl{display:flex;flex-wrap:wrap;gap:14px 28px}
+.lnd .ftl a{display:block;padding:5px 0}
+@media(max-width:900px){
+  .lnd section{padding:12vh 0}
+  .lnd .hero{padding:110px 0 70px}
+  .lnd .signs ul,.lnd .incl ul{grid-template-columns:1fr;gap:32px;margin-top:6vh}
+  .lnd .app{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:10vh}
+  .lnd .app .anat,.lnd .app:nth-of-type(even) .anat{order:0;justify-self:center}
+  .lnd .sys{margin-top:10vh}
+  .lnd .sys li{grid-template-columns:1fr;gap:8px}
+  .lnd .faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .lnd figure{margin-top:12vh}
+  .lnd #book footer.wrap{padding-bottom:70px}
+}

@@ -60,7 +60,7 @@ export default function AIAgentsHero() {
                     {/* Right — Stats Panel */}
                     <div className="flex flex-col gap-4 lg:min-w-[280px]">
                         {[
-                            { icon: Bot, value: "44+", label: "AI Agents Available", color: "#4A5D4E" },
+                            { icon: Bot, value: "18", label: "AI Agents Available", color: "#4A5D4E" },
                             { icon: Sparkles, value: "8", label: "Business Functions", color: "#2D312E" },
                             { icon: Bot, value: "10+", label: "Industries Covered", color: "#5C7A6E" },
                         ].map((stat, i) => (

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { getOptimizationData, shareImages } from "@/lib/optimization";
+import { cmsPageMetadata, getOptimizationData } from "@/lib/optimization";
+import { CmsJsonLd } from "@/lib/seo";
 import React, { Suspense } from 'react';
 import Navbar from "@/components/nfinite/Navbar";
 import ContactHero from "@/components/nfinite/ContactHero";
@@ -7,20 +8,12 @@ import ContactForm from "@/components/nfinite/ContactForm";
 import Footer from "@/components/nfinite/Footer";
 import { MessageSquare } from "lucide-react";
 
-export async function generateMetadata(): Promise<Metadata> {
-    const data = await getOptimizationData('/contact');
-    if (!data) return {};
-
-    return {
-        title: data.title,
-        description: data.description,
-        keywords: data.keywords,
-        openGraph: {
-            title: data.ogTitle || data.title,
-            description: data.ogDescription || data.description,
-            images: shareImages(data.ogImage),
-        }
-    };
+export function generateMetadata(): Promise<Metadata> {
+    return cmsPageMetadata('/contact', {
+        title: 'Contact Alpha Devs · Book a free 30-minute call',
+        description:
+            'Tell us what you want to build. Book a free 30-minute call with our London team, email info@alpha-devs.cloud or phone +44 7882 512086.',
+    });
 }
 
 export default async function ContactPage() {
@@ -28,12 +21,7 @@ export default async function ContactPage() {
 
     return (
         <main className="min-h-screen bg-cream selection:bg-light-blue selection:text-black">
-            {data?.structuredData && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(data.structuredData) }}
-                />
-            )}
+            <CmsJsonLd data={data} />
             <Navbar />
 
             <article>

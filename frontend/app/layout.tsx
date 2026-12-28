@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
-import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, shareImages } from "@/lib/optimization";
+import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, realScripts, shareImages } from "@/lib/optimization";
+import { CmsJsonLd, JsonLd, ORGANIZATION, SITE_URL, WEBSITE } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const globalData = await getOptimizationData('*');
@@ -12,10 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     // The bare domain redirects here; some apps do not follow a redirect to the share image.
-    metadataBase: new URL("https://www.alpha-devs.cloud"),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
-    keywords: globalData?.keywords,
+    keywords: currentCopy(globalData?.title) ? globalData.keywords : undefined,
     openGraph: {
       type: "website",
       siteName: "Alpha Devs",
@@ -40,16 +41,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const globalData = await getOptimizationData('*');
+  const headerScripts = realScripts(globalData?.headerScripts);
+  const bodyScripts = realScripts(globalData?.bodyScripts);
 
   return (
     <html lang="en">
       <head>
-        {globalData?.structuredData && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(globalData.structuredData) }}
-          />
-        )}
+        <JsonLd items={[ORGANIZATION, WEBSITE]} />
+        <CmsJsonLd data={globalData} />
       </head>
       <body className="antialiased">
         {/* Google Analytics 4 */}
@@ -60,11 +59,11 @@ export default async function RootLayout({
         <Script id="ga4-init" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JYL7NLM3ZZ',{page_path:window.location.pathname});`}
         </Script>
-        {globalData?.headerScripts && (
-          <div dangerouslySetInnerHTML={{ __html: globalData.headerScripts }} />
+        {headerScripts && (
+          <div dangerouslySetInnerHTML={{ __html: headerScripts }} />
         )}
-        {globalData?.bodyScripts && (
-          <div dangerouslySetInnerHTML={{ __html: globalData.bodyScripts }} />
+        {bodyScripts && (
+          <div dangerouslySetInnerHTML={{ __html: bodyScripts }} />
         )}
         {children}
         <Analytics />
