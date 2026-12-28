@@ -3,8 +3,8 @@ import { STATIC_AGENTS } from '@/lib/ai-agents-static';
 import { fetchList } from '@/lib/api';
 import { absolute } from '@/lib/seo';
 
-// New CMS content shows up within the hour, without a deploy.
-export const revalidate = 3600;
+// New CMS content shows up within minutes, without a deploy.
+export const revalidate = 300;
 
 interface Item {
     id: string;
@@ -30,10 +30,10 @@ const PAGES = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [services, products, agents, posts] = await Promise.all([
-        fetchList<Item>('/api/services', 3600),
-        fetchList<Item>('/api/products', 3600),
-        fetchList<Item>('/api/ai-agents', 3600),
-        fetchList<Item>('/api/blogs', 3600),
+        fetchList<Item>('/api/services', 300),
+        fetchList<Item>('/api/products', 300),
+        fetchList<Item>('/api/ai-agents', 300),
+        fetchList<Item>('/api/blogs', 300),
     ]);
     const entry = (base: string) => (item: Item) => ({
         url: absolute(`${base}/${item.slug || item.id}`),
