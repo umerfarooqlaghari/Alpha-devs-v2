@@ -18,6 +18,7 @@ import {
     MoveUp,
     MoveDown
 } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface FAQ {
     id: string;
@@ -37,7 +38,6 @@ export default function FAQManager() {
     const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchFaqs();
@@ -46,7 +46,7 @@ export default function FAQManager() {
     const fetchFaqs = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${API_URL}/api/faqs`);
+            const res = await adminFetch(`/api/faqs`);
             const data = await res.json();
             setFaqs(Array.isArray(data) ? data : []);
         } catch (error) {
@@ -75,7 +75,7 @@ export default function FAQManager() {
     const handleDelete = async (id: string) => {
         if (!confirm('Are you sure you want to delete this FAQ?')) return;
         try {
-            const res = await fetch(`${API_URL}/api/faqs/${id}`, { method: 'DELETE' });
+            const res = await adminFetch(`/api/faqs/${id}`, { method: 'DELETE' });
             if (res.ok) {
                 setFaqs(faqs.filter(f => f.id !== id));
                 setStatus({ type: 'success', message: 'FAQ deleted successfully.' });
@@ -95,9 +95,9 @@ export default function FAQManager() {
         setSaving(true);
         try {
             const method = currentFaq.id ? 'PUT' : 'POST';
-            const url = currentFaq.id ? `${API_URL}/api/faqs/${currentFaq.id}` : `${API_URL}/api/faqs`;
+            const url = currentFaq.id ? `/api/faqs/${currentFaq.id}` : `/api/faqs`;
 
-            const res = await fetch(url, {
+            const res = await adminFetch(url, {
                 method,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(currentFaq)

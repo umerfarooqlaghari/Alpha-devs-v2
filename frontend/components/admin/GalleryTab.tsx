@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { adminFetch } from '@/lib/adminFetch';
 // import { Trash2, Search, Upload, Copy } from 'lucide-react';
 
 interface Media {
@@ -15,7 +16,6 @@ export default function GalleryTab() {
     const [searchTerm, setSearchTerm] = useState('');
     const [isUploading, setIsUploading] = useState(false);
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchGallery();
@@ -23,7 +23,7 @@ export default function GalleryTab() {
 
     const fetchGallery = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/gallery`);
+            const res = await adminFetch(`/api/gallery`);
             if (res.ok) {
                 const data = await res.json();
                 setMedia(data);
@@ -42,7 +42,7 @@ export default function GalleryTab() {
         setIsUploading(true);
         try {
             // 1. Get Signature
-            const sigRes = await fetch(`${API_URL}/api/gallery/signature?folder=alpha-devs-gallery`);
+            const sigRes = await adminFetch(`/api/gallery/signature?folder=alpha-devs-gallery`);
             const { signature, timestamp, cloudName, apiKey } = await sigRes.json();
 
             // 2. Upload to Cloudinary
@@ -62,7 +62,7 @@ export default function GalleryTab() {
             if (uploadData.error) throw new Error(uploadData.error.message);
 
             // 3. Save to Backend
-            await fetch(`${API_URL}/api/gallery`, {
+            await adminFetch(`/api/gallery`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -88,7 +88,7 @@ export default function GalleryTab() {
     const handleDelete = async (id: string) => {
         if (!confirm('Delete this media?')) return;
         try {
-            await fetch(`${API_URL}/api/gallery/${id}`, { method: 'DELETE' });
+            await adminFetch(`/api/gallery/${id}`, { method: 'DELETE' });
             fetchGallery();
         } catch (error) {
             console.error('Delete failed:', error);

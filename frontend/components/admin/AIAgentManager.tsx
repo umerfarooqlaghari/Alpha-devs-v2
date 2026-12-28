@@ -12,6 +12,7 @@ import {
     Save,
     AlertTriangle,
 } from "lucide-react";
+import { adminFetch } from '@/lib/adminFetch';
 
 interface AIAgent {
     id: string;
@@ -43,7 +44,6 @@ const EMPTY_FORM = {
 };
 
 export default function AIAgentManager() {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
     const [agents, setAgents] = useState<AIAgent[]>([]);
     const [loading, setLoading] = useState(true);
@@ -62,7 +62,7 @@ export default function AIAgentManager() {
     const fetchAgents = useCallback(async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${API_URL}/api/ai-agents`, { credentials: "include" });
+            const res = await adminFetch(`/api/ai-agents`, { credentials: "include" });
             const data = await res.json();
             setAgents(Array.isArray(data) ? data : []);
         } catch {
@@ -70,7 +70,7 @@ export default function AIAgentManager() {
         } finally {
             setLoading(false);
         }
-    }, [API_URL]);
+    }, []);
 
     useEffect(() => {
         fetchAgents();
@@ -118,14 +118,14 @@ export default function AIAgentManager() {
             };
 
             if (editingId) {
-                await fetch(`${API_URL}/api/ai-agents/${editingId}`, {
+                await adminFetch(`/api/ai-agents/${editingId}`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     credentials: "include",
                     body: JSON.stringify(payload),
                 });
             } else {
-                await fetch(`${API_URL}/api/ai-agents`, {
+                await adminFetch(`/api/ai-agents`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     credentials: "include",
@@ -142,7 +142,7 @@ export default function AIAgentManager() {
     const handleDelete = async (agent: AIAgent) => {
         setDeleting(agent.id);
         try {
-            await fetch(`${API_URL}/api/ai-agents/${agent.id}`, {
+            await adminFetch(`/api/ai-agents/${agent.id}`, {
                 method: "DELETE",
                 credentials: "include",
             });

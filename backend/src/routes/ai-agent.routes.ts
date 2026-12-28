@@ -6,14 +6,14 @@ import {
     updateAgent,
     deleteAgent,
 } from '../controllers/ai-agent.controller';
-import { authenticate } from '../middleware/auth.middleware';
+import { requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 
 router.get('/', getAgents);
 router.get('/:idOrSlug', getAgent);
-router.post('/', authenticate, createAgent);
-router.put('/:id', authenticate, updateAgent);
-router.delete('/:id', authenticate, deleteAgent);
+router.post('/', requireAdmin, createAgent);
+router.put('/:id', requireAdmin, updateAgent);
+router.delete('/:id', requireAdmin, deleteAgent);
 
 export default router;

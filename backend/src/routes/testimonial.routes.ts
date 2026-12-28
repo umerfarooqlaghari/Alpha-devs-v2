@@ -6,12 +6,13 @@ import {
     updateTestimonial,
     deleteTestimonial
 } from '../controllers/testimonial.controller';
+import { requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 
 router.get('/', getTestimonials);
-router.post('/', createTestimonial);
-router.put('/:id', updateTestimonial);
-router.delete('/:id', deleteTestimonial);
+router.post('/', requireAdmin, createTestimonial);
+router.put('/:id', requireAdmin, updateTestimonial);
+router.delete('/:id', requireAdmin, deleteTestimonial);
 
 export default router;

@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Trash2, Edit2, Check, X, Upload, Loader2, Video, Layout, Info, Type, Image as ImageIcon, ArrowUp, ArrowDown } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface InfoCard {
     id?: string;
@@ -48,7 +49,6 @@ interface Service {
 }
 
 export default function ServicesManager() {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
     const [services, setServices] = useState<Service[]>([]);
     const [loading, setLoading] = useState(true);
     const [isEditing, setIsEditing] = useState(false);
@@ -78,7 +78,7 @@ export default function ServicesManager() {
 
     const fetchServices = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/services`);
+            const res = await adminFetch(`/api/services`);
             if (res.ok) {
                 const data = await res.json();
                 setServices(data);
@@ -96,7 +96,7 @@ export default function ServicesManager() {
 
         setUploading(type);
         try {
-            const sigRes = await fetch(`${API_URL}/api/gallery/signature?folder=alpha-devs-services`);
+            const sigRes = await adminFetch(`/api/gallery/signature?folder=alpha-devs-services`);
             const { signature, timestamp, cloudName, apiKey } = await sigRes.json();
 
             const formData = new FormData();
@@ -139,11 +139,11 @@ export default function ServicesManager() {
     const handleSave = async () => {
         const method = currentService.id ? 'PUT' : 'POST';
         const url = currentService.id
-            ? `${API_URL}/api/services/${currentService.id}`
-            : `${API_URL}/api/services`;
+            ? `/api/services/${currentService.id}`
+            : `/api/services`;
 
         try {
-            const res = await fetch(url, {
+            const res = await adminFetch(url, {
                 method,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(currentService),
@@ -174,7 +174,7 @@ export default function ServicesManager() {
     const handleDelete = async (id: string) => {
         if (!confirm('Are you sure you want to delete this service?')) return;
         try {
-            const res = await fetch(`${API_URL}/api/services/${id}`, { method: 'DELETE' });
+            const res = await adminFetch(`/api/services/${id}`, { method: 'DELETE' });
             if (res.ok) fetchServices();
         } catch (error) {
             console.error('Delete failed');

@@ -5,6 +5,7 @@ import {
     Plus, Pencil, Trash2, Star, StarOff, Loader2, X, Upload,
     ExternalLink, GripVertical, ImageIcon, Quote, TrendingUp, Link2
 } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 /* ------------------------------------------------------------------ */
 /* Types                                                              */
@@ -71,7 +72,6 @@ const emptyForm = {
 
 type FormState = typeof emptyForm;
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 const slugify = (v: string) =>
     v.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
@@ -165,7 +165,7 @@ export default function PortfolioManager() {
 
     const fetchProjects = useCallback(async () => {
         try {
-            const res = await fetch(`${API_URL}/api/portfolio?includeDrafts=true`);
+            const res = await adminFetch(`/api/portfolio?includeDrafts=true`);
             if (res.ok) setProjects(await res.json());
         } catch (error) {
             console.error('Failed to fetch projects:', error);
@@ -181,7 +181,7 @@ export default function PortfolioManager() {
     const uploadFile = async (file: File, key: string): Promise<string | null> => {
         setUploadingKey(key);
         try {
-            const sigRes = await fetch(`${API_URL}/api/gallery/signature?folder=alpha-devs-portfolio`);
+            const sigRes = await adminFetch(`/api/gallery/signature?folder=alpha-devs-portfolio`);
             const { signature, timestamp, cloudName, apiKey } = await sigRes.json();
 
             const fd = new FormData();
@@ -305,8 +305,8 @@ export default function PortfolioManager() {
         };
 
         try {
-            const res = await fetch(
-                editing ? `${API_URL}/api/portfolio/${editing.id}` : `${API_URL}/api/portfolio`,
+            const res = await adminFetch(
+                editing ? `/api/portfolio/${editing.id}` : `/api/portfolio`,
                 {
                     method: editing ? 'PUT' : 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -327,7 +327,7 @@ export default function PortfolioManager() {
     const handleDelete = async (project: Project) => {
         if (!confirm(`Delete "${project.title}"? This also removes its gallery, metrics and testimonial.`)) return;
         try {
-            await fetch(`${API_URL}/api/portfolio/${project.id}`, { method: 'DELETE' });
+            await adminFetch(`/api/portfolio/${project.id}`, { method: 'DELETE' });
             fetchProjects();
         } catch (error) {
             console.error('Failed to delete project:', error);
@@ -336,7 +336,7 @@ export default function PortfolioManager() {
 
     const toggleFeatured = async (project: Project) => {
         try {
-            await fetch(`${API_URL}/api/portfolio/${project.id}`, {
+            await adminFetch(`/api/portfolio/${project.id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ ...project, featured: !project.featured }),
@@ -354,7 +354,7 @@ export default function PortfolioManager() {
         [next[index], next[target]] = [next[target], next[index]];
         setProjects(next);
         try {
-            await fetch(`${API_URL}/api/portfolio/reorder`, {
+            await adminFetch(`/api/portfolio/reorder`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ items: next.map((p, i) => ({ id: p.id, order: i })) }),

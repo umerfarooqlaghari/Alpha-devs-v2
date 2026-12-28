@@ -24,13 +24,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
     const router = useRouter();
 
-    // Environment Agility: Use env var or default to localhost
-    const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
     // Session Reliability: useCallback prevents unnecessary re-creations
     const checkUser = useCallback(async () => {
         try {
-            const res = await fetch(`${API_URL}/auth/me`, {
+            const res = await fetch(`/auth/me`, {
                 credentials: 'include',
             });
             if (res.ok) {
@@ -46,14 +43,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             // Zero-Flicker UX: Loading state handles the transition
             setLoading(false);
         }
-    }, [API_URL]);
+    }, []);
 
     useEffect(() => {
         checkUser();
     }, [checkUser]);
 
     const login = async (email: string, password: string) => {
-        const res = await fetch(`${API_URL}/auth/login`, {
+        const res = await fetch(`/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password }),
@@ -73,7 +70,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     const logout = async () => {
-        await fetch(`${API_URL}/auth/logout`, {
+        await fetch(`/auth/logout`, {
             method: 'POST',
             credentials: 'include',
         });

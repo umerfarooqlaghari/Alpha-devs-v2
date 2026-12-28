@@ -19,6 +19,7 @@ import {
     Tag,
     Calendar
 } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface BlogPost {
     id: string;
@@ -45,7 +46,6 @@ export default function BlogManager() {
     const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchPosts();
@@ -54,7 +54,7 @@ export default function BlogManager() {
     const fetchPosts = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${API_URL}/api/blogs`);
+            const res = await adminFetch(`/api/blogs`);
             const data = await res.json();
             setPosts(Array.isArray(data) ? data : []);
         } catch (error) {
@@ -88,7 +88,7 @@ export default function BlogManager() {
     const handleDelete = async (id: string) => {
         if (!confirm('Are you sure you want to delete this post?')) return;
         try {
-            const res = await fetch(`${API_URL}/api/blogs/${id}`, { method: 'DELETE' });
+            const res = await adminFetch(`/api/blogs/${id}`, { method: 'DELETE' });
             if (res.ok) {
                 setPosts(posts.filter(p => p.id !== id));
                 setStatus({ type: 'success', message: 'Post deleted successfully.' });
@@ -108,9 +108,9 @@ export default function BlogManager() {
         setSaving(true);
         try {
             const method = currentPost.id ? 'PUT' : 'POST';
-            const url = currentPost.id ? `${API_URL}/api/blogs/${currentPost.id}` : `${API_URL}/api/blogs`;
+            const url = currentPost.id ? `/api/blogs/${currentPost.id}` : `/api/blogs`;
 
-            const res = await fetch(url, {
+            const res = await adminFetch(url, {
                 method,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(currentPost)

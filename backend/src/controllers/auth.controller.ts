@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import prisma from '../lib/prisma';
+import { JWT_SECRET } from '../middleware/jwt-secret';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key';
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
 export const register = async (req: Request, res: Response): Promise<void> => {
