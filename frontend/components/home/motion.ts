@@ -592,6 +592,30 @@ export function initHome(root: HTMLElement): () => void {
     window.addEventListener('load', refresh, { signal });
     document.fonts?.ready.then(refresh);
 
+    // Arriving from another page on a section link (/#book): the pinned hero, fonts and late images change the
+    // page height after the browser has already jumped. Stay on the section until the layout settles or the
+    // visitor takes over.
+    const arrivedAt = location.hash.length > 1 ? root.querySelector<HTMLElement>(`#${CSS.escape(location.hash.slice(1))}`) : null;
+    if (arrivedAt) {
+        const settle = () => {
+            if (!alive) return;
+            if (lenis) {
+                lenis.resize();
+                lenis.scrollTo(arrivedAt, { immediate: true, force: true });
+            } else arrivedAt.scrollIntoView();
+        };
+        const height = new ResizeObserver(settle);
+        const letGo = () => {
+            height.disconnect();
+            ScrollTrigger.removeEventListener('refresh', settle);
+        };
+        height.observe(root);
+        ScrollTrigger.addEventListener('refresh', settle);
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, letGo, { signal, passive: true }));
+        timers.push(window.setTimeout(letGo, 3000));
+        undo.push(letGo);
+    }
+
     return () => {
         alive = false;
         listeners.abort();

@@ -79,6 +79,9 @@ export default function Navbar() {
                             Services
                         </Link>
                     )}
+                    <Link href="/alpha-surveillance" data-track="nav-link-alpha-surveillance" className={`text-xs font-semibold whitespace-nowrap transition-opacity ${textColor}`}>
+                        Alpha Surveillance
+                    </Link>
                     {!isAIAgentsPage && (
                         <Link href="/ai-agents" data-track="nav-link-ai-agents" className={`text-xs font-semibold transition-opacity ${textColor}`}>
                             AI Agents
@@ -191,6 +194,9 @@ export default function Navbar() {
                                 Services
                             </Link>
                         )}
+                        <Link href="/alpha-surveillance" onClick={() => setIsMenuOpen(false)} className="transition-opacity hover:opacity-70">
+                            Alpha Surveillance
+                        </Link>
                         {!isAIAgentsPage && (
                             <Link href="/ai-agents" onClick={() => setIsMenuOpen(false)} className="transition-opacity hover:opacity-70">
                                 AI Agents
