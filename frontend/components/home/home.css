@@ -322,7 +322,7 @@
 .adx .sched .err{margin:14px 0 0;font-size:14px;line-height:1.4;color:var(--ac)}
 .adx .pvn a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .adx .tkt .btn:disabled{opacity:.6;cursor:progress}
-.adx .more{margin-top:28px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.adx .more{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:28px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .adx .more a{border-bottom:1px solid currentColor;padding-bottom:3px}
 .adx #go .ftl{list-style:none;margin:8vh 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
 .adx #go .ftl a{position:relative}

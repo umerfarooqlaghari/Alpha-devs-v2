@@ -7,7 +7,7 @@ import Footer from "@/components/nfinite/Footer";
 async function getBlogs() {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
     try {
-        const res = await fetch(`${API_URL}/api/blogs`, { cache: 'no-store' });
+        const res = await fetch(`${API_URL}/api/blogs`, { next: { revalidate: 60 } });
         if (!res.ok) return [];
         const data = await res.json();
         return Array.isArray(data) ? data.filter((post: any) => post.published) : [];
@@ -18,8 +18,9 @@ async function getBlogs() {
 }
 
 export const metadata = pageMetadata(
-    'Alpha Blog | Insights on AI, Tech & Innovation',
-    'Expert perspectives on the future of technology, business automation, and digital strategy.'
+    'Blog: Software, AI and Computer Vision | Alpha Devs',
+    'Notes from our London studio on building software, computer vision for safety and quality, AI over your own data, and scaling SaaS products.',
+    '/blog'
 );
 
 export default async function BlogPage() {

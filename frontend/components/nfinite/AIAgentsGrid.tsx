@@ -1,14 +1,13 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import {
-    Search, Loader2, Heart, ExternalLink,
+    Search, Heart, ExternalLink,
     TrendingUp, Target, Receipt, Scale, Package, Network,
     MessageCircle, Mail, BookOpen, FileText, ShieldCheck,
     Leaf, Eye, Tag, Clock, CreditCard, ClipboardList, Database,
 } from "lucide-react";
 import Link from "next/link";
-import { STATIC_AGENTS } from '@/lib/ai-agents-static';
 import type { AIAgentDetail as AIAgent } from '@/lib/ai-agents-static';
 
 // Maps agent slug → lucide icon component
@@ -133,31 +132,11 @@ function AgentCard({ agent }: { agent: AIAgent }) {
     );
 }
 
-export default function AIAgentsGrid() {
-    const [agents, setAgents] = useState<AIAgent[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function AIAgentsGrid({ agents }: { agents: AIAgent[] }) {
     const [search, setSearch] = useState("");
     const [activeFunction, setActiveFunction] = useState("All");
     const [activeDomain, setActiveDomain] = useState("All");
     const [activeTab, setActiveTab] = useState<"function" | "domain">("function");
-
-    useEffect(() => {
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
-        fetch(`${API_URL}/api/ai-agents`, { credentials: "include" })
-            .then((r) => {
-                if (!r.ok) throw new Error("API unavailable");
-                return r.json();
-            })
-            .then((data) => {
-                const list = Array.isArray(data) && data.length > 0 ? data : STATIC_AGENTS;
-                setAgents(list);
-                setLoading(false);
-            })
-            .catch(() => {
-                setAgents(STATIC_AGENTS);
-                setLoading(false);
-            });
-    }, []);
 
     const filtered = useMemo(() => {
         return agents.filter((a) => {
@@ -269,18 +248,11 @@ export default function AIAgentsGrid() {
 
                 {/* Results Count */}
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-8">
-                    {loading ? "Loading..." : `${filtered.length} agent${filtered.length !== 1 ? "s" : ""} found`}
+                    {`${filtered.length} agent${filtered.length !== 1 ? "s" : ""} found`}
                 </p>
 
                 {/* Grid */}
-                {loading ? (
-                    <div className="py-32 flex flex-col items-center">
-                        <Loader2 className="w-10 h-10 animate-spin text-[#4A5D4E] mb-4" />
-                        <p className="text-gray-400 font-bold uppercase tracking-widest text-xs">
-                            Loading agents...
-                        </p>
-                    </div>
-                ) : filtered.length === 0 ? (
+                {filtered.length === 0 ? (
                     <div className="py-32 flex flex-col items-center text-center">
                         <div className="w-16 h-16 rounded-2xl bg-[#F1F5F0] flex items-center justify-center mb-4">
                             <Search className="w-6 h-6 text-gray-300" />

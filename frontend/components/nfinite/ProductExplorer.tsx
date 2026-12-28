@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ArrowRight, CheckCircle2, Loader2, ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import NextImage from "next/image";
 
-interface Product {
+export interface Product {
     id: string;
     name: string;
     slug: string;
@@ -29,6 +28,7 @@ const ACCENTS = [
 ];
 
 interface ProductExplorerProps {
+    products: Product[];
     activeCategory: string;
     onCategoryChange: (category: string) => void;
 }
@@ -51,7 +51,7 @@ function FeaturedCard({ product, accent }: { product: Product; accent: typeof AC
                         </span>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-gray-300">Featured</span>
                     </div>
-                    <h4 className="text-3xl md:text-4xl font-bold text-[#2D312E] mb-2 tracking-tight">{product.name}</h4>
+                    <h3 className="text-3xl md:text-4xl font-bold text-[#2D312E] mb-2 tracking-tight">{product.name}</h3>
                     <p className="text-sm font-medium text-[#4A5D4E] mb-5 italic">{product.tagline}</p>
                     <p className="text-[#5C635E] text-sm leading-relaxed max-w-lg">{product.description}</p>
 
@@ -120,7 +120,7 @@ function ProductCard({ product, accent }: { product: Product; accent: typeof ACC
                     {product.category}
                 </span>
 
-                <h4 className="text-xl font-bold text-[#2D312E] mb-1 group-hover:text-[#4A5D4E] transition-colors">{product.name}</h4>
+                <h3 className="text-xl font-bold text-[#2D312E] mb-1 group-hover:text-[#4A5D4E] transition-colors">{product.name}</h3>
                 <p className="text-xs font-medium text-[#4A5D4E] mb-4 italic">{product.tagline}</p>
                 <p className="text-[#5C635E] text-xs leading-relaxed mb-6 flex-1">
                     {product.description.length > 140 ? product.description.slice(0, 140) + "…" : product.description}
@@ -143,21 +143,7 @@ function ProductCard({ product, accent }: { product: Product; accent: typeof ACC
     );
 }
 
-export default function ProductExplorer({ activeCategory, onCategoryChange }: ProductExplorerProps) {
-    const [products, setProducts] = useState<Product[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
-        fetch(`${API_URL}/api/products`, { credentials: "include" })
-            .then((res) => res.json())
-            .then((data) => {
-                setProducts(data);
-                setLoading(false);
-            })
-            .catch(() => setLoading(false));
-    }, []);
-
+export default function ProductExplorer({ products, activeCategory, onCategoryChange }: ProductExplorerProps) {
     const filteredProducts = activeCategory === "All"
         ? products
         : products.filter((p) => p.category === activeCategory);
@@ -170,8 +156,8 @@ export default function ProductExplorer({ activeCategory, onCategoryChange }: Pr
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
                     <div>
-                        <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-gray-400 mb-4">Portfolio</h2>
-                        <h3 className="text-5xl font-bold text-[#2D312E] tracking-tighter">OUR PRODUCTS</h3>
+                        <p className="text-xs font-bold tracking-[0.3em] uppercase text-gray-400 mb-4">Portfolio</p>
+                        <h2 className="text-5xl font-bold text-[#2D312E] tracking-tighter">OUR PRODUCTS</h2>
                     </div>
 
                     {/* Category Tabs */}
@@ -192,12 +178,7 @@ export default function ProductExplorer({ activeCategory, onCategoryChange }: Pr
                 </div>
 
                 {/* Grid */}
-                {loading ? (
-                    <div className="py-32 flex flex-col items-center">
-                        <Loader2 className="w-10 h-10 animate-spin text-[#4A5D4E] mb-4" />
-                        <p className="text-gray-400 font-bold uppercase tracking-widest text-xs">Architecting Portfolio...</p>
-                    </div>
-                ) : filteredProducts.length === 0 ? (
+                {filteredProducts.length === 0 ? (
                     <div className="py-32 text-center text-gray-400">
                         <p className="text-lg font-bold mb-2">No products in this category yet.</p>
                         <button onClick={() => onCategoryChange("All")} className="text-sm underline hover:text-[#4A5D4E] transition-colors">Show All</button>

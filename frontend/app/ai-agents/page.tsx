@@ -5,23 +5,26 @@ import AIAgentsGrid from "@/components/nfinite/AIAgentsGrid";
 import ToolsCarousel from "@/components/nfinite/ToolsCarousel";
 import Link from "next/link";
 import { Metadata } from "next";
+import { fetchList } from "@/lib/api";
+import { STATIC_AGENTS, type AIAgentDetail } from "@/lib/ai-agents-static";
 import { pageMetadata } from "@/lib/optimization";
 
-export const metadata: Metadata = {
-    ...pageMetadata(
-        "Agentic AI Portfolio | Alpha Development",
-        "Explore our portfolio of 44+ AI agents across sales, finance, operations, customer service, and more. Proven accelerators adapted to real business challenges."
-    ),
-    keywords: "AI agents, agentic AI, autonomous agents, business automation, AI portfolio, Alpha Development",
-};
+export const metadata: Metadata = pageMetadata(
+    'AI Agents for Sales, Finance and Operations | Alpha Devs',
+    'Browse AI agents for quoting, invoice matching, order intake, customer service and more. Each one is adapted to your systems by our London team.',
+    '/ai-agents'
+);
 
-export default function AIAgentsPage() {
+export default async function AIAgentsPage() {
+    const listed = await fetchList<AIAgentDetail>('/api/ai-agents');
+    const agents = listed.length ? listed : STATIC_AGENTS;
+
     return (
         <main className="min-h-screen bg-white">
             <Navbar />
             <AIAgentsHero />
             <ToolsCarousel />
-            <AIAgentsGrid />
+            <AIAgentsGrid agents={agents} />
 
             {/* CTA Section */}
             <section className="py-24 px-6 md:px-12 bg-[#2D312E]">

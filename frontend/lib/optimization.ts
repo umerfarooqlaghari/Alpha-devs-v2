@@ -27,7 +27,7 @@ export const DEFAULT_TITLE = 'Alpha Devs · Mobile apps and internal software';
 export const DEFAULT_DESCRIPTION =
     'A London studio that designs and builds mobile apps and internal enterprise software, with GTM, marketing, cloud, AI and cyber security around the build.';
 
-/** Site-wide and home page wording seeded into the CMS before the redesign. Treated as unset; anything else typed in the admin still wins. */
+/** Wording seeded into the CMS before the redesign. Treated as unset; anything else typed in the admin still wins. */
 const PRE_REDESIGN_COPY = new Set([
     'Alpha Development | AI, Cloud & Computer Vision Experts',
     'Alpha Development provides cutting-edge AI integration, cloud infrastructure, and computer vision solutions for modern enterprises.',
@@ -36,6 +36,18 @@ const PRE_REDESIGN_COPY = new Set([
     'Alpha Development | Beyond Software Engineering',
     'Alpha Development Home',
     'We build autonomous AI pipelines and scalable cloud architectures that drive business efficiency.',
+    'About Alpha Development | Our Team & Vision',
+    'Learn about our mission to bring machine intelligence to every industry through expert engineering.',
+    'Technical Consultancy | AI Strategy & Cloud Architecture | Alpha Development',
+    'Expert technical consultancy for digital transformation. We provide AI roadmaps, cloud cost optimization, and scalable SaaS architecture design.',
+    'Contact Us | Partner with Alpha Development',
+    'Ready to scale? Contact our team for custom AI solutions, cloud infrastructure builds, and software engineering inquiries.',
+    'Frequently Asked Questions | Alpha Support',
+    'Common questions about our AI, Cloud, and Software development processes.',
+    'AI Products & Solutions | Alpha Intelligence & Alief Wellness',
+    'Explore our ecosystem of high-performance products, including Alpha Intelligence analytics and Alief Wellness health-tech solutions.',
+    'Our Services | AI, Cloud & Vision Solutions',
+    'Explore our specialized services including Cognitive LLM Pipelines, Multi-Cloud Orchestration, and Real-time PPE Detection.',
 ]);
 
 export function currentCopy(value?: string | null) {
@@ -52,11 +64,45 @@ export function shareImages(...candidates: (string | null | undefined)[]) {
     return [url ? { url } : DEFAULT_SHARE_IMAGE];
 }
 
-/** Title, description and link-card tags for a page that has no CMS record of its own. */
-export function pageMetadata(title: string, description: string): Metadata {
+/** Search results cut descriptions at about this length. */
+const DESCRIPTION_MAX = 160;
+
+export function clipDescription(text?: string | null) {
+    const clean = text?.replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length <= DESCRIPTION_MAX) return clean || undefined;
+    const cut = clean.slice(0, DESCRIPTION_MAX - 1);
+    return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–—-]+$/, '')}…`;
+}
+
+/** Title, description, canonical address and link-card tags for a page. `path` is the page's one true address. */
+export function pageMetadata(title: string, description: string | undefined, path: string, ...images: (string | null | undefined)[]): Metadata {
     return {
         title,
         description,
-        openGraph: { type: 'website', siteName: 'Alpha Devs', title, description, images: shareImages() },
+        alternates: { canonical: path },
+        openGraph: { type: 'website', siteName: 'Alpha Devs', url: path, title, description, images: shareImages(...images) },
     };
+}
+
+/** The same for a page whose wording can be changed in the admin, with the wording to use until someone does. */
+export async function cmsPageMetadata(path: string, defaults: { title: string; description: string; image?: string }): Promise<Metadata> {
+    const data = await getOptimizationData(path);
+    const title = currentCopy(data?.title) || defaults.title;
+    const description = currentCopy(data?.description) || defaults.description;
+    const base = pageMetadata(title, description, path, data?.ogImage, defaults.image);
+    return {
+        ...base,
+        // Seeded keywords belong to the seeded title.
+        keywords: currentCopy(data?.title) ? data.keywords : undefined,
+        openGraph: {
+            ...base.openGraph,
+            title: currentCopy(data?.ogTitle) || title,
+            description: currentCopy(data?.ogDescription) || description,
+        },
+    };
+}
+
+/** Tracking code typed in the admin, unless it still has the seeded placeholder ids (G-XXXXXXXXXX, GTM-XXXXXX). */
+export function realScripts(html?: string | null) {
+    return html && !/XXXXXX/.test(html) ? html : undefined;
 }

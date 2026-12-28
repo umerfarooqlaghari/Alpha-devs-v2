@@ -425,6 +425,8 @@ export default function HomeExperience({ testimonials }: { testimonials: Testimo
                             ))}
                         </div>
                         <p className="more rv">
+                            <Link href="/mobile-app-development">Mobile app development →</Link>
+                            <Link href="/bespoke-software-development">Bespoke software development →</Link>
                             <Link href="/services">All services in detail →</Link>
                         </p>
                     </div>

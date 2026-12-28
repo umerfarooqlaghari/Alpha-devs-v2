@@ -1,26 +1,11 @@
 import { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { FALLBACK_TESTIMONIALS, type Testimonial } from '@/components/home/data';
-import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, shareImages } from '@/lib/optimization';
+import { cmsPageMetadata, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData } from '@/lib/optimization';
+import { CmsJsonLd } from '@/lib/seo';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const data = await getOptimizationData('/');
-  const title = currentCopy(data?.title) || DEFAULT_TITLE;
-  const description = currentCopy(data?.description) || DEFAULT_DESCRIPTION;
-
-  return {
-    title,
-    description,
-    keywords: data?.keywords,
-    openGraph: {
-      type: 'website',
-      siteName: 'Alpha Devs',
-      url: '/',
-      title: currentCopy(data?.ogTitle) || title,
-      description: currentCopy(data?.ogDescription) || description,
-      images: shareImages(data?.ogImage),
-    },
-  };
+export function generateMetadata(): Promise<Metadata> {
+  return cmsPageMetadata('/', { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION });
 }
 
 /** Testimonials come from the CMS; if it cannot be reached the page still renders with a few known ones. */
@@ -58,12 +43,7 @@ export default async function Home() {
 
   return (
     <>
-      {data?.structuredData && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(data.structuredData) }}
-        />
-      )}
+      <CmsJsonLd data={data} />
       <HomeExperience testimonials={testimonials} />
     </>
   );

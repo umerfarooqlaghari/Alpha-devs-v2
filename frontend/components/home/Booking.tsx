@@ -46,7 +46,8 @@ type Status = 'idle' | 'checking' | 'sending' | 'done' | 'error';
 // How long a submit waits for Cloudflare before asking the visitor to tick the box themselves.
 const HUMAN_CHECK_WAIT_MS = 20000;
 
-export default function Booking() {
+/** `source` names the page in the request, so you can see which page a lead came from. */
+export default function Booking({ source = 'home' }: { source?: string }) {
     const today = useSyncExternalStore(noopSubscribe, todayKey, serverTodayKey);
     const days = useMemo(() => (today ? upcomingWeekdays(DAYS_SHOWN) : []), [today]);
 
@@ -180,7 +181,7 @@ export default function Booking() {
                     name: name.trim(),
                     email: email.trim(),
                     subject: `Meeting Request: ${subject}`,
-                    message: `Discovery call requested from the home page for ${longDate(day)} at ${time} (London time).\nTopic: ${subject}`,
+                    message: `Discovery call requested from the ${source} page for ${longDate(day)} at ${time} (London time).\nTopic: ${subject}`,
                     date: longDate(day),
                     time: `${time} (London time)`,
                     type: 'BOOKING',
@@ -193,7 +194,7 @@ export default function Booking() {
             setStatus('done');
             // On a phone the form is taller than the screen, so bring the confirmation into view.
             requestAnimationFrame(() => doneRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
-            gtagEvent('generate_lead', { event_category: 'booking', event_label: 'book_a_call' });
+            gtagEvent('generate_lead', { event_category: 'booking', event_label: 'book_a_call', lead_source: source });
             gtagEvent('book_a_call');
         } catch (err) {
             setStatus('error');

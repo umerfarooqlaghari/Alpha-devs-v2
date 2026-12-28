@@ -1,55 +1,43 @@
-import { Metadata } from 'next';
-import { getOptimizationData, shareImages } from "@/lib/optimization";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type { ComponentProps } from 'react';
 import Navbar from '@/components/nfinite/Navbar';
 import Footer from '@/components/nfinite/Footer';
 import ServiceDetailPageContent from '@/components/nfinite/ServiceDetailPageContent';
-import Link from 'next/link';
+import { fetchItem } from '@/lib/api';
+import { clipDescription, cmsPageMetadata } from '@/lib/optimization';
+import { breadcrumbs, JsonLd, serviceSchema } from '@/lib/seo';
 
-async function getService(id: string) {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-    const res = await fetch(`${API_URL}/api/services/${id}`, { next: { revalidate: 60 } });
-    if (!res.ok) return null;
-    return res.json();
+type Props = { params: Promise<{ id: string }> };
+type Service = ComponentProps<typeof ServiceDetailPageContent>['service'] & { id: string; slug?: string };
+
+const getService = async ({ params }: Props) =>
+    fetchItem<Service>(`/api/services/${encodeURIComponent((await params).id)}`);
+const pathOf = (service: Service) => `/services/${service.slug || service.id}`;
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const service = await getService(props);
+    if (!service) return {};
+    return cmsPageMetadata(pathOf(service), {
+        title: `${service.title} | Alpha Devs`,
+        description: clipDescription(service.description) ?? '',
+        image: service.imageUrl,
+    });
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-    const { id } = await params;
-    const [optimizationData, service] = await Promise.all([
-        getOptimizationData(`/services/${id}`),
-        getService(id)
-    ]);
+export default async function ServiceDetailPage(props: Props) {
+    const service = await getService(props);
+    if (!service) notFound();
 
-    if (!optimizationData && !service) return {};
-
-    return {
-        title: optimizationData?.title || service?.title,
-        description: optimizationData?.description || service?.description,
-        keywords: optimizationData?.keywords || service?.keywords?.join(', '),
-        openGraph: {
-            title: optimizationData?.ogTitle || optimizationData?.title || service?.title,
-            description: optimizationData?.ogDescription || optimizationData?.description || service?.description,
-            images: shareImages(optimizationData?.ogImage, service?.imageUrl),
-        }
-    };
-}
-
-export default async function ServiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    const service = await getService(id);
-
-    if (!service) {
-        return (
-            <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-4">
-                <Navbar />
-                <h1 className="text-4xl font-bold">Service Not Found</h1>
-                <Link href="/services" className="text-indigo-400 hover:text-indigo-300">Back to Services</Link>
-                <Footer />
-            </div>
-        );
-    }
-
+    const path = pathOf(service);
     return (
         <main>
+            <JsonLd
+                items={[
+                    serviceSchema(service.title, service.description ?? '', path),
+                    breadcrumbs(['Services', '/services'], [service.title, path]),
+                ]}
+            />
             <Navbar />
             <ServiceDetailPageContent service={service} />
             <Footer />
