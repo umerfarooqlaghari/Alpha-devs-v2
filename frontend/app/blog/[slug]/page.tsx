@@ -1,6 +1,7 @@
 import { ArrowLeft, Calendar, User, Clock, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { shareImages } from "@/lib/optimization";
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         openGraph: {
             title: post.title,
             description: post.excerpt,
-            images: post.coverImage ? [post.coverImage] : [],
+            images: shareImages(post.coverImage),
             type: 'article',
             publishedTime: post.createdAt,
             authors: [post.author],

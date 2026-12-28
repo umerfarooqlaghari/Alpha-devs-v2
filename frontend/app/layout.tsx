@@ -2,25 +2,30 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
-import { getOptimizationData } from "@/lib/optimization";
+import { DEFAULT_SHARE_IMAGE, getOptimizationData } from "@/lib/optimization";
 
 export async function generateMetadata(): Promise<Metadata> {
   const globalData = await getOptimizationData('*');
 
   return {
+    metadataBase: new URL("https://alpha-devs.cloud"),
     title: globalData?.title || "Alpha Development",
     description: globalData?.description || "Take your business to the next level with Alpha Development",
     keywords: globalData?.keywords,
     openGraph: {
       title: globalData?.ogTitle || globalData?.title || "Alpha Development",
       description: globalData?.ogDescription || globalData?.description,
-      images: globalData?.ogImage && !globalData.ogImage.includes('your-cloud-name')
+      // The seeded CMS record points at the old square logo; use the share card instead.
+      images: globalData?.ogImage && !/your-cloud-name|AlphaDevslogo/.test(globalData.ogImage)
         ? [{ url: globalData.ogImage }]
-        : [{ url: "/AlphaDevslogo.png", width: 1200, height: 630 }],
+        : [DEFAULT_SHARE_IMAGE],
     },
     icons: {
-      icon: "/favicon.png",
+      // favicon.png is a white mark on transparent, so it disappears on white backgrounds.
+      icon: "/icon-512.png",
+      apple: "/icon-512.png",
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 

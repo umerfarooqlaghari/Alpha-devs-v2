@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getOptimizationData } from "@/lib/optimization";
+import { getOptimizationData, shareImages } from "@/lib/optimization";
 import Navbar from '@/components/nfinite/Navbar';
 import Footer from '@/components/nfinite/Footer';
 import ServiceDetailPageContent from '@/components/nfinite/ServiceDetailPageContent';
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         openGraph: {
             title: optimizationData?.ogTitle || optimizationData?.title || service?.title,
             description: optimizationData?.ogDescription || optimizationData?.description || service?.description,
-            images: optimizationData?.ogImage ? [{ url: optimizationData.ogImage }] : (service?.imageUrl ? [{ url: service.imageUrl }] : []),
+            images: shareImages(optimizationData?.ogImage, service?.imageUrl),
         }
     };
 }
