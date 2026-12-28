@@ -2,12 +2,13 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 const TIMEOUT_MS = 8000;
 
-const ATTEMPTS = 4;
 const isBuild = process.env.NEXT_PHASE === 'phase-production-build';
+// A build can wait longer than a visitor: 31 seconds in all, against 7.
+const ATTEMPTS = isBuild ? 6 : 4;
 
 /**
  * The backend answers 500 when a burst, such as a site build, uses up its database connections, and
- * recovers within seconds. So a failed read is tried again after 1, 2 and 4 seconds.
+ * recovers within seconds. So a failed read is tried again after 1, 2, 4... seconds.
  */
 async function read(path: string, revalidate: number): Promise<Response> {
     for (let attempt = 1; ; attempt++) {
