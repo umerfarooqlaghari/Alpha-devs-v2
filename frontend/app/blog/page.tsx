@@ -1,21 +1,9 @@
+import { fetchList, type BlogPost } from "@/lib/api";
 import { pageMetadata } from "@/lib/optimization";
 import Link from 'next/link';
 import { Calendar, User, ArrowRight, Tag } from 'lucide-react';
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
-
-async function getBlogs() {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
-    try {
-        const res = await fetch(`${API_URL}/api/blogs`, { next: { revalidate: 60 } });
-        if (!res.ok) return [];
-        const data = await res.json();
-        return Array.isArray(data) ? data.filter((post: any) => post.published) : [];
-    } catch (error) {
-        console.error('Fetch blogs failed:', error);
-        return [];
-    }
-}
 
 export const metadata = pageMetadata(
     'Blog: Software, AI and Computer Vision | Alpha Devs',
@@ -24,7 +12,7 @@ export const metadata = pageMetadata(
 );
 
 export default async function BlogPage() {
-    const posts = await getBlogs();
+    const posts = (await fetchList<BlogPost>('/api/blogs')).filter((post) => post.published);
 
     return (
         <main className="min-h-screen bg-cream text-white overflow-x-hidden">
@@ -62,7 +50,7 @@ export default async function BlogPage() {
                         </div>
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-                            {posts.map((post: any) => (
+                            {posts.map((post) => (
                                 <Link
                                     href={`/blog/${post.slug}`}
                                     key={post.id}

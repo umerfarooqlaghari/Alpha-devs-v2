@@ -2,21 +2,12 @@ import { ArrowLeft, Calendar, User, Clock, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { clipDescription, shareImages } from "@/lib/optimization";
+import { fetchItem, type BlogPost } from "@/lib/api";
 import { articleSchema, breadcrumbs, JsonLd } from "@/lib/seo";
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
 
-async function getBlogPost(slug: string) {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
-    try {
-        const res = await fetch(`${API_URL}/api/blogs/${slug}`, { next: { revalidate: 60 } });
-        if (!res.ok) return null;
-        return await res.json();
-    } catch (error) {
-        console.error('Fetch blog post failed:', error);
-        return null;
-    }
-}
+const getBlogPost = (slug: string) => fetchItem<BlogPost>(`/api/blogs/${encodeURIComponent(slug)}`);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
