@@ -103,8 +103,8 @@ export const FILMS = [
 
 /** Organisations with a proof of concept, installed or agreed. `status` is shown only once it is confirmed. Without a logo file the name is set in type. Say no more about one than has been confirmed as public. */
 export const PILOTS: { id: string; name: string; full: string; status?: string; logo?: { file: string; width: number; height: number } }[] = [
-    { id: 'dawlance', name: 'Dawlance', full: 'Home appliances' },
-    { id: 'ebm', name: 'EBM', full: 'English Biscuit Manufacturers', logo: { file: 'ebm.svg', width: 256, height: 100 } },
+    { id: 'dawlance', name: 'Dawlance', full: 'Home appliances', status: 'Running now' },
+    { id: 'ebm', name: 'EBM', full: 'English Biscuit Manufacturers', status: 'Running now', logo: { file: 'ebm.svg', width: 256, height: 100 } },
     { id: 'tapal', name: 'Tapal', full: 'Tapal Tea', status: 'Installing soon', logo: { file: 'tapal.png', width: 300, height: 68 } },
     { id: 'saylani', name: 'Saylani', full: 'Saylani Welfare International Trust', status: 'Installing soon', logo: { file: 'saylani.png', width: 647, height: 163 } },
 ];
