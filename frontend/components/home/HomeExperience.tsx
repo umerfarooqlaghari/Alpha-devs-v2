@@ -20,23 +20,13 @@ import {
 } from './data';
 import { homeFontVariables } from './fonts';
 import { initHome } from './motion';
+import SiteNav, { SITE_LINKS } from './SiteNav';
 import { LAYER_SVG, LOADER_SVG, SERVICE_ICONS } from './svg';
 import './home.css';
 
 const img = (name: string) => `/home/${name}.jpg`;
 const figLabel: CSSProperties = { marginBottom: 22 };
 const two = (n: number) => String(n).padStart(2, '0');
-
-const SITE_LINKS = [
-    { href: '/services', label: 'Services' },
-    { href: '/products', label: 'Products' },
-    { href: '/ai-agents', label: 'AI agents' },
-    { href: '/consultancy', label: 'Consultancy' },
-    { href: '/about', label: 'About' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/faq', label: 'FAQ' },
-    { href: '/contact', label: 'Contact' },
-];
 
 /* ---------- testimonials ---------- */
 
@@ -121,28 +111,7 @@ export default function HomeExperience({ testimonials }: { testimonials: Testimo
             </div>
             <div id="pv" aria-hidden="true" />
 
-            <nav aria-label="Main">
-                <a className="logo" href="#anatomy">
-                    Alpha<span>—Devs</span>
-                </a>
-                <ul className="mono">
-                    <li>
-                        <a href="#field">Work</a>
-                    </li>
-                    <li>
-                        <a href="#ent">Internal software</a>
-                    </li>
-                    <li>
-                        <a href="#sv">Services</a>
-                    </li>
-                    <li>
-                        <a href="#words">Studio</a>
-                    </li>
-                </ul>
-                <a className="go mono" href="#book" data-mag>
-                    Book a call
-                </a>
-            </nav>
+            <SiteNav page="home" />
             <div id="chap" className="mono" aria-hidden="true">
                 <span id="chn">01</span>
                 <s>
@@ -408,10 +377,19 @@ export default function HomeExperience({ testimonials }: { testimonials: Testimo
                                         <span className="nm">{r.name}</span>
                                         <span className="ds">{r.text}</span>
                                         <span className="tgz">{r.tags}</span>
-                                        {r.href && <span className="go">{r.href.replace('https://', '')} ↗</span>}
+                                        {r.href && (
+                                            <span className="go">{r.href.startsWith('/') ? 'See it work →' : `${r.href.replace('https://', '')} ↗`}</span>
+                                        )}
                                     </>
                                 );
                                 const shared = { className: 'row', 'data-name': r.name, 'data-img': r.img ? img(r.img) : undefined };
+                                if (r.href?.startsWith('/')) {
+                                    return (
+                                        <Link key={r.name} {...shared} href={r.href} data-cur="Open">
+                                            {inner}
+                                        </Link>
+                                    );
+                                }
                                 return r.href ? (
                                     <a key={r.name} {...shared} href={r.href} target="_blank" rel="noopener" data-cur="Visit">
                                         {inner}

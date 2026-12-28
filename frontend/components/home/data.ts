@@ -205,8 +205,8 @@ export const ROWS: IndexRow[] = [
         name: 'Alpha Surveillance',
         text: 'The cameras are already on the wall. We make them watch the rules.',
         tags: 'Our product · Live POC, Dawlance',
-        img: 'lark_map',
-        href: 'https://surveillance.alpha-devs.cloud',
+        img: 'surveillance',
+        href: '/alpha-surveillance',
     },
     {
         name: 'ERP Query Intelligence',
