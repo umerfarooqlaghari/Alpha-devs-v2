@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getOptimizationData } from "@/lib/optimization";
+import { getOptimizationData, shareImages } from "@/lib/optimization";
 import FAQContent from "@/components/nfinite/FAQContent";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
         openGraph: {
             title: data.ogTitle || data.title,
             description: data.ogDescription || data.description,
-            images: data.ogImage ? [{ url: data.ogImage }] : [],
+            images: shareImages(data.ogImage),
         }
     };
 }

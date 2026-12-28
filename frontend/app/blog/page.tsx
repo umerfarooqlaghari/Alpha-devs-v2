@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/optimization";
 import Link from 'next/link';
 import { Calendar, User, ArrowRight, Tag } from 'lucide-react';
 import Navbar from "@/components/nfinite/Navbar";
@@ -16,10 +17,10 @@ async function getBlogs() {
     }
 }
 
-export const metadata = {
-    title: 'Alpha Blog | Insights on AI, Tech & Innovation',
-    description: 'Expert perspectives on the future of technology, business automation, and digital strategy.',
-};
+export const metadata = pageMetadata(
+    'Alpha Blog | Insights on AI, Tech & Innovation',
+    'Expert perspectives on the future of technology, business automation, and digital strategy.'
+);
 
 export default async function BlogPage() {
     const posts = await getBlogs();

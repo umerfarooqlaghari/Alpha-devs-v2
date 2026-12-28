@@ -5,11 +5,13 @@ import AIAgentsGrid from "@/components/nfinite/AIAgentsGrid";
 import ToolsCarousel from "@/components/nfinite/ToolsCarousel";
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/optimization";
 
 export const metadata: Metadata = {
-    title: "Agentic AI Portfolio | Alpha Development",
-    description:
-        "Explore our portfolio of 44+ AI agents across sales, finance, operations, customer service, and more. Proven accelerators adapted to real business challenges.",
+    ...pageMetadata(
+        "Agentic AI Portfolio | Alpha Development",
+        "Explore our portfolio of 44+ AI agents across sales, finance, operations, customer service, and more. Proven accelerators adapted to real business challenges."
+    ),
     keywords: "AI agents, agentic AI, autonomous agents, business automation, AI portfolio, Alpha Development",
 };
 
