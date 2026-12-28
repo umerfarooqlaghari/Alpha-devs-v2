@@ -18,8 +18,8 @@
 
 /* ---- the camera view ---- */
 .svl .lv{min-width:0}
-.svl .tabs{display:flex;gap:4px;margin-bottom:10px}
-.svl .tabs button{padding:10px 16px;border-radius:99px;font:600 16px/1.2 var(--disp);letter-spacing:-.01em;color:var(--soft);white-space:nowrap;transition:background .25s,color .25s}
+.svl .tabs{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:10px}
+.svl .tabs button{padding:8px 11px;border-radius:99px;font:600 15px/1.2 var(--disp);letter-spacing:-.01em;color:var(--soft);white-space:nowrap;transition:background .25s,color .25s}
 .svl .tabs button:hover{color:var(--fg)}
 .svl .tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .svl .view{position:relative;border:1px solid color-mix(in srgb,var(--fg) 26%,transparent);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--fg) 4%,var(--bg))}
@@ -36,8 +36,29 @@
 .svl .cam .fig *{stroke:var(--fg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .svl .cam .fig .coat{fill:#26272b}
 .svl .cam .fig .head{fill:#26272b}
-.svl .cam .fig .net{fill:var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.svl .cam .bare .net{transform:translateY(-34px);opacity:0}
+.svl .cam .fig .helmet,.svl .cam .fig .mask,.svl .cam .fig .glove{fill:var(--fg)}
+.svl .cam .fig .vest{fill:color-mix(in srgb,var(--fg) 62%,#26272b);stroke:#26272b;stroke-width:2}
+.svl .cam .helmet,.svl .cam .vest,.svl .cam .glove,.svl .cam .mask{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.svl .cam [data-no=helmet] .helmet{transform:translateY(-34px);opacity:0}
+.svl .cam [data-no=vest] .vest,.svl .cam [data-no=gloves] .glove,.svl .cam [data-no=mask] .mask{opacity:0}
+/* the lift: the back is the line being measured */
+.svl .cam .lift,.svl .cam .fire,.svl .cam .gate{display:none}
+.svl [data-rule=ergonomics] .lift,.svl [data-rule=fire] .fire,.svl [data-rule=attendance] .gate{display:block}
+.svl [data-rule=ergonomics] .front .wk:not(.lift){display:none}
+.svl .cam .lift .limbs{stroke-width:7}
+.svl .cam .lift .back{stroke-width:15}
+.svl .cam .lift .load{fill:#2a2b2e;stroke:#c9c6bf;stroke-width:1.6}
+.svl .cam .lift .plumb{fill:none;stroke:var(--fg);stroke-width:2;stroke-dasharray:4 5;opacity:.8}
+.svl .cam .lift .joints circle{fill:var(--bg);stroke:var(--fg);stroke-width:2.4}
+.svl .cam .lift.bad .joints circle,.svl .cam .lift.bad .plumb,.svl .cam .lift.bad .fig .back{stroke:var(--ac)}
+.svl .cam .fire .bin{fill:#26272b;stroke:var(--fg);stroke-width:2.4;stroke-linejoin:round}
+.svl .cam .fire .smoke circle{fill:var(--fg)}
+.svl .cam .fire .flame{fill:var(--ac)}
+.svl .cam .fire .flame.in{fill:var(--fg)}
+.svl .cam .gate{fill:none;stroke:var(--ac);stroke-width:4}
+.svl .cam .room,.svl .cam .belt{transition:opacity .6s}
+.svl .lv.dark .room{opacity:.4}
+.svl .lv.dark .belt{opacity:0}
 .svl .cam .box rect{fill:none;stroke:none}
 .svl .cam .box path{fill:none;stroke:var(--fg);stroke-width:2;opacity:.6}
 .svl .cam .tag rect{fill:var(--fg)}
@@ -47,25 +68,26 @@
 .svl .cam .bad .box rect{fill:color-mix(in srgb,var(--ac) 16%,transparent)}
 .svl .cam .bad .tag rect{fill:var(--ac)}
 .svl .cam .hit{fill:transparent;pointer-events:none;outline:0}
-.svl [data-rule=hairnet] .cam .hit{pointer-events:all;cursor:pointer}
+.svl [data-rule=ppe] .cam .hit{pointer-events:all;cursor:pointer}
 .svl .cam .hit:focus-visible{stroke:var(--ac);stroke-width:3}
 .svl .cam .zone,.svl .cam .stz{display:none;fill:color-mix(in srgb,var(--ac) 13%,transparent);stroke:var(--ac);stroke-width:2.4;stroke-dasharray:10 7}
-.svl [data-rule=zone] .zone{display:block}
+.svl :is([data-rule=zone],[data-rule=geofence]) .zone{display:block}
+.svl [data-rule=geofence] .zone{stroke:var(--fg);stroke-dasharray:none;fill:color-mix(in srgb,var(--fg) 8%,transparent)}
 .svl [data-rule=station] .stz{display:block;fill:transparent;stroke:var(--fg)}
-.svl [data-rule=station] .box{display:none}
+.svl :is([data-rule=station],[data-rule=fire],[data-rule=ergonomics]) .wk:not(.lift) .box{display:none}
 .svl .lv.grace .stz{stroke:var(--ac);animation:adx-blink 1s infinite}
 .svl .lv.empty .stz,.svl .ev [data-rule=station] .stz{stroke:var(--ac);stroke-dasharray:none;fill:color-mix(in srgb,var(--ac) 28%,transparent)}
 .svl .cam .hs{display:none}
-.svl [data-rule=zone] .cam .hs{display:block}
+.svl :is([data-rule=zone],[data-rule=geofence]) .cam .hs{display:block}
 .svl .cam .h{cursor:grab;touch-action:none;outline:0}
 .svl .cam .h .g{fill:transparent}
 .svl .cam .h .k{fill:var(--bg);stroke:var(--ac);stroke-width:3.5;transition:r .2s}
 .svl .cam .h:hover .k,.svl .cam .h.held .k{r:14px}
 .svl .cam .h.held{cursor:grabbing}
 .svl .cam .h:focus-visible .k{r:14px;fill:var(--ac);stroke:var(--fg)}
-.svl .under{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 2px;min-height:62px}
+.svl .under{display:flex;align-items:center;gap:20px;padding:12px 2px;min-height:62px}
 .svl .hint{font-size:15px;line-height:1.35;color:var(--soft);max-width:52ch}
-.svl .act{flex:none;border:1px solid color-mix(in srgb,var(--fg) 40%,transparent)!important;border-radius:99px;padding:8px 16px!important;font:600 15px var(--disp)!important}
+.svl .act{flex:none;order:-1;border:1px solid color-mix(in srgb,var(--fg) 40%,transparent)!important;border-radius:99px;padding:8px 16px!important;font:600 15px var(--disp)!important}
 .svl .act:hover{background:var(--fg);color:var(--bg)}
 .svl .trail{display:grid;grid-template-columns:1fr 1fr 1.25fr;border-top:1px solid color-mix(in srgb,var(--fg) 26%,transparent)}
 .svl .trail li{position:relative;padding:12px 14px 0 0;min-height:92px;color:var(--soft);transition:color .3s}
@@ -139,11 +161,20 @@
 .svl .reel button:hover{color:var(--fg)}
 .svl .reel button[aria-pressed=true]{color:var(--ac)}
 
-/* ---- Dawlance ---- */
+/* ---- pilots ---- */
 .svl #pilot{padding:16vh 0 14vh;overflow:hidden}
 .svl .where{font:700 clamp(72px,20vw,360px)/.8 var(--disp);letter-spacing:-.07em;margin-left:-.05em}
 .svl #pilot .lead{font:400 clamp(23px,2.4vw,38px)/1.18 var(--disp);letter-spacing:-.025em;margin-top:7vh;max-width:44ch}
-.svl .jobs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:9vh;border-top:2px solid var(--fg);padding-top:28px}
+.svl .who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:7vh}
+.svl .plate{display:grid;place-items:center;aspect-ratio:3/2;margin-bottom:16px;padding:12% 14%;background:#fff}
+.svl .plate img{width:100%;height:100%;object-fit:contain}
+.svl .plate i{font:700 clamp(24px,3vw,46px)/1 var(--disp);letter-spacing:-.05em;color:#15161a}
+.svl .who b{display:block;font:600 clamp(24px,2.2vw,36px)/1 var(--disp);letter-spacing:-.035em}
+.svl .who b+span{display:block;margin-top:6px;font-size:16px;line-height:1.35}
+.svl .first{display:grid;grid-template-columns:1fr 1.4fr;gap:20px 48px;align-items:end;margin-top:14vh}
+.svl .first h3{font-size:clamp(34px,4.2vw,68px);line-height:.95;letter-spacing:-.045em}
+.svl .first p{font-size:18px;max-width:58ch}
+.svl .jobs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:6vh;border-top:2px solid var(--fg);padding-top:28px}
 .svl .jobs .dw{width:76px;height:76px;margin-bottom:28px}
 .svl .jobs .dw *{stroke-width:2.2}
 .svl .jobs p{margin-top:8px;font-size:16px;line-height:1.4;max-width:26ch}
@@ -183,7 +214,7 @@
   .svl .say p{margin:18px 0 22px;font-size:17px}
   .svl .say .btn{padding:14px 20px;font-size:16px}
   .svl .tabs{margin-inline:-6px}
-  .svl .tabs button{flex:1;padding:11px 6px;font-size:15px}
+  .svl .tabs button{padding:11px 12px;font-size:15px}
   .svl .view>.cam{aspect-ratio:580/480}
   .svl .under{align-items:flex-start;min-height:80px}
   .svl .trail{grid-template-columns:1fr 1fr}
@@ -195,9 +226,14 @@
   .svl .bay .dw{height:calc(100% - 56px);width:72%}
   .svl .bezel{padding:7px 7px 16px;border-radius:12px}
   .svl .stand{height:28px}
+  .svl .who{grid-template-columns:1fr 1fr;gap:26px 12px}
+  .svl .first{grid-template-columns:1fr;margin-top:10vh}
   .svl .jobs{grid-template-columns:1fr;gap:0;padding-top:0}
+  .svl .under{flex-direction:column;gap:12px}
+  .svl .hint{min-height:2.7em}
   .svl .jobs li{display:grid;grid-template-columns:58px 1fr;column-gap:20px;padding:20px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 35%,transparent)}
   .svl .jobs .dw{width:58px;height:58px;margin:0;grid-row:1/3}
   .svl .jobs p{max-width:none;margin-top:4px}
   .svl .sheets{grid-template-columns:1fr;margin-top:9vh}
 }
+@media(min-width:1200px){.svl .tabs button{padding:8px 9px;font-size:14px}}

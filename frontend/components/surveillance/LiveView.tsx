@@ -14,10 +14,14 @@ function Worker({ i }: { i: number }) {
                 <path className="leg" d="M-9 -70V0H-15" />
                 <path className="leg" d="M9 -70V0H15" />
                 <path className="coat" d="M-20 -118Q0 -132 20 -118L19 -70H-19Z" />
+                <path className="vest" d="M-15 -124L-15 -74H15L15 -124L6 -108H-6ZM-15 -92H15" />
                 <path className="arm" d="M-20 -114-29 -92-25 -70" />
                 <path className="arm" d="M20 -114 29 -92 25 -70" />
+                <circle className="glove" cx="-25" cy="-68" r="5.5" />
+                <circle className="glove" cx="25" cy="-68" r="5.5" />
                 <circle className="head" cx="0" cy="-146" r="15" />
-                <path className="net" d="M-19 -146C-20 -170 20 -170 19 -146Z" />
+                <path className="mask" d="M-13 -144H13L8 -133H-8Z" />
+                <path className="helmet" d="M-17 -152C-17 -174 17 -174 17 -152ZM-22 -152H22" />
             </g>
             <g className="box">
                 <rect x="-42" y="-176" width="84" height="184" />
@@ -28,6 +32,59 @@ function Worker({ i }: { i: number }) {
                 <text x="-34" y="-187" />
             </g>
             <rect className="hit" x="-50" y="-180" width="100" height="196" tabIndex={-1} role="button" aria-label={WORKERS[i]} />
+        </g>
+    );
+}
+
+/** A worker in side view lifting a crate; scene.ts sets the pose. */
+function Lifter() {
+    return (
+        <g className="wk lift">
+            <path className="load" d="M-15 -4H15V24H-15ZM-15 5H15" />
+            <g className="fig">
+                <path className="limbs" />
+                <path className="back" />
+                <circle className="head" r="15" />
+                <path className="helmet" d="M-17 -6C-17 -28 17 -28 17 -6ZM-17 -6H24" />
+            </g>
+            <path className="plumb" />
+            <g className="joints">
+                {[0, 1, 2, 3].map((i) => (
+                    <circle key={i} r="4.5" />
+                ))}
+            </g>
+            <g className="box">
+                <rect x="-44" y="-178" width="126" height="188" />
+                <path d="M-44 -158V-178H-24M62 -178H82V-158M82 -10V10H62M-24 10H-44V-10" />
+            </g>
+            <g className="tag">
+                <rect x="-44" y="-208" width="100" height="26" />
+                <text x="-36" y="-189" />
+            </g>
+        </g>
+    );
+}
+
+/** A waste bin that starts to smoke and then burns. */
+function Fire() {
+    return (
+        <g className="fire">
+            <g className="smoke">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                    <circle key={i} r="10" />
+                ))}
+            </g>
+            <path className="flame" d="M-24 0C-34 -26 -14 -34 -16 -60C-4 -50 0 -42 2 -32C8 -40 8 -50 6 -62C24 -44 34 -24 24 0Z" />
+            <path className="flame in" d="M-11 0C-16 -14 -4 -18 -4 -32C6 -24 16 -14 11 0Z" />
+            <path className="bin" d="M-30 -44H30L24 0H-24ZM-33 -44H33M-10 -36L-8 -8M10 -36L8 -8" />
+            <g className="box">
+                <rect x="-52" y="-148" width="104" height="156" />
+                <path d="M-52 -128V-148H-32M32 -148H52V-128M52 -12V8H32M-32 8H-52V-12" />
+            </g>
+            <g className="tag">
+                <rect x="-52" y="-178" width="100" height="26" />
+                <text x="-44" y="-159" />
+            </g>
         </g>
     );
 }
@@ -81,7 +138,10 @@ export default function LiveView() {
                     </g>
                     <polygon className="stz" points="615,300 790,300 812,412 596,412" />
                     <polygon className="zone" points="430,440 650,440 725,585 385,585" />
+                    <path className="gate" d="M500 432V604M488 432H512M488 604H512" />
                     <g className="ppl front">
+                        <Fire />
+                        <Lifter />
                         <Worker i={3} />
                     </g>
                     <g className="hs">
@@ -106,22 +166,14 @@ export default function LiveView() {
                 </button>
             </div>
             <ol className="trail">
-                <li>
-                    <b>Detect</b>
-                    <span className="d">Watching for a broken rule</span>
-                    <time />
-                </li>
-                <li>
-                    <b>Alert</b>
-                    <span className="d">Goes to the area supervisor</span>
-                    <time />
-                </li>
-                <li>
-                    <b>Prove</b>
-                    <span className="d">The frame is saved here</span>
-                    <time />
-                    <span className="ev" />
-                </li>
+                {RULES[0].trail.map(([title, idle], i) => (
+                    <li key={title}>
+                        <b>{title}</b>
+                        <span className="d">{idle}</span>
+                        <time />
+                        {i === 2 && <span className="ev" />}
+                    </li>
+                ))}
             </ol>
         </div>
     );

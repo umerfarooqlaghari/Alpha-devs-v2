@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import SiteNav, { SITE_LINKS, SURVEILLANCE_PATH } from '@/components/home/SiteNav';
 import { homeFontVariables } from '@/components/home/fonts';
 import LiveView from './LiveView';
-import { FILMS, NEEDS, PATH_STEPS, PILOT_JOBS, PILOT_STEPS, PRODUCT_URL, ROOMS, SCORECARD } from './data';
+import { FILMS, NEEDS, PATH_STEPS, PILOTS, PILOT_JOBS, PILOT_STEPS, PRODUCT_URL, ROOMS, SCORECARD } from './data';
 import { initSurveillance } from './motion';
 import '@/components/home/home.css';
 import './surveillance.css';
@@ -185,11 +186,30 @@ export default function SurveillanceExperience() {
 
                 <section id="pilot" data-theme="signal">
                     <div className="wrap">
-                        <h2 className="where">Dawlance</h2>
-                        <p className="lead">
-                            Our first factory pilot. It went in during November 2026, on the CCTV network the site already had, to prove
-                            what it can do on a real floor. One set of cameras, five jobs.
-                        </p>
+                        <h2 className="where">Pilots</h2>
+                        <p className="lead">Four organisations in Pakistan, each running a proof of concept with us.</p>
+                        <ul className="who">
+                            {PILOTS.map((p) => (
+                                <li key={p.id}>
+                                    <span className="plate">
+                                        {p.logo ? (
+                                            <Image src={`/surveillance/logos/${p.logo.file}`} alt="" width={p.logo.width} height={p.logo.height} unoptimized />
+                                        ) : (
+                                            <i aria-hidden="true">{p.name}</i>
+                                        )}
+                                    </span>
+                                    <b>{p.name}</b>
+                                    <span>{p.full}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="first">
+                            <h3>First in: Dawlance</h3>
+                            <p>
+                                It went in during November 2026, on the CCTV network the site already had, to prove what it can do on a real
+                                floor. One set of cameras, five jobs.
+                            </p>
+                        </div>
                         <ul className="jobs">
                             {PILOT_JOBS.map((j) => (
                                 <li key={j.name}>

@@ -3,12 +3,55 @@
 
 export const PRODUCT_URL = 'https://surveillance.alpha-devs.cloud';
 
-export type RuleId = 'zone' | 'hairnet' | 'station';
+export type RuleId = 'zone' | 'geofence' | 'ppe' | 'attendance' | 'fire' | 'ergonomics' | 'station' | 'night';
 
-export const RULES: { id: RuleId; label: string; hint: string; action: string }[] = [
-    { id: 'zone', label: 'No-go zone', hint: 'Drag the four corners. Anyone whose feet cross the line is flagged.', action: 'Reset the zone' },
-    { id: 'hairnet', label: 'Hairnets', hint: 'Tap a worker to take their hairnet off, or put it back on.', action: 'Hairnets on' },
-    { id: 'station', label: 'Empty station', hint: 'The station needs someone at it. Send them on a break with no cover.', action: 'Send on a break' },
+/** Title and resting text of each step under the camera view. */
+export type Trail = [title: string, idle: string][];
+
+export interface Rule {
+    id: RuleId;
+    label: string;
+    hint: string;
+    action: string;
+    /** Who hears about it. */
+    told: string;
+    trail: Trail;
+}
+
+const ALERT_TRAIL: Trail = [
+    ['Detect', 'Watching for a broken rule'],
+    ['Alert', 'Goes to the area supervisor'],
+    ['Prove', 'The frame is saved here'],
+];
+const SUPERVISOR = 'Area supervisor told';
+
+export const RULES: Rule[] = [
+    { id: 'zone', label: 'No-go zone', hint: 'Drag the four corners. Anyone whose feet cross the line is flagged.', action: 'Reset the zone', told: SUPERVISOR, trail: ALERT_TRAIL },
+    { id: 'geofence', label: 'Geofence', hint: 'The other way round: this person belongs inside the line and is flagged when they leave. Drag the corners.', action: 'Reset the area', told: SUPERVISOR, trail: ALERT_TRAIL },
+    { id: 'ppe', label: 'PPE', hint: 'Helmet, vest, gloves and mask. Tap a worker to change what they are missing.', action: 'Everyone in PPE', told: SUPERVISOR, trail: ALERT_TRAIL },
+    {
+        id: 'attendance',
+        label: 'Attendance',
+        hint: 'The line is the entrance. Walking across it clocks people in and out, with no cards.',
+        action: 'Send in the next person',
+        told: 'Found on the staff list',
+        trail: [
+            ['Detect', 'Watching the entrance'],
+            ['Match', 'Checked against the staff list'],
+            ['Log', 'The time is saved here'],
+        ],
+    },
+    { id: 'fire', label: 'Fire and smoke', hint: 'Watch the bin. Smoke is flagged first, then the flames.', action: 'Put it out', told: SUPERVISOR, trail: ALERT_TRAIL },
+    { id: 'ergonomics', label: 'Ergonomics', hint: 'The angle of the back is measured on every lift. A deep bend is flagged.', action: 'Lift with the knees', told: SUPERVISOR, trail: ALERT_TRAIL },
+    { id: 'station', label: 'Empty station', hint: 'The station needs someone at it. Send them on a break with no cover.', action: 'Send on a break', told: SUPERVISOR, trail: ALERT_TRAIL },
+    {
+        id: 'night',
+        label: 'After hours',
+        hint: 'The plant is closed, so nobody should be here. Open it and the same person is fine.',
+        action: 'Open the plant',
+        told: 'Security told',
+        trail: [ALERT_TRAIL[0], ['Alert', 'Goes to security'], ALERT_TRAIL[2]],
+    },
 ];
 
 /** Line drawings for the path from camera to proof, in the order the signal travels. */
@@ -42,7 +85,7 @@ export const PATH_STEPS = [
 
 export const ROOMS = [
     { id: 'receiving', name: 'Receiving', rules: ['Forklifts near people', 'Dock access'], svg: '<path d="M10 14h46v26H10zM10 52h46v26H10z"/><path d="M56 18h8v18h-8M56 56h8v18h-8"/><path class="a" d="M106 40h30v26h-30zM106 46H88M106 60H88M116 46h12v14h-12z"/><path d="M160 14h28v22h-28zM160 46h28v22h-28zM160 14l28 22M160 46l28 22"/>' },
-    { id: 'raw', name: 'Raw stores', rules: ['No-go zones', 'Movement after hours'], svg: '<path d="M20 12h160v18h-160zM40 12v18M60 12v18M80 12v18M100 12v18M120 12v18M140 12v18M160 12v18"/><path d="M20 44h160v18h-160zM40 44v18M60 44v18M80 44v18M100 44v18M120 44v18M140 44v18M160 44v18"/><path d="M20 76h160v18h-160zM40 76v18M60 76v18M80 76v18M100 76v18M120 76v18M140 76v18M160 76v18"/>' },
+    { id: 'raw', name: 'Raw stores', rules: ['No-go zones', 'Fire and smoke', 'Movement after hours'], svg: '<path d="M20 12h160v18h-160zM40 12v18M60 12v18M80 12v18M100 12v18M120 12v18M140 12v18M160 12v18"/><path d="M20 44h160v18h-160zM40 44v18M60 44v18M80 44v18M100 44v18M120 44v18M140 44v18M160 44v18"/><path d="M20 76h160v18h-160zM40 76v18M60 76v18M80 76v18M100 76v18M120 76v18M140 76v18M160 76v18"/>' },
     { id: 'processing', name: 'Processing', rules: ['Hygiene gear', 'Hand-washing before entry', 'Machine guarding and lockout'], svg: '<circle cx="34" cy="34" r="20"/><circle cx="34" cy="34" r="9"/><circle cx="84" cy="34" r="20"/><circle cx="84" cy="34" r="9"/><path d="M34 54v24h108M84 54v24M142 60h40v36h-40z"/><path class="a dash" d="M134 52h56v52h-56z"/><path d="M120 14h60M120 14v12M140 14v12M160 14v12M180 14v12"/>' },
     { id: 'packing', name: 'Packing', rules: ['PPE on every shift', 'Lifting posture', 'Stations left without cover'], svg: '<path d="M10 30h180v18H10zM10 72h180v18H10z"/><path d="M24 33h12v12H24zM58 33h12v12H58zM92 33h12v12H92zM126 33h12v12h-12zM160 33h12v12h-12zM40 75h12v12H40zM74 75h12v12H74zM108 75h12v12h-12zM142 75h12v12h-12z"/><circle class="a" cx="48" cy="18" r="6"/><circle class="a" cx="114" cy="18" r="6"/><circle class="a" cx="64" cy="60" r="6"/><circle class="a" cx="132" cy="60" r="6"/>' },
     { id: 'cold', name: 'Cold storage', rules: ['Temperature drifting', 'Doors left open'], svg: '<path d="M20 14h160v66H20zM28 22h144v50H28z"/><path class="a" d="M100 30v34M85 38l30 18M115 38 85 56"/>' },
@@ -56,6 +99,14 @@ export const FILMS = [
     { file: 'custom-sops', time: '0:40', title: 'Your own rulebook', text: 'Ask for a check in plain language, pick the cameras, and it goes live once it has been reviewed.' },
     { file: 'live-alerts', time: '0:41', title: 'From recording to live alerts', text: 'Most footage is only pulled after something has gone wrong. This is the other way round.' },
     { file: 'ergonomics', time: '0:46', title: 'Posture and lifting', text: 'Deep bends, twists and floor-level lifts, flagged by station and shift.' },
+];
+
+/** Organisations running a proof of concept. Without a logo file the name is set in type. Say no more about one than has been confirmed as public. */
+export const PILOTS: { id: string; name: string; full: string; logo?: { file: string; width: number; height: number } }[] = [
+    { id: 'dawlance', name: 'Dawlance', full: 'Home appliances' },
+    { id: 'ebm', name: 'EBM', full: 'English Biscuit Manufacturers', logo: { file: 'ebm.svg', width: 256, height: 100 } },
+    { id: 'tapal', name: 'Tapal', full: 'Tapal Tea', logo: { file: 'tapal.png', width: 300, height: 68 } },
+    { id: 'saylani', name: 'Saylani', full: 'Saylani Welfare International Trust', logo: { file: 'saylani.png', width: 647, height: 163 } },
 ];
 
 export const PILOT_JOBS = [
