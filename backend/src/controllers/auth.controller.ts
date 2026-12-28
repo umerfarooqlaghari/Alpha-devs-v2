@@ -139,13 +139,25 @@ export const changePassword = async (req: AuthRequest, res: Response): Promise<v
             return;
         }
 
-        const updated = await prisma.user.update({
-            where: { id: user.id },
-            data: { password: await bcrypt.hash(newPassword, 12) },
+        // Older passwords can be longer than bcrypt reads, so a different text can still be the same password.
+        if (await bcrypt.compare(newPassword, user.password)) {
+            res.status(400).json({ message: 'Choose a password you are not using now' });
+            return;
+        }
+
+        const password = await bcrypt.hash(newPassword, 12);
+        // Only if nobody changed it since the check above.
+        const { count } = await prisma.user.updateMany({
+            where: { id: user.id, password: user.password },
+            data: { password },
         });
+        if (count === 0) {
+            res.status(409).json({ message: 'The password was just changed somewhere else. Sign in again.' });
+            return;
+        }
 
         // Every other sign-in stops working now; this one carries on.
-        setSessionCookie(res, signToken(updated));
+        setSessionCookie(res, signToken({ ...user, password }));
         res.json({ message: 'Password changed' });
     } catch (error) {
         console.error('Change password error:', error);

@@ -37,7 +37,7 @@ export default function ChangePassword({ email }: { email: string }) {
             setStatus({ ok: true, message: 'Password changed. Every other device has been signed out.' });
         } catch (error) {
             console.error('Change password failed:', error);
-            setStatus({ ok: false, message: 'The password was not changed. Please try again.' });
+            setStatus({ ok: false, message: 'No answer from the server, so the password may or may not have changed. Sign out and try the new one first.' });
         } finally {
             setSaving(false);
         }

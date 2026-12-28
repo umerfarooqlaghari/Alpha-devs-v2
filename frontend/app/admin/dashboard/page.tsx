@@ -125,11 +125,11 @@ export default function DashboardPage() {
     return (
         <div className="min-h-screen bg-gray-50 flex">
             {/* Sidebar */}
-            <aside className="w-64 bg-white border-r border-gray-200 hidden md:block relative">
-                <div className="h-16 flex items-center px-6 border-b border-gray-200">
+            <aside className="w-64 bg-white border-r border-gray-200 hidden md:flex md:flex-col md:sticky md:top-0 md:h-screen shrink-0">
+                <div className="h-16 shrink-0 flex items-center px-6 border-b border-gray-200">
                     <span className="text-xl font-bold text-indigo-600">Alpha Admin</span>
                 </div>
-                <div className="p-4 space-y-1">
+                <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-1">
                     {tabs.map((tab) => {
                         const Icon = tab.icon;
                         return (
@@ -147,7 +147,7 @@ export default function DashboardPage() {
                         );
                     })}
                 </div>
-                <div className="absolute bottom-0 w-full p-4 border-t border-gray-200 bg-white">
+                <div className="p-4 border-t border-gray-200 bg-white">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold shadow-inner">
                             {user.name?.[0]?.toUpperCase() || user.email?.[0]?.toUpperCase() || 'U'}
@@ -169,9 +169,18 @@ export default function DashboardPage() {
 
             {/* Main Content */}
             <div className="flex-1 flex flex-col min-w-0">
-                <header className="md:hidden h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4">
-                    <span className="font-bold text-indigo-600">Alpha Admin</span>
-                    <button onClick={logout} className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                <header className="md:hidden h-16 bg-white border-b border-gray-200 flex items-center justify-between gap-3 px-4">
+                    <select
+                        aria-label="Section"
+                        value={activeTab}
+                        onChange={(e) => setActiveTab(e.target.value)}
+                        className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2 font-medium text-gray-900"
+                    >
+                        {tabs.map((tab) => (
+                            <option key={tab.id} value={tab.id}>{tab.name}</option>
+                        ))}
+                    </select>
+                    <button onClick={logout} aria-label="Log out" className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
                         <LogOut className="w-5 h-5" />
                     </button>
                 </header>
