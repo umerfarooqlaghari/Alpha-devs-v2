@@ -45,3 +45,19 @@ export async function fetchItem<T>(path: string, revalidate = 60): Promise<T | n
     const res = await read(path, revalidate);
     return res.status === 404 ? null : ((await res.json()) as T | null);
 }
+
+export interface BlogPost {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt?: string;
+    content: string;
+    coverImage?: string;
+    author: string;
+    category?: string;
+    published: boolean;
+    metaTitle?: string;
+    metaDescription?: string;
+    createdAt: string;
+    updatedAt: string;
+}
