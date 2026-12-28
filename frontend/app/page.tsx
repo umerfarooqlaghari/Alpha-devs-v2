@@ -1,25 +1,25 @@
 import { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { FALLBACK_TESTIMONIALS, type Testimonial } from '@/components/home/data';
-import { getOptimizationData } from '@/lib/optimization';
-
-const DEFAULT_TITLE = 'Alpha Devs · Mobile apps and internal software';
-const DEFAULT_DESCRIPTION =
-  'A London studio that designs and builds mobile apps and internal enterprise software, with GTM, marketing, cloud, AI and cyber security around the build.';
+import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, shareImages } from '@/lib/optimization';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getOptimizationData('/');
-  if (!data) return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION };
+  const title = currentCopy(data?.title) || DEFAULT_TITLE;
+  const description = currentCopy(data?.description) || DEFAULT_DESCRIPTION;
 
   return {
-    title: data.title || DEFAULT_TITLE,
-    description: data.description || DEFAULT_DESCRIPTION,
-    keywords: data.keywords,
+    title,
+    description,
+    keywords: data?.keywords,
     openGraph: {
-      title: data.ogTitle || data.title || DEFAULT_TITLE,
-      description: data.ogDescription || data.description || DEFAULT_DESCRIPTION,
-      images: data.ogImage ? [{ url: data.ogImage }] : [],
-    }
+      type: 'website',
+      siteName: 'Alpha Devs',
+      url: '/',
+      title: currentCopy(data?.ogTitle) || title,
+      description: currentCopy(data?.ogDescription) || description,
+      images: shareImages(data?.ogImage),
+    },
   };
 }
 

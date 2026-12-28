@@ -2,25 +2,32 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
-import { getOptimizationData } from "@/lib/optimization";
+import { currentCopy, DEFAULT_DESCRIPTION, DEFAULT_TITLE, getOptimizationData, shareImages } from "@/lib/optimization";
 
 export async function generateMetadata(): Promise<Metadata> {
   const globalData = await getOptimizationData('*');
 
+  const title = currentCopy(globalData?.title) || DEFAULT_TITLE;
+  const description = currentCopy(globalData?.description) || DEFAULT_DESCRIPTION;
+
   return {
-    title: globalData?.title || "Alpha Development",
-    description: globalData?.description || "Take your business to the next level with Alpha Development",
+    metadataBase: new URL("https://alpha-devs.cloud"),
+    title,
+    description,
     keywords: globalData?.keywords,
     openGraph: {
-      title: globalData?.ogTitle || globalData?.title || "Alpha Development",
-      description: globalData?.ogDescription || globalData?.description,
-      images: globalData?.ogImage && !globalData.ogImage.includes('your-cloud-name')
-        ? [{ url: globalData.ogImage }]
-        : [{ url: "/AlphaDevslogo.png", width: 1200, height: 630 }],
+      type: "website",
+      siteName: "Alpha Devs",
+      title: currentCopy(globalData?.ogTitle) || title,
+      description: currentCopy(globalData?.ogDescription) || description,
+      images: shareImages(globalData?.ogImage),
     },
     icons: {
-      icon: "/favicon.png",
+      // favicon.png is a white mark on transparent, so it disappears on white backgrounds.
+      icon: "/icon-512.png",
+      apple: "/icon-512.png",
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
