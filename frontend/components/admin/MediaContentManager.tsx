@@ -18,6 +18,7 @@ import {
     MonitorPlay,
     Trash2
 } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface PageMedia {
     id?: string;
@@ -87,7 +88,6 @@ export default function MediaContentManager() {
     const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
     const [uploadingField, setUploadingField] = useState<string | null>(null);
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchMedia();
@@ -95,7 +95,7 @@ export default function MediaContentManager() {
 
     const fetchMedia = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/pagemedia`);
+            const res = await adminFetch(`/api/pagemedia`);
             const data = await res.json();
             setMediaItems(data);
         } catch (error) {
@@ -140,7 +140,7 @@ export default function MediaContentManager() {
     const saveMedia = async (pageName: string, sectionName: string, fieldName: string, mediaType: string, url: string, publicId: string) => {
         setSaving(true);
         try {
-            const res = await fetch(`${API_URL}/api/pagemedia`, {
+            const res = await adminFetch(`/api/pagemedia`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

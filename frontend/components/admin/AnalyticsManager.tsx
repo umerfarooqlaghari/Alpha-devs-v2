@@ -12,6 +12,7 @@ import {
     TrendingUp,
     Map
 } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface Stats {
     summary: {
@@ -33,12 +34,11 @@ interface Stats {
 export default function AnalyticsManager() {
     const [stats, setStats] = useState<Stats | null>(null);
     const [loading, setLoading] = useState(true);
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const res = await fetch(`${API_URL}/api/analytics/stats`);
+                const res = await adminFetch(`/api/analytics/stats`);
                 const data = await res.json();
                 setStats(data);
             } catch (error) {

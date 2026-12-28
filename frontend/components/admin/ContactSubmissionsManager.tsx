@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Mail, Calendar, MessageSquare, CheckCircle, Clock, Trash2, ExternalLink, Send } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface ContactSubmission {
     id: string;
@@ -22,7 +23,6 @@ export default function ContactSubmissionsManager() {
     const [isLoading, setIsLoading] = useState(true);
     const [filter, setFilter] = useState('ALL');
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchSubmissions();
@@ -30,7 +30,7 @@ export default function ContactSubmissionsManager() {
 
     const fetchSubmissions = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/contact`, {
+            const res = await adminFetch(`/api/contact`, {
                 credentials: 'include'
             });
             if (res.ok) {
@@ -46,7 +46,7 @@ export default function ContactSubmissionsManager() {
 
     const updateStatus = async (id: string, newStatus: string) => {
         try {
-            const res = await fetch(`${API_URL}/api/contact/${id}`, {
+            const res = await adminFetch(`/api/contact/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus }),
@@ -63,7 +63,7 @@ export default function ContactSubmissionsManager() {
     const deleteSubmission = async (id: string) => {
         if (!confirm('Are you sure you want to delete this inquiry?')) return;
         try {
-            const res = await fetch(`${API_URL}/api/contact/${id}`, {
+            const res = await adminFetch(`/api/contact/${id}`, {
                 method: 'DELETE',
                 credentials: 'include'
             });

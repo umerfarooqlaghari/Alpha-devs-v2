@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Trash2, Edit2, Check, X, Upload, Loader2, Video, Layout, Info, Type, Image as ImageIcon, ArrowUp, ArrowDown } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface InfoCard {
     id?: string;
@@ -50,7 +51,6 @@ interface Product {
 }
 
 export default function ProductManager() {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [isEditing, setIsEditing] = useState(false);
@@ -88,7 +88,7 @@ export default function ProductManager() {
 
     const fetchProducts = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/products`, {
+            const res = await adminFetch(`/api/products`, {
                 credentials: 'include'
             });
             const data = await res.json();
@@ -106,7 +106,7 @@ export default function ProductManager() {
 
         setUploading(type);
         try {
-            const sigRes = await fetch(`${API_URL}/api/gallery/signature?folder=alpha-devs-products`, {
+            const sigRes = await adminFetch(`/api/gallery/signature?folder=alpha-devs-products`, {
                 credentials: 'include'
             });
             const { signature, timestamp, cloudName, apiKey } = await sigRes.json();
@@ -149,11 +149,11 @@ export default function ProductManager() {
     const handleSave = async () => {
         const method = currentProduct.id ? 'PUT' : 'POST';
         const url = currentProduct.id
-            ? `${API_URL}/api/products/${currentProduct.id}`
-            : `${API_URL}/api/products`;
+            ? `/api/products/${currentProduct.id}`
+            : `/api/products`;
 
         try {
-            const res = await fetch(url, {
+            const res = await adminFetch(url, {
                 method,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(currentProduct),
@@ -183,7 +183,7 @@ export default function ProductManager() {
     const handleDelete = async (id: string) => {
         if (!confirm('Are you sure you want to delete this product?')) return;
         try {
-            const res = await fetch(`${API_URL}/api/products/${id}`, {
+            const res = await adminFetch(`/api/products/${id}`, {
                 method: 'DELETE',
                 credentials: 'include'
             });

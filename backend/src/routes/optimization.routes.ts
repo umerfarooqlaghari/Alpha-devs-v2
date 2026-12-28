@@ -5,12 +5,13 @@ import {
     upsertOptimization,
     deleteOptimization
 } from '../controllers/optimization.controller';
+import { requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 
 router.get('/', getOptimizations);
 router.get('/path', getOptimizationByPath);
-router.post('/', upsertOptimization);
-router.delete('/:id', deleteOptimization);
+router.post('/', requireAdmin, upsertOptimization);
+router.delete('/:id', requireAdmin, deleteOptimization);
 
 export default router;

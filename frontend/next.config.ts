@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
             ? `${process.env.NEXT_PUBLIC_API_URL}/api/:path*`
             : 'http://localhost:3001/api/:path*',
         },
+        {
+          // Admin sign-in goes through this domain too, so its cookie is first-party and browsers keep it.
+          source: '/auth/:path*',
+          destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/auth/:path*`,
+        },
       ],
     };
   },

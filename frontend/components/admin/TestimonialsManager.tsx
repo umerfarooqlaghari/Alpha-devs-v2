@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface Testimonial {
     id: string;
@@ -28,7 +29,6 @@ export default function TestimonialsManager() {
         image: ''
     });
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchTestimonials();
@@ -36,7 +36,7 @@ export default function TestimonialsManager() {
 
     const fetchTestimonials = async () => {
         try {
-            const res = await fetch(`${API_URL}/api/testimonials`);
+            const res = await adminFetch(`/api/testimonials`);
             if (res.ok) {
                 const data = await res.json();
                 setTestimonials(data);
@@ -55,7 +55,7 @@ export default function TestimonialsManager() {
         setIsUploading(true);
         try {
             // 1. Get Signature
-            const sigRes = await fetch(`${API_URL}/api/gallery/signature?folder=alpha-devs-testimonials`);
+            const sigRes = await adminFetch(`/api/gallery/signature?folder=alpha-devs-testimonials`);
             const { signature, timestamp, cloudName, apiKey } = await sigRes.json();
 
             // 2. Upload to Cloudinary
@@ -93,12 +93,12 @@ export default function TestimonialsManager() {
 
         try {
             const url = editingTestimonial
-                ? `${API_URL}/api/testimonials/${editingTestimonial.id}`
-                : `${API_URL}/api/testimonials`;
+                ? `/api/testimonials/${editingTestimonial.id}`
+                : `/api/testimonials`;
 
             const method = editingTestimonial ? 'PUT' : 'POST';
 
-            const res = await fetch(url, {
+            const res = await adminFetch(url, {
                 method,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -116,7 +116,7 @@ export default function TestimonialsManager() {
     const handleDelete = async (id: string) => {
         if (!confirm('Are you sure you want to delete this testimonial?')) return;
         try {
-            await fetch(`${API_URL}/api/testimonials/${id}`, { method: 'DELETE' });
+            await adminFetch(`/api/testimonials/${id}`, { method: 'DELETE' });
             fetchTestimonials();
         } catch (error) {
             console.error('Failed to delete testimonial:', error);

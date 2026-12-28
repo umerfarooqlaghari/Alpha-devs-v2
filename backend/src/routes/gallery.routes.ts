@@ -1,11 +1,12 @@
 import { Router } from 'express';
 import { getGallery, saveMedia, deleteMedia, getUploadSignature } from '../controllers/gallery.controller';
+import { requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 
 router.get('/', getGallery);
-router.post('/', saveMedia);
-router.delete('/:id', deleteMedia);
-router.get('/signature', getUploadSignature);
+router.post('/', requireAdmin, saveMedia);
+router.delete('/:id', requireAdmin, deleteMedia);
+router.get('/signature', requireAdmin, getUploadSignature);
 
 export default router;

@@ -4,9 +4,11 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-    const email = 'umer.farooq@alpha-devs.cloud';
-    const password = '132Careras@!';
-    const name = 'Umer Farooq';
+    // Usage: ADMIN_EMAIL=... ADMIN_PASSWORD=... npx tsx scripts/seed-admin.ts
+    const email = process.env.ADMIN_EMAIL;
+    const password = process.env.ADMIN_PASSWORD;
+    const name = process.env.ADMIN_NAME || 'Admin';
+    if (!email || !password) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD');
     const role = UserRole.ADMIN;
 
     // Check if user already exists

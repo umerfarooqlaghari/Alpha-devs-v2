@@ -22,6 +22,7 @@ import {
     Trash2,
     ImageIcon
 } from 'lucide-react';
+import { adminFetch } from '@/lib/adminFetch';
 
 interface SiteOptimization {
     id?: string;
@@ -56,7 +57,6 @@ export default function OptimizationManager() {
     const [saving, setSaving] = useState(false);
     const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
     useEffect(() => {
         fetchOptimization();
@@ -65,7 +65,7 @@ export default function OptimizationManager() {
     const fetchOptimization = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${API_URL}/api/optimization/path?path=${encodeURIComponent(activePage)}`);
+            const res = await adminFetch(`/api/optimization/path?path=${encodeURIComponent(activePage)}`);
             const data = await res.json();
             setOptimizationData(data || { pagePath: activePage });
         } catch (error) {
@@ -84,7 +84,7 @@ export default function OptimizationManager() {
         setSaving(true);
         setStatus(null);
         try {
-            const res = await fetch(`${API_URL}/api/optimization`, {
+            const res = await adminFetch(`/api/optimization`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(optimizationData)

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { JWT_SECRET } from './jwt-secret';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key';
 
 export interface AuthRequest extends Request {
     user?: {
@@ -41,3 +41,6 @@ export const authorize = (roles: string[]) => {
         next();
     };
 };
+
+/** For every route that changes site content. Being signed in is not enough: anyone can register a USER account. */
+export const requireAdmin = [authenticate, authorize(['ADMIN', 'SUPER_ADMIN'])];
