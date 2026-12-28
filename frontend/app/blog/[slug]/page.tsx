@@ -1,14 +1,15 @@
 import { ArrowLeft, Calendar, User, Clock, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { shareImages } from "@/lib/optimization";
+import { clipDescription, shareImages } from "@/lib/optimization";
+import { articleSchema, breadcrumbs, JsonLd } from "@/lib/seo";
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
 
 async function getBlogPost(slug: string) {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
     try {
-        const res = await fetch(`${API_URL}/api/blogs/${slug}`, { cache: 'no-store' });
+        const res = await fetch(`${API_URL}/api/blogs/${slug}`, { next: { revalidate: 60 } });
         if (!res.ok) return null;
         return await res.json();
     } catch (error) {
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!post) return {};
 
     return {
-        title: `${post.metaTitle || post.title} | Alpha Blog`,
-        description: post.metaDescription || post.excerpt,
+        // Some titles in the CMS already end with the blog's name.
+        title: `${(post.metaTitle || post.title).replace(/\s*\|\s*Alpha Blog$/, '')} | Alpha Devs`,
+        description: clipDescription(post.metaDescription || post.excerpt),
+        alternates: { canonical: `/blog/${post.slug}` },
         openGraph: {
             title: post.title,
             description: post.excerpt,
@@ -48,6 +51,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     return (
         <main className="min-h-screen bg-cream">
+            <JsonLd items={[articleSchema(post), breadcrumbs(['Blog', '/blog'], [post.title, `/blog/${post.slug}`])]} />
             <Navbar />
             <article>
                 {/* Post Header */}
@@ -90,7 +94,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 </div>
                                 <div>
                                     <p className="text-white font-black uppercase text-sm">{post.author}</p>
-                                    <p className="text-indigo-400/60 text-xs font-bold uppercase tracking-widest">Alpha Development Team</p>
+                                    <p className="text-indigo-400/60 text-xs font-bold uppercase tracking-widest">Alpha Devs</p>
                                 </div>
                             </div>
                         </div>

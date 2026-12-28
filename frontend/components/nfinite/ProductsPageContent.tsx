@@ -4,9 +4,9 @@ import { useState } from "react";
 import ProductHero from "./ProductHero";
 import ProductStats from "./ProductStats";
 import WhyAlphaDevs from "./WhyAlphaDevs";
-import ProductExplorer from "./ProductExplorer";
+import ProductExplorer, { type Product } from "./ProductExplorer";
 
-export default function ProductsPageContent() {
+export default function ProductsPageContent({ products }: { products: Product[] }) {
     const [activeCategory, setActiveCategory] = useState("All");
 
     return (
@@ -15,7 +15,7 @@ export default function ProductsPageContent() {
             <div className="bg-white">
                 <ProductStats />
                 <WhyAlphaDevs />
-                <ProductExplorer activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
+                <ProductExplorer products={products} activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
             </div>
         </div>
     );

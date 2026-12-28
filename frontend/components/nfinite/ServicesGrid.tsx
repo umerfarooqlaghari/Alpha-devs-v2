@@ -1,11 +1,8 @@
-'use client';
-
-
-import React, { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Zap, Cpu, Code, Layers, Globe, Shield, Database, ShoppingCart, Paintbrush, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
-interface Service {
+export interface Service {
     id: string;
     title: string;
     description: string;
@@ -14,7 +11,7 @@ interface Service {
     videoUrl?: string;
 }
 
-const iconMap: Record<string, React.ReactNode> = {
+const iconMap: Record<string, ReactNode> = {
     "AI Automation & Workflows": <Zap className="w-6 h-6" />,
     "Computer Vision & ML": <Cpu className="w-6 h-6" />,
     "Website Development": <Code className="w-6 h-6" />,
@@ -26,26 +23,7 @@ const iconMap: Record<string, React.ReactNode> = {
     "Digital Marketing & Design": <Paintbrush className="w-6 h-6" />,
 };
 
-export default function ServicesGrid() {
-    const [services, setServices] = useState<Service[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchServices = async () => {
-            try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services`);
-                const data = await response.json();
-                setServices(data);
-            } catch (error) {
-                console.error("Error fetching services:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchServices();
-    }, []);
-
+export default function ServicesGrid({ services }: { services: Service[] }) {
     return (
         <section className="py-24 bg-cream">
             <div className="max-w-7xl mx-auto px-6">
@@ -65,13 +43,6 @@ export default function ServicesGrid() {
                 </div>
 
                 {/* Grid */}
-                {loading ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[1, 2, 3, 4].map(i => (
-                            <div key={i} className="h-80 bg-white/5 animate-pulse rounded-2xl" />
-                        ))}
-                    </div>
-                ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {services.map((service) => (
                             <div
@@ -98,7 +69,6 @@ export default function ServicesGrid() {
                             </div>
                         ))}
                     </div>
-                )}
 
 
             </div>

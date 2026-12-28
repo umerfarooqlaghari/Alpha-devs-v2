@@ -6,6 +6,8 @@ import Link from 'next/link';
 export const SURVEILLANCE_PATH = '/alpha-surveillance';
 
 export const SITE_LINKS = [
+    { href: '/mobile-app-development', label: 'Mobile apps' },
+    { href: '/bespoke-software-development', label: 'Bespoke software' },
     { href: SURVEILLANCE_PATH, label: 'Alpha Surveillance' },
     { href: '/services', label: 'Services' },
     { href: '/products', label: 'Products' },
@@ -29,13 +31,13 @@ const HOME_TABS = [
  * The bar at the top of the blueprint pages, plus the full-screen menu that replaces its tabs on phones.
  * The motion code of each page looks up the first <nav> to hide it while scrolling, so the menu is a <div>.
  */
-export default function SiteNav({ page }: { page: 'home' | 'surveillance' }) {
+export default function SiteNav({ page }: { page: 'home' | 'surveillance' | 'landing' }) {
     const [open, setOpen] = useState(false);
     const toggle = useRef<HTMLButtonElement>(null);
     const menu = useRef<HTMLDivElement>(null);
     const home = page === 'home';
     const at = (hash: string) => (home ? hash : `/${hash}`);
-    const current = home ? undefined : ('page' as const);
+    const current = page === 'surveillance' ? ('page' as const) : undefined;
 
     useEffect(() => {
         if (!open) return;
@@ -101,7 +103,8 @@ export default function SiteNav({ page }: { page: 'home' | 'surveillance' }) {
                     >
                         Menu
                     </button>
-                    <a className="go mono" href={at('#book')} data-mag>
+                    {/* The landing pages have the booking form themselves. */}
+                    <a className="go mono" href={page === 'surveillance' ? '/#book' : '#book'} data-mag>
                         Book a call
                     </a>
                 </div>

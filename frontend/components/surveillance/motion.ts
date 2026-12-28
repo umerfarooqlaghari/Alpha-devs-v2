@@ -4,7 +4,7 @@ import Lenis from 'lenis';
 import { THEMES, type ThemeName } from '@/components/home/data';
 
 /**
- * Page motion for Alpha Surveillance: smooth scrolling, the colour change between sections, the cursor and
+ * Page motion for Alpha Surveillance and the service landing pages: smooth scrolling, the colour change between sections, the cursor and
  * the nav. The camera view runs on its own (scene.ts). Returns a function that undoes everything.
  */
 export function initSurveillance(root: HTMLElement): () => void {
@@ -43,7 +43,7 @@ export function initSurveillance(root: HTMLElement): () => void {
         gsap.ticker.add(raf);
         gsap.ticker.lagSmoothing(0);
     }
-    $$<HTMLAnchorElement>('main a[href^="#"]').forEach((a) =>
+    $$<HTMLAnchorElement>('main a[href^="#"],nav a[href^="#"]').forEach((a) =>
         a.addEventListener(
             'click',
             (e) => {
@@ -85,7 +85,7 @@ export function initSurveillance(root: HTMLElement): () => void {
 
         if (reduced) {
             gsap.set('.rv', { opacity: 1, y: 0 });
-            gsap.set('.path,.steps', { '--p': 1 });
+            gsap.set($$('.path,.steps'), { '--p': 1 });
             return;
         }
 
@@ -94,7 +94,7 @@ export function initSurveillance(root: HTMLElement): () => void {
         });
         // The signal travels along the line as you scroll, and each drawing wakes up when it gets there.
         const steps = $$('.path li');
-        gsap.to('.path', {
+        if (steps.length) gsap.to('.path', {
             '--p': 1,
             ease: 'none',
             scrollTrigger: {

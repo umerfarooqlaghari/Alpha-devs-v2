@@ -54,7 +54,7 @@ export default function Footer() {
                                     ))}
                                 </div>
                                 <div className="flex mt-2">
-                                    {"Development".split("").map((char, i, arr) => (
+                                    {"Devs".split("").map((char, i, arr) => (
                                         <span
                                             key={i}
                                             className="logo-letter animate-logo-wave inline-block"
@@ -70,7 +70,7 @@ export default function Footer() {
                             </div>
                         </Link>
                         <p className="text-lg max-w-xs text-gray-900/60 leading-relaxed">
-                            Empowering the next generation of enterprises with AI and Computer Vision.
+                            A London studio building mobile apps and internal software.
                         </p>
                     </div>
 
@@ -84,6 +84,8 @@ export default function Footer() {
                     <div>
                         <h4 className="font-bold mb-4 text-black">Company</h4>
                         <div className="space-y-2 flex flex-col">
+                            <Link href="/mobile-app-development" className="hover:text-black transition-colors">Mobile App Development</Link>
+                            <Link href="/bespoke-software-development" className="hover:text-black transition-colors">Bespoke Software Development</Link>
                             <Link href="/services" className="hover:text-black transition-colors">Services</Link>
                             <Link href="/alpha-surveillance" className="hover:text-black transition-colors">Alpha Surveillance</Link>
                             <Link href="/ai-agents" className="hover:text-black transition-colors">AI Agents</Link>

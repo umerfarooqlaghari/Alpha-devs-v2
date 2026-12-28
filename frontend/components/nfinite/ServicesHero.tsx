@@ -55,8 +55,8 @@ export default function ServicesHero() {
                         Instant • Scalable • Smart
                     </span>
                     <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight mb-8 text-balance">
-                        Landscaping & smart <br />
-                        <span className="text-light-blue">AI-driven solutions</span>
+                        Apps, software and <br />
+                        <span className="text-light-blue">everything around them</span>
                     </h1>
 
                     <div className="flex flex-wrap gap-4">

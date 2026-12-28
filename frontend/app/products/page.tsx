@@ -1,38 +1,28 @@
 import { Metadata } from 'next';
-import { getOptimizationData, shareImages } from "@/lib/optimization";
+import { cmsPageMetadata, getOptimizationData } from "@/lib/optimization";
+import { CmsJsonLd } from "@/lib/seo";
 import Navbar from "@/components/nfinite/Navbar";
 import Footer from "@/components/nfinite/Footer";
 import ProductsPageContent from "@/components/nfinite/ProductsPageContent";
+import type { Product } from "@/components/nfinite/ProductExplorer";
+import { fetchList } from "@/lib/api";
 
-export async function generateMetadata(): Promise<Metadata> {
-    const data = await getOptimizationData('/products');
-    if (!data) return {};
-
-    return {
-        title: data.title,
-        description: data.description,
-        keywords: data.keywords,
-        openGraph: {
-            title: data.ogTitle || data.title,
-            description: data.ogDescription || data.description,
-            images: shareImages(data.ogImage),
-        }
-    };
+export function generateMetadata(): Promise<Metadata> {
+    return cmsPageMetadata('/products', {
+        title: 'Software Products: ERP, Supply Chain, Surveys | Alpha Devs',
+        description:
+            'Software products from Alpha Devs: AI-powered ERP, supply chain, field sales scheduling, multi-tenant surveys, safety monitoring and learning platforms.',
+    });
 }
 
 export default async function ProductsPage() {
-    const data = await getOptimizationData('/products');
+    const [data, products] = await Promise.all([getOptimizationData('/products'), fetchList<Product>('/api/products')]);
 
     return (
         <main className="min-h-screen bg-white">
-            {data?.structuredData && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(data.structuredData) }}
-                />
-            )}
+            <CmsJsonLd data={data} />
             <Navbar />
-            <ProductsPageContent />
+            <ProductsPageContent products={products} />
             <Footer />
         </main>
     );

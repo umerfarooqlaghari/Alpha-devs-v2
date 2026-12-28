@@ -51,7 +51,7 @@ export default function Navbar() {
                             />
                         </div>
                         <div className={`logo-container font-black tracking-tighter text-base xs:text-lg sm:text-xl md:text-2xl uppercase ${isLightPage ? "text-black" : "text-white"} truncate`}>
-                            {"Alpha Development".split("").map((char, i, arr) => (
+                            {"Alpha Devs".split("").map((char, i, arr) => (
                                 <span
                                     key={i}
                                     className="logo-letter animate-logo-wave inline-block"
@@ -159,7 +159,7 @@ export default function Navbar() {
                                 />
                             </div>
                             <div className={`logo-container font-black tracking-tighter text-xl uppercase ${isLightPage ? "text-black" : "text-white"}`}>
-                                {"Alpha Development".split("").map((char, i, arr) => (
+                                {"Alpha Devs".split("").map((char, i, arr) => (
                                     <span
                                         key={i}
                                         className="logo-letter animate-logo-wave inline-block"

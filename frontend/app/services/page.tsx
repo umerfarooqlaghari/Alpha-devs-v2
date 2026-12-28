@@ -1,46 +1,35 @@
 import { Metadata } from 'next';
-import { getOptimizationData, shareImages } from "@/lib/optimization";
+import { cmsPageMetadata, getOptimizationData } from "@/lib/optimization";
+import { CmsJsonLd } from "@/lib/seo";
 
-export async function generateMetadata(): Promise<Metadata> {
-    const data = await getOptimizationData('/services');
-    if (!data) return {};
-
-    return {
-        title: data.title,
-        description: data.description,
-        keywords: data.keywords,
-        openGraph: {
-            title: data.ogTitle || data.title,
-            description: data.ogDescription || data.description,
-            images: shareImages(data.ogImage),
-        }
-    };
+export function generateMetadata(): Promise<Metadata> {
+    return cmsPageMetadata('/services', {
+        title: 'App and Software Development Services | Alpha Devs',
+        description:
+            'Mobile apps, web apps, internal software, ERP, cloud, AI and cyber security from one London studio. See what each service covers and book a free call.',
+    });
 }
 
 import Navbar from "@/components/nfinite/Navbar";
 import ServicesHero from "@/components/nfinite/ServicesHero";
-import ServicesGrid from "@/components/nfinite/ServicesGrid";
+import ServicesGrid, { type Service } from "@/components/nfinite/ServicesGrid";
+import { fetchList } from "@/lib/api";
 import IntroSection from "@/components/nfinite/IntroSection";
 import StatsSection from "@/components/nfinite/StatsSection";
 import ProjectsSection from "@/components/nfinite/ProjectsSection";
 import Footer from "@/components/nfinite/Footer";
 
 export default async function ServicesPage() {
-    const data = await getOptimizationData('/services');
+    const [data, services] = await Promise.all([getOptimizationData('/services'), fetchList<Service>('/api/services')]);
 
     return (
         <main className="min-h-screen bg-cream selection:bg-light-blue selection:text-black">
-            {data?.structuredData && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(data.structuredData) }}
-                />
-            )}
+            <CmsJsonLd data={data} />
             <Navbar />
 
             <article>
                 <ServicesHero />
-                <ServicesGrid />
+                <ServicesGrid services={services} />
                 {/* <IntroSection /> */}
                 <StatsSection />
                 <ProjectsSection />
