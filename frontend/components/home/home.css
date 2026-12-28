@@ -329,10 +329,8 @@
 .adx #go .ftl a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
 .adx #go .ftl a:hover::after{transform:scaleX(1);transform-origin:left}
 .adx a:focus-visible,.adx button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-/* keep clear of the site-wide chat button (fixed, bottom right) */
 .adx #ld{z-index:200}
 .adx .fhud.br{right:auto;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.adx #go footer{padding-right:calc(clamp(20px,4vw,64px) + 112px)}
 .adx #chap{transition:opacity .4s}
 .adx #chap.off{opacity:0}
 
@@ -366,10 +364,6 @@
   .adx .fan .ph{--w:min(58vw,260px)}
   .adx .case{padding:14vh 0 10vh}
   .adx .split{margin-top:7vh}
-}
-@media(max-width:639px){
-  /* the chat button is smaller on phones */
-  .adx #go footer{padding-right:calc(clamp(20px,4vw,64px) + 64px)}
 }
 @media(max-width:600px){
   .adx{font-size:16px}

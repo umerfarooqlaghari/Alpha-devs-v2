@@ -32,7 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-import FloatingAvatar from "@/components/nfinite/FloatingAvatar";
 import Script from "next/script";
 
 export default async function RootLayout({
@@ -68,7 +67,6 @@ export default async function RootLayout({
           <div dangerouslySetInnerHTML={{ __html: globalData.bodyScripts }} />
         )}
         {children}
-        <FloatingAvatar />
         <Analytics />
         {globalData?.footerScripts && (
           <div dangerouslySetInnerHTML={{ __html: globalData.footerScripts }} />

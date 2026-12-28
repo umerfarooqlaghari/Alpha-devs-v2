@@ -103,11 +103,6 @@
 .svl .trail .on .ev{border:1px solid var(--ac)}
 .svl .trail .on .ev .cam{opacity:1;transform:none;transition:opacity .2s,transform .45s cubic-bezier(.2,.8,.2,1)}
 
-@media(min-width:1101px){
-  /* keep the saved frame clear of the site-wide chat button */
-  .svl .trail{padding-right:112px}
-}
-
 /* ---- camera to proof ---- */
 .svl #path{padding:16vh 0 18vh}
 .svl .path{display:grid;grid-template-columns:repeat(5,1fr);margin-top:10vh;position:relative;--p:0}
